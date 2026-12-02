@@ -1,0 +1,28 @@
+# Execução exploratória local, sem orçamento suficiente para conclusão comparativa.
+seed: 42
+deterministic: true
+threads: 4
+data:
+  directory: data
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  max_train: 256
+  max_validation: 64
+  max_test: 128
+model:
+  image_size: 160
+  alpha: 1.0
+  dropout: 0.2
+  fine_tune_from: block_13_expand
+training:
+  batch_size: 16
+  epochs_scratch: 3
+  epochs_features: 3
+  epochs_finetune: 2
+  learning_rate_scratch: 0.001
+  learning_rate_features: 0.001
+  learning_rate_finetune: 0.00001
+  patience: 3
+  verbose: 2
+output: results/runs/pilot
+run_kind: exploratory_pilot

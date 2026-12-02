@@ -1,0 +1,27 @@
+seed: 42
+deterministic: true
+threads: 4
+data:
+  directory: data
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  max_train: 1200
+  max_validation: 300
+  max_test: 450
+model:
+  image_size: 160
+  alpha: 1.0
+  dropout: 0.2
+  fine_tune_from: block_13_expand
+training:
+  batch_size: 32
+  epochs_scratch: 10
+  epochs_features: 10
+  epochs_finetune: 5
+  learning_rate_scratch: 0.001
+  learning_rate_features: 0.001
+  learning_rate_finetune: 0.00001
+  patience: 3
+  verbose: 2
+output: results/runs/main
+run_kind: seminar

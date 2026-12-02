@@ -1,0 +1,42 @@
+{
+  "source": {
+    "url": "https://storage.googleapis.com/tensorflow-1-public/course2/cats_and_dogs_filtered.zip",
+    "sha256": "91af24e0be191e9380dafc8710d0933fa826ec8e51f26f85c1fddba4e8018e3f",
+    "bytes": 68606236,
+    "source": "TensorFlow tutorial filtered Cats vs Dogs"
+  },
+  "rejected": [],
+  "counts": [
+    {
+      "split": "test",
+      "label": 0,
+      "n": 64
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "n": 64
+    },
+    {
+      "split": "train",
+      "label": 0,
+      "n": 128
+    },
+    {
+      "split": "train",
+      "label": 1,
+      "n": 128
+    },
+    {
+      "split": "validation",
+      "label": 0,
+      "n": 32
+    },
+    {
+      "split": "validation",
+      "label": 1,
+      "n": 32
+    }
+  ],
+  "manifest_sha256": "0a602d2b9a380ad026ccf9f8e057e16f9222084332ff7d7293ec7238168121c1"
+}

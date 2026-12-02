@@ -1,0 +1,63 @@
+{
+  "experiment": "B",
+  "parent": null,
+  "run_kind": "exploratory_pilot",
+  "epochs_run": 3,
+  "best_epoch": 3,
+  "learning_rate": 0.001,
+  "stage_training_seconds": 12.220776799949817,
+  "cumulative_training_seconds": 12.220776799949817,
+  "total_params": 2259265,
+  "trainable_params": 1281,
+  "checkpoint_sha256": "6c2156c8be8f55da4b669b74d867ccef7548651e0ff5ed9f31dcb1e9acace4b6",
+  "parent_checkpoint_sha256": null,
+  "trainable_base_layers": [],
+  "train_accuracy": 0.97265625,
+  "train_loss": 0.13672496378421783,
+  "validation_accuracy": 0.953125,
+  "validation_loss": 0.1340380162000656,
+  "test_accuracy": 0.921875,
+  "test_precision": 0.9354838709677419,
+  "test_recall": 0.90625,
+  "test_f1": 0.9206349206349206,
+  "test_confusion_matrix": [
+    [
+      60,
+      4
+    ],
+    [
+      6,
+      58
+    ]
+  ],
+  "test_classification_report": {
+    "cat": {
+      "precision": 0.9090909090909091,
+      "recall": 0.9375,
+      "f1-score": 0.9230769230769231,
+      "support": 64.0
+    },
+    "dog": {
+      "precision": 0.9354838709677419,
+      "recall": 0.90625,
+      "f1-score": 0.9206349206349206,
+      "support": 64.0
+    },
+    "accuracy": 0.921875,
+    "macro avg": {
+      "precision": 0.9222873900293255,
+      "recall": 0.921875,
+      "f1-score": 0.9218559218559219,
+      "support": 128.0
+    },
+    "weighted avg": {
+      "precision": 0.9222873900293255,
+      "recall": 0.921875,
+      "f1-score": 0.9218559218559219,
+      "support": 128.0
+    }
+  },
+  "n_train": 256,
+  "n_validation": 64,
+  "n_test": 128
+}

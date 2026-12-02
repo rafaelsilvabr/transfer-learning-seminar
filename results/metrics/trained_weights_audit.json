@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "batch_normalization_layers_unchanged": 52,
+  "batch_normalization_arrays_unchanged": 208,
+  "convolution_arrays_changed": 9
+}

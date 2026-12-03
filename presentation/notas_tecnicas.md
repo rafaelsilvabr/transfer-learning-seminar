@@ -20,17 +20,17 @@ O escopo permanece em CNNs para imagens. Não entraremos em métodos específico
 ## 2. Onde a transferência de aprendizado é útil? (00:45–01:30)
 
 FALA SUGERIDA:
-Antes de definir o método, vamos olhar para três problemas reais estudados na literatura. Em imagens médicas, queremos aprender com exames que precisam de interpretação especializada. Na agricultura, queremos reconhecer padrões associados a doenças em folhas. Com imagens de satélite, podemos investigar características relacionadas a indicadores socioeconômicos.
+Antes de definir o método, vamos olhar para cinco aplicações: exames médicos, doenças em folhas, imagens de satélite, mercado financeiro e redes móveis. Nos dois últimos, veremos a transferência de padrões entre mercados e entre cidades com históricos de tráfego diferentes.
 
-Nesses contextos, vale perguntar se uma representação já aprendida pode ajudar uma nova tarefa. A motivação pode envolver rótulos custosos ou supervisão limitada no destino. Isso é uma razão para testar transferência, e não uma garantia de ganho.
-
-As imagens são ilustrações conceituais. Vamos usar trabalhos publicados para entender o que foi efetivamente transferido em cada caso.
+Em todos os casos, perguntamos se conhecimento já aprendido pode ajudar uma tarefa de destino com dados ou rótulos limitados. Isso motiva testar a transferência; os estudos e suas avaliações determinam se ela funciona. As imagens são conceituais. Os próximos slides detalham cada exemplo.
 
 ORIENTAÇÃO:
-Aponte os três cenários da esquerda para a direita. Mantenha a explicação no nível de problemas e dados, sem fórmulas.
+Apontar os cinco exemplos da esquerda para a direita, incluindo mercado financeiro e telecomunicações. Manter o nível de aplicações, sem fórmulas.
 
 NOTAS E FONTES:
 Exemplos de pesquisa: Kermany et al. (2018), DOI10.1016/j.cell.2018.02.010; Mohanty et al. (2016), DOI10.3389/fpls.2016.01419; Jean et al. (2016), DOI10.1126/science.aaf7894. A síntese sobre custos de supervisão é motivação didática, não uma estimativa de economia desses artigos. Ilustração gerada para a aula, sem exames reais, diagnósticos de plantas ou mapas de pesquisa.
+
+Acréscimos visuais: mercado financeiro (monitor e padrão de candles abstrato) e telecomunicações (antena celular e smartphone). Imagens geradas, sem série de preços real, retorno, previsão ou cobertura medida. Fontes dos casos: Jiang, Kelly e Xiu (2023), DOI10.1111/jofi.13268; Wu et al. (2022), DOI10.1109/TNET.2021.3136707. Prompts em presentation/assets/application-additions-prompts.json. O panorama original foi recortado no enquadramento nativo dos objetos do slide para preservar as três ilustrações existentes.
 
 ## 3. Imagens médicas: classificação de exames (01:30–02:20)
 

@@ -100,14 +100,22 @@ function table(s, values, x,y,w,h, widths) {
  s.shapes.items[0].text='Transfer Learning\nem redes neurais';
  s.shapes.items[1].text='Fundamentos, técnicas e aplicações\n\nRafael Rodrigues Silva\nSeminário de Redes Neurais — INF/UFG';
 }
-// 2. Aplicações como ponto de partida para a exposição.
+// 2. Cinco aplicações: rótulos nativos e imagens conceituais, sem dados dos artigos.
 {
- const s=slide(2,'Kermany et al. (2018), Mohanty et al. (2016), Jean et al. (2016). Ilustração conceitual gerada.');
- text(s,'Imagens médicas',72,170,365,45,29,C.teal,true,'center');
- text(s,'Agricultura',457,170,365,45,29,C.teal,true,'center');
- text(s,'Imagens de satélite',842,170,365,45,29,C.teal,true,'center');
- await picture(s,'application-context.png',72,225,1136,335,'Ilustração conceitual de exame de retina, folhas e paisagem vista de cima, sem dados dos artigos');
- text(s,'Conhecimento visual prévio para aprender uma nova tarefa',72,575,1136,50,32,C.ink,true);
+ const s=slide(2,'Kermany (2018); Mohanty (2016); Jean (2016); Jiang (2023); Wu (2022). Ilustrações conceituais.');
+ const labels=['Imagens\nmédicas','Agricultura','Imagens de\nsatélite','Mercado\nfinanceiro','Telecom\n(redes móveis)'];
+ for(let i=0;i<5;i++) {
+  const x=32+i*179;
+  const label=s.shapes.add({geometry:'textbox',position:{left:x,top:122,width:165,height:50},fill:'none',line:{fill:'none',width:0}});
+  label.text=labels[i];label.text.style={typeface:font,fontSize:20.25,color:C.teal,bold:true,alignment:'center',verticalAlignment:'middle',wrap:true};label.text.insets=0;
+  const name=i<3?'application-context.png':i===3?'financial-market.png':'mobile-telecom.png';
+  const bytes=await fs.readFile(path.join(ROOT,'presentation/assets',name));
+  const im=s.images.add({blob:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),contentType:'image/png',
+   alt:labels[i].replaceAll('\n',' ')+' — ilustração conceitual, sem dados medidos',fit:i<3?'cover':'contain',position:{left:x,top:187,width:165,height:165}});
+  if(i<3)im.crop={left:i/3,top:0,right:(2-i)/3,bottom:0};
+ }
+ const line=s.shapes.add({geometry:'textbox',position:{left:32,top:390,width:888,height:36},fill:'none',line:{fill:'none',width:0}});
+ line.text='Conhecimento prévio para aprender uma nova tarefa';line.text.style={typeface:font,fontSize:24,color:C.ink,bold:true,alignment:'center',verticalAlignment:'middle'};line.text.insets=0;
 }
 // 3. Exemplo publicado de transferência para exames de retina.
 {

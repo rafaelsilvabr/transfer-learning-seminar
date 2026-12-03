@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02",
+  "mode": "built-in image generation tool",
+  "assets": [
+    {
+      "file": "financial-market.png",
+      "prompt": "Use case: academic classroom seminar, supporting illustration only. Create one landscape 4:3 illustration, centered compact photographic educational vignette on a clean white background. Represent the FINANCIAL MARKET unmistakably with a modern computer monitor displaying an abstract simplified candlestick price pattern (no axes, numbers, labels, or legible text) beside a small stack of coins. Polished realistic educational collage, crisp large objects, restrained institutional blue #005CA1 and dark gray accents, subtle green/red candles. No people, no logos, no brand names, no captions, letters, currency symbols, watermarks, UI controls or decorative frame. Generous clean white margins. Not actual market data or a prediction: purely conceptual illustration; do not imply a specific asset or performance. The image will be one of five application examples projected in a doctoral computer science seminar, so keep the silhouette visually simple and the objects readable at small size. The monitor and coins are the only dominant objects."
+    },
+    {
+      "file": "mobile-telecom.png",
+      "prompt": "Use case: academic classroom seminar, supporting illustration only. Create one landscape 4:3 illustration, centered compact photographic educational vignette on a clean white background. Represent MOBILE TELECOMMUNICATIONS unmistakably with a clearly recognizable cellular base-station antenna mast and a modern smartphone beside it, with a few restrained blue wireless arcs connecting them. Crisp realistic educational collage, restrained institutional blue #005CA1 and dark gray, minimal equipment, mast entirely visible and phone entirely visible. No people, no logos, no brands, no legible text, letters, numbers, watermark, caption, chart, location map, frame, or interface controls. Generous clean white margins. Wireless arcs are conceptual, not measured coverage. The image will be one of five application examples projected in a doctoral computer science seminar, so the objects must be large, visually simple and readable at small size. Antenna and smartphone are the only dominant objects."
+    }
+  ]
+}

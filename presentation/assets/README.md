@@ -24,5 +24,13 @@ ferramenta integrada de geração de imagens. O exame, as folhas e a paisagem s�
 ilustrações, sem diagnóstico, localização real ou resultado de pesquisa associado.
 
 Os exemplos financeiro e de redes móveis nos slides 6 e 7 usam diagramas
-editáveis. Não foram gerados gráficos financeiros nem séries artificiais de
-tráfego. As referências e os mecanismos específicos estão nas notas e no roteiro.
+editáveis. Não foram utilizadas séries financeiras ou de tráfego reais nas ilustrações. As referências e os mecanismos específicos estão nas notas e no roteiro.
+
+
+O slide 2 agora reúne cinco exemplos em uma linha. `financial-market.png`
+representa mercado financeiro e `mobile-telecom.png`, telecomunicações.
+As duas imagens foram criadas com a ferramenta integrada em 02/12/2026;
+os prompts completos estão em `application-additions-prompts.json`.
+O padrão de candles é ilustrativo, sem série de preços, ativo ou resultado real.
+As ondas de rádio são conceituais, sem medição de cobertura. Os três recortes
+do panorama original são definidos pelos objetos de imagem editáveis do slide.

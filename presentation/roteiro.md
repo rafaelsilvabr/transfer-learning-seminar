@@ -66,17 +66,13 @@ Vamos conhecer aplicações em saúde, agricultura, satélites, mercado financei
 
 **Tempo:** 00:45–01:30.
 
-**Ação:** Aponte os três cenários da esquerda para a direita. Mantenha a explicação no nível de problemas e dados, sem fórmulas.
+**Ação:** Apontar os cinco exemplos da esquerda para a direita, incluindo mercado financeiro e telecomunicações. Manter o nível de aplicações, sem fórmulas.
 
 ### Fala sugerida
 
-Antes de definir o método, vamos olhar para três problemas reais estudados na literatura. Em imagens médicas, queremos aprender com exames que precisam de interpretação especializada. Na agricultura, queremos reconhecer padrões associados a doenças em folhas. Com imagens de satélite, podemos investigar características relacionadas a indicadores socioeconômicos.
+Antes de definir o método, vamos olhar para cinco aplicações: exames médicos, doenças em folhas, imagens de satélite, mercado financeiro e redes móveis. Nos dois últimos, veremos a transferência de padrões entre mercados e entre cidades com históricos de tráfego diferentes.
 
-Nesses contextos, vale perguntar se uma representação já aprendida pode ajudar uma nova tarefa. A motivação pode envolver rótulos custosos ou supervisão limitada no destino. Isso é uma razão para testar transferência, e não uma garantia de ganho.
-
-As imagens são ilustrações conceituais. Vamos usar trabalhos publicados para entender o que foi efetivamente transferido em cada caso.
-
-**Transição:** O primeiro caso envolve exames de retina.
+Em todos os casos, perguntamos se conhecimento já aprendido pode ajudar uma tarefa de destino com dados ou rótulos limitados. Isso motiva testar a transferência; os estudos e suas avaliações determinam se ela funciona. As imagens são conceituais. Os próximos slides detalham cada exemplo.
 
 ## Slide 3 — Imagens médicas: classificação de exames
 

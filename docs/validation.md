@@ -109,3 +109,16 @@ O notebook tem agora 22 células, dez executáveis; o modo de exploração foi
 executado integralmente em kernel Jupyter limpo, sem iniciar novo treino.
 O serviço Colab não foi executado nesta sessão. O novo diagnóstico e as curvas
 usam dados arquivados; a seleção de checkpoint usou somente validação.
+
+## Organização como material de aprendizado
+
+O README passou a apresentar uma trilha de estudo, com guias de conceitos e
+execução. Foram verificados os 37 links locais desses guias, do README e da
+fundamentação matemática. O histórico de revisão permanece na documentação
+técnica, fora do percurso introdutório do notebook.
+
+O notebook distribuído tem 20 células, nove executáveis, com outputs vazios.
+A versão foi validada com nbformat e executada integralmente em um kernel
+Jupyter novo, sem download de fotos e sem iniciar treinamento. O serviço Colab
+e o treinamento opcional não foram executados nesta alteração. A auditoria dos
+resultados atuais passou, incluindo a correspondência dos hashes dos fontes.

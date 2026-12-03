@@ -57,8 +57,8 @@ O pipeline de treino foi executado localmente na revisão. O botão de treino op
 
 A executou 28 épocas e selecionou o checkpoint da época 6; B/C executaram
 3/2. A usa BN treinável com momentum 0,9; B/C preservam a BN da origem.
-O novo diagnóstico compara a saída constante do piloto com as 128 saídas
-distintas de A revisado. A continua com 50% de acurácia: corrigir a saída
+O diagnóstico registrado no relatório compara a saída constante do piloto com
+as 128 saídas distintas de A revisado. A continua com 50% de acurácia: corrigir a saída
 constante não garante generalização. O teste foi reutilizado e os orçamentos
 diferem. C acrescentou 13,3 s após B.
 Veja o [relatório completo](../results/REPORT.md).

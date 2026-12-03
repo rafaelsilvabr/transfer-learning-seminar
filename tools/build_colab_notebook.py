@@ -49,12 +49,14 @@ def build():
 
     O notebook é autocontido: traz os resultados reais, os históricos e os módulos de código necessários. Não exige copiar a pasta do projeto nem abrir uma página externa. Na primeira execução, verifica as bibliotecas de visualização e pode baixar as fotos da fonte oficial do TensorFlow (cerca de 69 MB). As fotos e os pesos não estão incorporados ao notebook.
 
-    **Percurso da aula:** hipótese, pesos que aprendem, a mesma foto em A/B/C, diagnóstico das saídas de A, resultados do conjunto e custo acumulado. A execução usa os mesmos subconjuntos de 256/64/128 imagens e uma semente. O orçamento e a política de Batch Normalization de A foram revistos; seus históricos e o checkpoint escolhido estão identificados abaixo. As conclusões continuam exploratórias.
+    **Percurso de aprendizado:** formule uma hipótese, veja quais pesos aprendem, compare a mesma foto em A/B/C, examine os resultados do conjunto e entenda o custo acumulado. Ao final, você deverá conseguir explicar a diferença entre treinamento do zero, extração de características e ajuste fino.
+
+    Para começar pelos conceitos, consulte o [guia de aprendizado](https://github.com/rafaelsilvabr/transfer-learning-seminar/blob/main/docs/learning-guide.md). A exploração usa uma execução com 256/64/128 imagens de treino/validação/teste e uma semente; suas conclusões são exploratórias.
 
     Ao final há uma etapa opcional para repetir o treinamento, separada da exploração. O arquivo também funciona em Jupyter compatível com `ipywidgets`.
     ''')
     bootstrap='''\
-    #@title 1. Preparar a aula (executar uma vez)
+    #@title Preparar o laboratório (executar uma vez)
     BAIXAR_FOTOS = True #@param {type:"boolean"}
 
     import base64, hashlib, importlib.util, io, os, subprocess, sys, zipfile
@@ -148,12 +150,6 @@ def build():
     ''')
     cell("code","display(lab.history_view())")
     cell("markdown",'''\
-    ### Por que A mostrava 0,498 em todas as fotos?
-
-    O piloto original produzia exatamente 0,498310387 nas 128 imagens, com representação quase constante em inferência. O novo protocolo amplia o treino de A e usa `momentum=0.9` em suas Batch Normalization; B/C mantêm a BN pré-treinada fixa. O controle abaixo compara as predições arquivadas e mostra o diagnóstico na validação. A execução permanece em `training=False` na avaliação; não usamos estatísticas do lote do teste para melhorar o resultado.
-    ''')
-    cell("code","lab.diagnostics_view()")
-    cell("markdown",'''\
     ## 5. Quanto custa chegar a C?
 
     Alterne **Custo acumulado** e **Etapa isolada**. C herda o treinamento de B, portanto o custo para obter C soma B e seu ajuste adicional. Esses tempos foram medidos na CPU desta execução e não preveem a duração no Colab.
@@ -171,21 +167,21 @@ def build():
     - Em B, minimizamos a perda em $\\phi$, com $\\theta=\\theta_S$ fixo.
     - Em C, liberamos parte de $\\theta$ e continuamos a partir do checkpoint de B.
 
-    Congelar impõe atualização zero nos pesos fixos; não exige gradiente matemático zero. A tem um orçamento de treino ampliado e BN treinável com momentum 0,9; B/C herdam supervisão externa e BN fixa. Não é uma comparação com o mesmo custo computacional. Uma semente e um teste de 128 imagens já inspecionado não estabelecem superioridade geral.
+    Congelar impõe atualização zero nos pesos fixos; não exige gradiente matemático zero. As estratégias usam orçamentos diferentes; B/C também herdam supervisão externa. Uma semente e um teste pequeno, já inspecionado durante o desenvolvimento, não estabelecem superioridade geral. Consulte o [protocolo e as limitações](https://github.com/rafaelsilvabr/transfer-learning-seminar/blob/main/docs/methodology.md) e o [relatório experimental](https://github.com/rafaelsilvabr/transfer-learning-seminar/blob/main/results/REPORT.md) para interpretar os resultados.
 
     **Referências:** [Pan e Yang (2010)](https://doi.org/10.1109/TKDE.2009.191), [Sandler et al. (2018)](https://doi.org/10.1109/CVPR.2018.00474), [Plested et al. (2026)](https://doi.org/10.1007/s10462-026-11491-z) e [guia Keras](https://keras.io/guides/transfer_learning/).
     ''')
     cell("markdown",'''\
     ## Opcional: executar um novo treinamento
 
-    Mantenha **EXECUTAR_TREINO = False** para a apresentação rápida. Ativar essa opção instala as dependências de treinamento em um ambiente separado e executa o código incorporado do projeto. A primeira instalação e os pesos do ImageNet precisam de internet e podem levar vários minutos.
+    Mantenha **EXECUTAR_TREINO = False** para explorar os resultados disponíveis. Ativar essa opção instala as dependências de treinamento em um ambiente separado e executa o código incorporado do projeto. A primeira instalação e os pesos do ImageNet precisam de internet e podem levar vários minutos.
 
     - `smoke`: 32/16/16 imagens e uma época por etapa, para verificar o pipeline.
-    - `classroom`: revisão de A, até 60 épocas, BN 0,9 e diagnóstico da validação; B/C com 3/2 épocas.
-    - `pilot`: reproduz o orçamento original de 3/3/2 épocas; A pode apresentar saídas constantes.
-    - `experiment`: até 1200/300/450 imagens e 10/10/5 épocas, ainda sem resultados entregues.
+    - `classroom`: configuração dos resultados disponíveis, com até 60/3/2 épocas em A/B/C.
+    - `pilot`: configuração exploratória original, com orçamento curto de 3/3/2 épocas.
+    - `experiment`: até 1200/300/450 imagens e 10/10/5 épocas, para explorar um subconjunto maior.
 
-    O treinamento usa os mesmos módulos `src/`, cria um diretório novo e mantém as decisões de checkpoint na validação. Seus resultados aparecerão identificados como **nova execução**; não substituem silenciosamente o piloto acima. GPU é opcional e depende da compatibilidade/disponibilidade do runtime.
+    O treinamento usa os mesmos módulos `src/`, cria um diretório novo e mantém as decisões de checkpoint na validação. Seus resultados aparecerão identificados como **nova execução**, separados dos resultados registrados acima. GPU é opcional e depende da compatibilidade/disponibilidade do runtime.
     ''')
     cell("code",'''\
     #@title Executar novamente (opcional)
@@ -214,7 +210,7 @@ def build():
         display(lab.result_table(NOVA_EXECUCAO))
         print("Resultados novos:",RUN)
     else:
-        print("Nenhum treinamento foi iniciado. Os controles usam o piloto registrado.")
+        print("Nenhum treinamento foi iniciado. Os controles usam os resultados registrados.")
     ''',title="training")
     cell("markdown",'''\
     ### Guardar os resultados novos
@@ -239,11 +235,11 @@ def build():
     cell("markdown",'''\
     ## Identificação e atribuições
 
-    A primeira célula informa a identificação da execução atual. O piloto original de 20/10/2026 permanece arquivado para comparação. As métricas e probabilidades conservam o vínculo com os checkpoints, o manifesto e o hash do resumo. O notebook não contém pesos treinados nem fotografias.
+    A primeira célula identifica a execução que gerou os resultados disponíveis. As métricas e probabilidades conservam o vínculo com os checkpoints, o manifesto e o hash do resumo. O notebook não contém pesos treinados nem fotografias. Os registros completos estão no [relatório experimental](https://github.com/rafaelsilvabr/transfer-learning-seminar/blob/main/results/REPORT.md).
 
-    As fotos são da versão filtrada Cats vs. Dogs distribuída no [tutorial TensorFlow](https://www.tensorflow.org/tutorials/images/transfer_learning). Os direitos dos dados e pesos pertencem às respectivas fontes; código autoral sob MIT. As atribuições completas estão no arquivo `THIRD_PARTY.md` extraído junto ao código da aula.
+    As fotos são da versão filtrada Cats vs. Dogs distribuída no [tutorial TensorFlow](https://www.tensorflow.org/tutorials/images/transfer_learning). Os direitos dos dados e pesos pertencem às respectivas fontes; código autoral sob MIT. As atribuições completas estão no arquivo `THIRD_PARTY.md` extraído junto ao código do laboratório.
 
-    Bibliotecas de interação: [ipywidgets](https://ipywidgets.readthedocs.io/en/stable/) e suporte de widgets do Google Colab. Não é necessário usar a demonstração HTML do projeto.
+    Bibliotecas de interação: [ipywidgets](https://ipywidgets.readthedocs.io/en/stable/) e suporte de widgets do Google Colab.
     ''')
     notebook={"cells":cells,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},
               "language_info":{"name":"python"},"colab":{"name":"transfer_learning_demo.ipynb","toc_visible":True},

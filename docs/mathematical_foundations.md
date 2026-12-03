@@ -1,9 +1,12 @@
-# Fundamentação matemática do seminário
+# Fundamentação matemática de Transfer Learning
 
-Este complemento acompanha os 37 slides da exposição de 45 minutos e o [roteiro oral](../presentation/roteiro.md).
-As fórmulas dos slides priorizam a leitura em sala. Aqui explicitamos índices,
-aleatoriedade do treinamento e hipóteses. A derivação da cabeça logística é uma
-derivação apresentada neste material, sem atribuição de novidade científica.
+[Início](../README.md) · [Guia de aprendizado](learning-guide.md) · [Notebook](../notebooks/transfer_learning_demo.ipynb)
+
+Este texto desenvolve a formulação de domínio e tarefa, os objetivos de
+otimização e as hipóteses de generalização. A notação é conectada às estratégias
+do laboratório: treinamento do zero, extração de características e ajuste fino.
+Para acompanhar as derivações, use noções de álgebra linear, derivadas e
+probabilidade. A derivação da cabeça logística tem finalidade didática.
 
 ## Motivações e disponibilidade de rótulos
 

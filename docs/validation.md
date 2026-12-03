@@ -122,3 +122,16 @@ A versão foi validada com nbformat e executada integralmente em um kernel
 Jupyter novo, sem download de fotos e sem iniciar treinamento. O serviço Colab
 e o treinamento opcional não foram executados nesta alteração. A auditoria dos
 resultados atuais passou, incluindo a correspondência dos hashes dos fontes.
+
+## Exibição direta no VS Code
+
+O modo automático mantém widgets no Colab e usa saídas nativas no ambiente
+local. Foram executadas as nove células em um kernel novo, com fotografias
+reais do teste e backend Matplotlib Agg: uma saída JPEG e quatro PNG foram
+emitidas, sem `application/vnd.jupyter.widget-view+json` e sem treinamento.
+Isso verifica o conteúdo das saídas, além da simples conclusão das células.
+
+Os 18 testes passaram, incluindo a emissão de PNG sem criar widgets, a exibição
+de JPEG e a recusa de uma foto cujo hash difere do manifesto. O modo interativo
+continua coberto pelos testes dos callbacks. A execução no serviço Colab não
+foi repetida nesta alteração. O notebook público conserva outputs vazios.

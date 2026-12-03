@@ -2,6 +2,8 @@
 
 A atividade principal está em [`transfer_learning_demo.ipynb`](../notebooks/transfer_learning_demo.ipynb).
 Ela funciona dentro do Google Colab/Jupyter, com controles Python nas células.
+No VS Code/Jupyter local, o modo automático usa saídas diretas e parâmetros
+editáveis nas células; consulte o [guia para VS Code](vscode.md).
 O arquivo traz resultados reais e código leve incorporados; fotografias e pesos
 não são redistribuídos. A exploração não inicia treinamento.
 

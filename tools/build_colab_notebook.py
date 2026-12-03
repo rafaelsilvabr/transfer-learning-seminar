@@ -47,17 +47,20 @@ def build():
 
     **Para executar no Google Colab:** envie apenas este arquivo `.ipynb` e selecione **Ambiente de execução → Executar tudo**. A exploração usa CPU e não inicia treinamento. Os controles aparecem dentro do notebook.
 
+    **Para executar no VS Code:** selecione seu kernel Python no canto superior direito e clique em **Run All / Executar Tudo**. No modo automático, fotos, diagramas e gráficos aparecem como saídas diretas, sem depender do renderizador de widgets. Para explorar outra imagem ou limiar, altere os parâmetros da respectiva célula e execute-a novamente com **Shift+Enter**.
+
     O notebook é autocontido: traz os resultados reais, os históricos e os módulos de código necessários. Não exige copiar a pasta do projeto nem abrir uma página externa. Na primeira execução, verifica as bibliotecas de visualização e pode baixar as fotos da fonte oficial do TensorFlow (cerca de 69 MB). As fotos e os pesos não estão incorporados ao notebook.
 
     **Percurso de aprendizado:** formule uma hipótese, veja quais pesos aprendem, compare a mesma foto em A/B/C, examine os resultados do conjunto e entenda o custo acumulado. Ao final, você deverá conseguir explicar a diferença entre treinamento do zero, extração de características e ajuste fino.
 
     Para começar pelos conceitos, consulte o [guia de aprendizado](https://github.com/rafaelsilvabr/transfer-learning-seminar/blob/main/docs/learning-guide.md). A exploração usa uma execução com 256/64/128 imagens de treino/validação/teste e uma semente; suas conclusões são exploratórias.
 
-    Ao final há uma etapa opcional para repetir o treinamento, separada da exploração. O arquivo também funciona em Jupyter compatível com `ipywidgets`.
+    Ao final há uma etapa opcional para repetir o treinamento, separada da exploração. `MODO_EXIBICAO = "automatico"` usa controles no Colab e saídas diretas no VS Code/Jupyter local. Você também pode escolher `"interativo"` em um ambiente com widgets funcionando, ou `"estatico"` em qualquer ambiente.
     ''')
     bootstrap='''\
     #@title Preparar o laboratório (executar uma vez)
     BAIXAR_FOTOS = True #@param {type:"boolean"}
+    MODO_EXIBICAO = "automatico" #@param ["automatico", "interativo", "estatico"]
 
     import base64, hashlib, importlib.util, io, os, subprocess, sys, zipfile
     from pathlib import Path
@@ -72,6 +75,8 @@ def build():
         IN_COLAB = True
     except ImportError:
         IN_COLAB = False
+    assert MODO_EXIBICAO in {"automatico", "interativo", "estatico"}
+    INTERATIVO = IN_COLAB if MODO_EXIBICAO == "automatico" else MODO_EXIBICAO == "interativo"
     from IPython.display import display, HTML
 
     BUNDLE_SHA256 = "__DIGEST__"
@@ -97,13 +102,19 @@ def build():
     if BAIXAR_FOTOS:
         print("Preparando as fotografias do teste; o arquivo é conferido por SHA-256...")
         try:
-            lab.photo_root = download_photos(LAB_ROOT,[s["path"] for s in REGISTRADO["samples"]])
+            # Reaproveitar dados locais quando uma nova versão muda o pacote incorporado.
+            candidates = [base, base.parent, *base.glob(".transfer_learning_lab_*")] if not IN_COLAB else []
+            cached = next((candidate/"data/cats_and_dogs_filtered" for candidate in candidates
+                           if all((candidate/"data/cats_and_dogs_filtered"/s["path"]).is_file()
+                                  for s in REGISTRADO["samples"])), None)
+            lab.photo_root = cached or download_photos(LAB_ROOT,[s["path"] for s in REGISTRADO["samples"]])
             print("Fotografias prontas.")
         except Exception as exc:
             print("Não foi possível obter as fotos nesta tentativa:",str(exc))
             print("Você pode continuar com as predições reais ou executar esta célula novamente.")
     print("Pronto: resultados registrados carregados. Nenhum treinamento foi iniciado.")
     print("Execução original:",REGISTRADO["completed_utc"])
+    print("Exibição:", "controles interativos" if INTERATIVO else "fotos e gráficos diretos; edite os parâmetros das células e execute-as novamente")
     '''
     bootstrap=textwrap.dedent(bootstrap).replace("__DIGEST__",digest).replace("__ENCODED__",encoded)
     cell("code",bootstrap,title="setup")
@@ -118,23 +129,45 @@ def build():
 
     Escolha antes de consultar os resultados. Depois vamos discutir o que sustentou ou contrariou a hipótese.
     ''')
-    cell("code","display(lab.hypothesis_view())")
+    cell("code",'''\
+    HIPOTESE = None  # No modo direto: None, "A", "B" ou "C".
+    if INTERATIVO:
+        display(lab.hypothesis_view())
+    else:
+        lab.hypothesis_static(HIPOTESE)
+    ''')
     cell("markdown",'''\
     ## 2. Quem aprende?
 
-    Alterne A/B/C. As cores e os rótulos indicam pesos fixos e ajustáveis. Os grupos do desenho são esquemáticos.
+    Alterne A/B/C nos controles ou mude `ESTRATEGIA` na célula abaixo. As cores e os rótulos indicam pesos fixos e ajustáveis. Os grupos do desenho são esquemáticos.
 
     **Pergunta:** congelar impede a passagem da imagem? Não. A base continua calculando características. Em B/C, todas as Batch Normalization permanecem fixas, inclusive dentro dos blocos superiores liberados em C.
     ''')
-    cell("code","display(lab.learning_view())")
+    cell("code",'''\
+    ESTRATEGIA = "B"  # "A", "B" ou "C"; execute novamente para atualizar o diagrama.
+    if INTERATIVO:
+        display(lab.learning_view())
+    else:
+        lab.learning_static(ESTRATEGIA)
+    ''')
     cell("markdown",'''\
     ## 3. A mesma foto, três decisões
 
-    Escolha uma das 128 imagens do teste. Compare a saída para cão e, depois, marque **Revelar classe real**. O primeiro exemplo destaca uma discordância entre B e C, quando existe, para discussão; ele não representa sozinho o teste inteiro.
+    Escolha uma das 128 imagens do teste. Compare a saída para cão e, depois, marque **Revelar classe real** ou defina `REVELAR_CLASSE = True`. O primeiro exemplo destaca uma discordância entre B e C, quando existe, para discussão; ele não representa sozinho o teste inteiro.
 
     Mova o limiar e veja a decisão mudar sem alterar os pesos. A saída sigmoid não é garantia de calibração. O controle serve para entender a regra; escolher um limiar para uso real exige validação separada. As métricas oficiais abaixo usam sempre **0,50**.
+
+    No modo direto, altere `IMAGEM` e `LIMIAR` e execute novamente a célula abaixo. `IMAGEM = None` seleciona o exemplo inicial; um número entre 1 e 128 seleciona outra foto.
     ''')
-    cell("code","display(lab.sample_view())")
+    cell("code",'''\
+    IMAGEM = None  # None para o exemplo inicial, ou um número de 1 a 128.
+    LIMIAR = 0.50
+    REVELAR_CLASSE = False
+    if INTERATIVO:
+        display(lab.sample_view())
+    else:
+        lab.sample_static(None if IMAGEM is None else IMAGEM - 1, LIMIAR, REVELAR_CLASSE)
+    ''')
     cell("markdown",'''\
     ## 4. Compare o conjunto, além de uma imagem
 
@@ -146,17 +179,29 @@ def build():
     cell("markdown",'''\
     ### O caminho de aprendizagem
 
-    Troque entre perda e acurácia. Cada coluna mostra as épocas daquela etapa. As curvas de treino incluem augmentation e dropout; a validação usa inferência. A tabela consolidada de treino limpo tem outra condição de avaliação.
+    Troque entre perda e acurácia nos controles ou em `CURVA`. Cada coluna mostra as épocas daquela etapa. As curvas de treino incluem augmentation e dropout; a validação usa inferência. A tabela consolidada de treino limpo tem outra condição de avaliação.
     ''')
-    cell("code","display(lab.history_view())")
+    cell("code",'''\
+    CURVA = "loss"  # "loss" para perda ou "accuracy" para acurácia.
+    if INTERATIVO:
+        display(lab.history_view())
+    else:
+        lab.history_static(CURVA)
+    ''')
     cell("markdown",'''\
     ## 5. Quanto custa chegar a C?
 
-    Alterne **Custo acumulado** e **Etapa isolada**. C herda o treinamento de B, portanto o custo para obter C soma B e seu ajuste adicional. Esses tempos foram medidos na CPU desta execução e não preveem a duração no Colab.
+    Alterne **Custo acumulado** e **Etapa isolada** nos controles ou em `CUSTO_ACUMULADO`. C herda o treinamento de B, portanto o custo para obter C soma B e seu ajuste adicional. Esses tempos foram medidos na CPU desta execução e não preveem a duração no Colab.
 
     O cronômetro cobre `model.fit`, com validação e checkpoints. Download, avaliação final e pré-treinamento externo ficam fora desses tempos.
     ''')
-    cell("code","display(lab.cost_view())")
+    cell("code",'''\
+    CUSTO_ACUMULADO = True  # False para mostrar apenas a duração de cada etapa.
+    if INTERATIVO:
+        display(lab.cost_view())
+    else:
+        lab.cost_static(CUSTO_ACUMULADO)
+    ''')
     cell("markdown",'''\
     ## Discussão e conexão matemática
 

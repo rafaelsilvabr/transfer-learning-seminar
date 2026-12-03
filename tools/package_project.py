@@ -16,6 +16,9 @@ def package():
     for folder in DIRECTORIES:
         sources += [p for p in (ROOT / folder).rglob("*") if p.is_file()
                     and "__pycache__" not in p.parts and p.suffix != ".pyc"
+                    and not any(part.startswith(".transfer_learning_lab_") or
+                                part in {".ipynb_checkpoints", "training_env"}
+                                for part in p.relative_to(ROOT).parts)
                     and not p.name.endswith(".inspect.ndjson")]
     assert all(p.is_file() for p in sources)
     assert all(p.suffix not in (".h5", ".keras", ".jpg") for p in sources)

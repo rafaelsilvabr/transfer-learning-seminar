@@ -84,6 +84,11 @@ a rede. Para entender o que foi medido e os limites da comparação, consulte o
 [relatório experimental](results/REPORT.md). Uma execução pequena não determina
 qual estratégia será melhor em qualquer problema.
 
+**No VS Code:** selecione o kernel Python e use **Run All / Executar Tudo**.
+O modo automático mostra fotos e gráficos diretamente, sem exigir widgets.
+Altere os parâmetros das células para explorar outras imagens, limiares e curvas.
+Consulte o [guia para VS Code](docs/vscode.md).
+
 ## Materiais para consulta
 
 | Material | O que você encontra |

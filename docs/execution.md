@@ -12,6 +12,10 @@ registradas e não requer instalar TensorFlow. Os controles aparecem nas célula
 `EXECUTAR_TREINO = False` mantém apenas a exploração. Ativar o treinamento
 instala as dependências em um ambiente separado e cria uma nova execução.
 
+No VS Code/Jupyter local, o modo automático emite fotos e gráficos diretamente,
+sem widgets. Selecione um kernel Python, use **Run All** e altere os parâmetros
+das células para explorar. Veja o [guia para VS Code](vscode.md).
+
 ## Treinamento local
 
 Use Python **3.11 ou 3.12**. Na raiz do repositório, crie um ambiente virtual e

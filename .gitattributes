@@ -1,0 +1,7 @@
+# Preserve the exact bytes audited in COMPLETE.json, environment.json and audit.json.
+* text=auto
+src/** -text
+configs/** -text
+results/metrics/** -text
+notebooks/*.ipynb -text
+*.pptx -text

@@ -12,7 +12,8 @@ de adaptação. As conclusões respeitam o tamanho e o orçamento da execução.
 ## Entregáveis
 
 - [`docs/classroom_demo.md`](docs/classroom_demo.md): como usar o protótipo em sala, explorar sem treinar e repetir o experimento.
-- [`presentation/slides.pptx`](presentation/slides.pptx): 32 slides editáveis, com notas do apresentador.
+- [`presentation/slides.pptx`](presentation/slides.pptx): 37 slides editáveis, com notas do apresentador.
+- [`presentation/ufg_template.pptx`](presentation/ufg_template.pptx): capa e layout INF/UFG derivados do modelo fornecido pelo apresentador, sem o conteúdo do projeto de doutorado original.
 - [`presentation/roteiro.md`](presentation/roteiro.md): falas sugeridas para 45 minutos, com pausas, transições e perguntas prováveis.
 - [`presentation/assets/README.md`](presentation/assets/README.md): ilustrações para projeção em sala de aula, usos e prompts.
 - [`presentation/references.bib`](presentation/references.bib): bibliografia verificada.
@@ -25,7 +26,7 @@ de adaptação. As conclusões respeitam o tamanho e o orçamento da execução.
 
 A apresentação começa com aplicações publicadas em imagens médicas, doenças de
 plantas, indicadores estimados por satélite, transferência de CNNs entre mercados
-financeiros e previsão de tráfego celular entre cidades. Os seis slides de contexto acrescentam-se aos 24 anteriores; dois slides adicionais orientam a atividade no Colab. Depois desenvolve a intuição de reutilizar uma representação, introduz
+financeiros e previsão de tráfego celular entre cidades. Os seis slides de contexto acrescentam-se aos 24 anteriores; dois slides adicionais orientam a atividade no Colab, e três antecipam as motivações, os regimes de rótulos e a comparação dos métodos. Depois desenvolve a intuição de reutilizar uma representação, introduz
 domínio/tarefa e o classificador antes das funções de perda e da otimização, e
 depois especializa a discussão no protocolo e nos resultados. A duração de 45
 minutos inclui explicações e pausas de leitura. Perguntas finais ficam além

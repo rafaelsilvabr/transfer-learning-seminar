@@ -53,7 +53,17 @@ contém amostras ou figuras desses trabalhos.
 | Jiang, Kelly e Xiu (2023) | *(Re-)Imag(in)ing Price Trends*, *The Journal of Finance* 78(6), 3193–3249. DOI [10.1111/jofi.13268](https://doi.org/10.1111/jofi.13268). [Página editorial Wiley](https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.13268) e PDF do periódico hospedado em Yale consultados. Primeira publicação online: 02/08/2023. Edição: dezembro/2023. | Seção V.A: CNN estimada nos EUA aplicada a imagens de preço/volume de outros mercados sem retreinar os pesos. É transferência direta, distinta da extração e do fine-tuning do piloto. Não reproduzimos números de retorno ou Sharpe. |
 | Wu et al. (2022) | *Deep Transfer Learning Across Cities for Mobile Traffic Prediction*, *IEEE/ACM Transactions on Networking* 30(3), 1255–1267. DOI [10.1109/TNET.2021.3136707](https://doi.org/10.1109/TNET.2021.3136707). [Registro institucional primário](https://experts.azregents.edu/en/publications/deep-transfer-learning-across-cities-for-mobile-traffic-predictio/) conferido, com autores, resumo e BibTeX. Edição: 01/06/2022. A resolução editorial do DOI não ficou acessível na ferramenta; não afirmamos acesso ao texto integral. | CCTP: conhecimento espaço-temporal da cidade com muitos dados, adaptação entre distribuições e transferência entre grupos para previsão em cidade com poucos dados. Trata-se de tráfego de rede celular. O diagrama resume o método, sem equipará-lo ao congelamento da MobileNetV2. |
 
-Os dois casos são aplicações acadêmicas publicadas. Não alegamos implantação
+## Rótulos e supervisão, consulta em 02/12/2026
+
+- Chen, Kornblith, Norouzi e Hinton (2020), *A Simple Framework for Contrastive Learning of Visual Representations*, ICML/PMLR 119, 1597–1607. Autores, edição, páginas e distinção entre pré-treinamento sem rótulos e avaliação supervisionada conferidos nos [proceedings](https://proceedings.mlr.press/v119/chen20j.html).
+- Sohn et al. (2020), *FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence*, NeurIPS 33. Autores e mecanismo de consistência/pseudorrótulos conferidos no [registro oficial](https://proceedings.neurips.cc/paper/2020/hash/06964dce9addb1c5cb5d6e3d9838f733-Abstract.html).
+- Radford et al. (2021), *Learning Transferable Visual Models From Natural Language Supervision*, ICML/PMLR 139, 8748–8763. Autores, edição e transferência zero-shot por descrição das classes conferidos nos [proceedings](https://proceedings.mlr.press/v139/radford21a.html).
+
+Essas referências situam regimes de supervisão e alternativas. Seus métodos e
+resultados não foram reproduzidos no piloto. Ausência de rótulos no destino
+não equivale à ausência de supervisão externa durante o pré-treinamento.
+
+Os dois casos de aplicações anteriores são pesquisas publicadas. Não alegamos implantação
 comercial nem resultados adicionais no experimento local. O exemplo de 2022
 complementa a revisão recente por tratar diretamente da transferência entre
 cidades para tráfego celular.

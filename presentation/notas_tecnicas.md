@@ -1,6 +1,6 @@
 # Notas técnicas do apresentador
 
-32 slides, total planejado de **45 minutos**. Roteiro oral de ensaio em roteiro.md.
+37 slides, total planejado de **45 minutos**. Roteiro oral de ensaio em roteiro.md.
 
 ## 1. Transfer Learning em redes neurais (00:00–00:45)
 
@@ -32,7 +32,7 @@ Aponte os três cenários da esquerda para a direita. Mantenha a explicação no
 NOTAS E FONTES:
 Exemplos de pesquisa: Kermany et al. (2018), DOI10.1016/j.cell.2018.02.010; Mohanty et al. (2016), DOI10.3389/fpls.2016.01419; Jean et al. (2016), DOI10.1126/science.aaf7894. A síntese sobre custos de supervisão é motivação didática, não uma estimativa de economia desses artigos. Ilustração gerada para a aula, sem exames reais, diagnósticos de plantas ou mapas de pesquisa.
 
-## 3. Imagens médicas: classificação de exames (01:30–02:30)
+## 3. Imagens médicas: classificação de exames (01:30–02:20)
 
 FALA SUGERIDA:
 O primeiro caso envolve imagens de tomografia de coerência óptica da retina, chamadas OCT. A tarefa de destino é classificar esses exames. A origem da representação, porém, pode ser uma grande coleção de imagens naturais.
@@ -49,7 +49,7 @@ Percorra origem, representação e classificação de OCT. Explique OCT uma vez 
 NOTAS E FONTES:
 Kermany, Daniel S. et al. (2018). Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning. Cell172(5):1122-1131.e9, 22/02/2018. DOI10.1016/j.cell.2018.02.010. Página editorial: https://www.sciencedirect.com/science/article/pii/S0092867418301545. Metadados e descrição de transferência ImageNet/OCT recuperados no índice editorial; abertura direta retornou403. Não reproduzimos taxas de desempenho nem extrapolamos validade clínica.
 
-## 4. Agricultura: reconhecimento de doenças em folhas (02:30–03:30)
+## 4. Agricultura: reconhecimento de doenças em folhas (02:20–03:10)
 
 FALA SUGERIDA:
 O segundo exemplo é reconhecer categorias de cultura e doença a partir de fotografias de folhas. Mohanty, Hughes e Salathé, em 2016, estudaram esse problema com o conjunto PlantVillage e compararam redes treinadas do zero com transferência de modelos do ImageNet.
@@ -66,7 +66,7 @@ Aponte a mudança de categorias do ImageNet para classes de folhas. Use o contra
 NOTAS E FONTES:
 Mohanty, Sharada P.; Hughes, David P.; Salathé, Marcel (2016). Using Deep Learning for Image-Based Plant Disease Detection. Frontiers in Plant Science7:1419, publicado22/09/2016. DOI10.3389/fpls.2016.01419. Fonte primária: https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full. O trabalho compara AlexNet/GoogLeNet com transferência ImageNet e inicialização do zero e relata queda na avaliação de imagens externas. Não incluímos métricas do artigo no gráfico do piloto.
 
-## 5. Satélites: estimativa de indicadores locais (03:30–04:45)
+## 5. Satélites: estimativa de indicadores locais (03:10–04:10)
 
 FALA SUGERIDA:
 O terceiro exemplo mostra que transferir uma representação pode apoiar uma tarefa que nem sequer termina em classificação. Jean e colaboradores, na Science de 2016, usaram imagens de satélite e dados de pesquisas locais para estimar indicadores econômicos, como consumo e bens.
@@ -85,7 +85,7 @@ Percorra ImageNet, tarefa intermediária e indicador de destino. Distinga o sina
 NOTAS E FONTES:
 Jean, Neal; Burke, Marshall; Xie, Michael; Davis, W. Matthew Alampay; Lobell, David B.; Ermon, Stefano (2016). Combining satellite imagery and machine learning to predict poverty. Science353(6301):790-794,19/08/2016. DOI10.1126/science.aaf7894. PDF primário no site de coautor: https://wmadavis.com/papers/JeanEtAl2016.pdf. Fluxo resumido pedagogicamente: ImageNet, predição de luminosidade noturna a partir de imagens diurnas, características para indicadores com supervisão de pesquisas. Não é classificação individual de pessoas e não apresentamos taxas como promessa de generalização.
 
-## 6. Mercado financeiro: transferência entre mercados (04:45–06:00)
+## 6. Mercado financeiro: transferência entre mercados (04:10–05:10)
 
 FALA SUGERIDA:
 Um exemplo financeiro usa a própria representação visual de dados de mercado. Jiang, Kelly e Xiu, no Journal of Finance de 2023, representam históricos de preço e volume de ações como imagens e treinam uma CNN para prever a direção de retornos futuros.
@@ -102,7 +102,7 @@ Percorra ações dos EUA, CNN preservada e outros mercados. Destaque a transfer�
 NOTAS E FONTES:
 Jiang, Jingwen; Kelly, Bryan; Xiu, Dacheng (2023). (Re-)Imag(in)ing Price Trends. The Journal of Finance78(6):3193-3249. DOI10.1111/jofi.13268. Seção V.A, pp.3233-3235: transferência internacional com CNN estimada nos EUA, sem retreinamento no destino. A entrada contém imagens de histórico de preço e volume; o alvo é direção de retorno futuro. Fonte primária: https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.13268. PDF de periódico no site de Yale conferido. Edição dezembro2023, primeira publicação online02/08/2023. Não usamos ImageNet neste exemplo, não presumimos ajuste fino e não reproduzimos retornos ou Sharpe como promessa de desempenho futuro.
 
-## 7. Redes móveis: previsão de tráfego celular (06:00–07:15)
+## 7. Redes móveis: previsão de tráfego celular (05:10–06:10)
 
 FALA SUGERIDA:
 Em redes móveis, considere uma cidade com histórico abundante de tráfego celular e outra com poucas observações. Queremos prever a demanda futura na segunda sem depender apenas de seu histórico limitado.
@@ -119,7 +119,7 @@ Aponte origem rica em dados e destino com poucos dados. Explique que o tráfego 
 NOTAS E FONTES:
 Wu, Qiong; He, Kaiwen; Chen, Xu; Yu, Shuai; Zhang, Junshan (2022). Deep Transfer Learning Across Cities for Mobile Traffic Prediction. IEEE/ACM Transactions on Networking30(3):1255-1267. DOI10.1109/TNET.2021.3136707. Edição01/06/2022. Registro institucional primário com autores, resumo e metadados: https://experts.azregents.edu/en/publications/deep-transfer-learning-across-cities-for-mobile-traffic-predictio/. DOI editorial não acessível pela ferramenta na consulta. O CCTP pré-treina um modelo espaço-temporal na cidade de origem, inclui adaptador adversarial entre domínios e transferência entre clusters. O slide é uma síntese conceitual, sem detalhar GAN nem atribuir a este caso a política de congelamento da MobileNetV2. Não confundir tráfego de rede móvel com fluxo viário.
 
-## 8. Custo de aprender representações (07:15–08:30)
+## 8. Custo de aprender representações (06:10–06:55)
 
 FALA SUGERIDA:
 Uma CNN treinada do zero precisa aprender uma representação e uma regra de decisão usando os dados disponíveis. Em um alvo pequeno, muitos parâmetros precisam ser estimados com poucos exemplos. Isso motiva reutilizar pesos obtidos em uma tarefa com supervisão abundante.
@@ -142,7 +142,65 @@ A quantidade de pesos atualizados também influencia memória e backpropagation,
 
 Fontes: Iman et al. (2023), https://doi.org/10.3390/technologies11020040. Zhao et al. (2024), https://doi.org/10.1016/j.eswa.2023.122807.
 
-## 9. Pergunta de pesquisa e percurso (08:30–09:15)
+## 9. Motivações para Transfer Learning (06:55–07:45)
+
+FALA SUGERIDA:
+A implementação parte de três restrições. Primeiro, obter rótulos pode exigir especialistas, tempo e dinheiro. Isso limita quantos exemplos do destino estão disponíveis para aprender uma representação inteira. Segundo, o orçamento local de treinamento pode ser pequeno. Uma base previamente aprendida oferece um ponto de partida, embora seu custo externo continue existindo. Terceiro, precisamos de padrões úteis ao novo problema.
+
+Esses fatores motivam testar transferência, mas não garantem benefício. Uma origem pouco relacionada pode trazer padrões inadequados. No nosso piloto, poucos exemplos rotulados e orçamento curto motivam começar pela cabeça congelada e avaliar depois o ajuste fino.
+
+ORIENTAÇÃO:
+Apontar cada restrição e relacionar a um caso inicial: especialista em exames, histórico escasso em uma nova cidade e padrões compartilhados entre tarefas. Não apresentar economia de rótulos como resultado medido no piloto.
+
+NOTAS E FONTES:
+Fundamentação conceitual: Pan e Yang (2010), DOI 10.1109/TKDE.2009.191; Iman et al. (2023), DOI 10.3390/technologies11020040. São razões para avaliar transferência, não garantias nem resultados desta execução. O experimento mede um orçamento fixo de rótulos; não estima uma curva de eficiência amostral. O pré-treinamento externo não entra no tempo local.
+
+## 10. Quando a transferência faz sentido? (07:45–08:45)
+
+FALA SUGERIDA:
+A referência visual resume três condições favoráveis. Primeiro, origem e destino precisam de entradas ou representações compatíveis. Não precisam conter as mesmas observações; aqui, ambos trabalham com imagens RGB. Segundo, é comum que a origem tenha muito mais dados do que o destino. Isso torna atraente reutilizar o aprendizado anterior, mas a desigualdade no tamanho dos conjuntos não é uma condição universal nem garante benefício.
+
+Terceiro, as características aprendidas devem ser úteis à tarefa de destino. Contornos e texturas podem ajudar a reconhecer gatos e cães; características muito especializadas podem transferir pior. No projeto, isso motiva testar a base fixa antes de liberar parte dela.
+
+Esses critérios orientam uma hipótese. Validação, comparação com treino do zero e teste reservado é que sustentam a avaliação no destino.
+
+ORIENTAÇÃO:
+Relacionar a imagem RGB da origem ao destino e separar compatibilidade de entrada de igualdade de exemplos. Usar S e T para não confundir origem/destino com os braços A/B/C do piloto.
+
+NOTAS E FONTES:
+Síntese didática inspirada na referência visual de aula fornecida pelo usuário, identificada como Andrew Ng. Fundamentação acadêmica: Pan e Yang (2010), DOI 10.1109/TKDE.2009.191; Yosinski et al. (2014), How transferable are features in deep neural networks? Os critérios não são condições necessárias e suficientes. Transferência também pode envolver espaços heterogêneos se houver alinhamento adequado; a apresentação enfatiza o caso de imagens compatíveis. O piloto não mede uma curva de rótulos nem a divergência dos domínios.
+
+## 11. Rótulos escassos e ausência de rótulos (08:45–09:45)
+
+FALA SUGERIDA:
+Convém separar o regime de supervisão do reaproveitamento de conhecimento. Com poucos rótulos no destino, podemos treinar a cabeça de uma representação pronta ou ajustar parte dela. Se há uma pequena parte rotulada e muitos exemplos sem rótulo, métodos semissupervisionados combinam esses grupos e podem ser associados à transferência. FixMatch é um exemplo de consistência e pseudorrótulos.
+
+Sem rótulos no destino, a BCE supervisionada do nosso piloto não pode ser calculada. Auto-supervisão, como SimCLR, aprende representações com objetivos definidos a partir dos próprios dados; isso não fornece automaticamente a decisão gato ou cão. Adaptação de domínio pode usar rótulos da origem e destino não rotulado, sob hipóteses próprias. Zero-shot é outra possibilidade quando o modelo pré-treinado e a descrição das classes são compatíveis, como em CLIP.
+
+Portanto, transferência e tipo de supervisão podem ser combinados. O piloto continua supervisionado no destino.
+
+ORIENTAÇÃO:
+Destacar a diferença entre poucos rótulos e nenhum. A tabela apresenta regimes de dados; não são braços adicionais implementados. Reservar detalhes de SimCLR, FixMatch e CLIP para as notas e perguntas.
+
+NOTAS E FONTES:
+Pan e Yang (2010): taxonomia de transferência. Chen, Kornblith, Norouzi e Hinton (2020), SimCLR, ICML/PMLR119:1597–1607, https://proceedings.mlr.press/v119/chen20j.html. Sohn et al. (2020), FixMatch, NeurIPS33, https://proceedings.neurips.cc/paper/2020/hash/06964dce9addb1c5cb5d6e3d9838f733-Abstract.html. Radford et al. (2021), CLIP, ICML/PMLR139:8748–8763, https://proceedings.mlr.press/v139/radford21a.html. A auto-supervisão aprende representações sem rótulos manuais na etapa de pré-treinamento; linear probing supervisionado ainda usa rótulos. Pseudorrótulos não eliminam a necessidade de avaliação independente. Zero-shot usa supervisão prévia externa e pode sofrer mudança de domínio. Nenhum desses métodos adicionais foi executado no piloto.
+
+## 12. Treinamento do zero e transferência (09:45–10:45)
+
+FALA SUGERIDA:
+Agora podemos comparar as decisões de treinamento em alto nível. Do zero, base e cabeça começam aleatórias e aprendem no destino. Isso evita depender de uma representação externa, mas aprender tudo com poucos exemplos e poucas atualizações pode ser difícil.
+
+Na extração de características, a base pronta permanece fixa e só a cabeça aprende. Há menos variáveis de otimização e menor capacidade de adaptar a representação. No ajuste fino, continuamos a partir da solução anterior e liberamos também parte da base. Isso aumenta a flexibilidade e exige cuidado com sobreajuste e taxa de aprendizado.
+
+Não há um vencedor universal. A escolha depende de dados rotulados, relação entre domínios e orçamento. O procedimento didático será testar B como referência, liberar parte da base em C e comparar com A sob o protocolo declarado. A formulação matemática a seguir tornará explícitas essas restrições.
+
+ORIENTAÇÃO:
+Ler as linhas como escolhas sobre inicialização e parâmetros atualizados. Destacar flexibilidade versus necessidade de dados e validação; não confundir quantidade de parâmetros treináveis com custo de inferência.
+
+NOTAS E FONTES:
+Pan e Yang (2010); Yosinski et al. (2014), https://proceedings.neurips.cc/paper/2014/hash/375c71349b295fbe2dcdca9206f20a06-Abstract.html ; guia Keras, https://keras.io/guides/transfer_learning/. A tabela descreve a configuração do projeto: C continua B. Os três braços têm mesma arquitetura de inferência; A treina BN e B/C preservam BN. Orçamento, supervisão externa e política de BN diferem e limitam a atribuição causal. Semissupervisão e auto-supervisão são regimes/objetivos que podem compor o pré-treinamento ou a adaptação; não equivalem por definição à transferência.
+
+## 13. Pergunta de pesquisa e percurso (10:45–11:30)
 
 FALA SUGERIDA:
 Os exemplos levantam duas perguntas: o que uma rede reutiliza e quais evidências mostram que isso ajuda no destino?
@@ -157,26 +215,41 @@ Apresente as perguntas orientadoras. Aponte os blocos do percurso sem introduzir
 NOTAS E FONTES:
 Perguntas e percurso elaborados para este seminário. A hipótese depende da relação entre origem e alvo e não antecipa os resultados.
 
-## 10. Intuição: reutilizar uma representação (09:15–11:00)
+## 14. Intuição: reutilizar uma representação (11:30–13:00)
 
 FALA SUGERIDA:
-Vamos começar sem equações. Uma representação transforma pixels em informações que tornam uma decisão mais fácil. Em vez de entregar à cabeça cada valor de cor isoladamente, a base convolucional produz um resumo aprendido da imagem.
+O primeiro desenho mostra o fluxo geral. Na origem, um modelo aprende com muitos exemplos do ImageNet. Para o destino, usamos a mesma arquitetura de base, inicializada com os pesos já aprendidos, e acrescentamos uma cabeça para gato ou cão. Não estamos copiando as imagens de origem para o pequeno conjunto do destino.
 
-Uma analogia limitada é aprender a observar. Depois de trabalhar com muitas imagens, a rede pode responder a padrões que também aparecem em um novo problema. Isso não significa que ela raciocine como uma pessoa ou reconheça automaticamente qualquer categoria. A utilidade precisa ser avaliada no destino.
+O que passa entre os modelos são parâmetros que codificam uma representação. A adaptação usa os rótulos do destino: podemos manter a base fixa e aprender só a cabeça, ou ajustar também parte da base. A seta descreve a transferência de parâmetros adotada neste projeto; a literatura inclui outras formas de transferência.
 
-No desenho, a base é responsável pela representação. A cabeça relaciona essa representação aos rótulos do problema atual. Trocar de uma classificação com muitas classes para gato ou cão exige uma nova decisão. Uma mesma representação pode oferecer informações úteis para essa decisão, mas também pode carregar especializações que atrapalham.
-
-Agora comparem as duas estratégias. Na extração de características, preservamos a forma de representar e aprendemos apenas a decisão. No ajuste fino, também permitimos modificar parte da representação. O caminho de processamento da imagem continua existindo nas duas situações.
-
-Façamos uma pausa: se a nova tarefa mudar de gato versus cão para uma modalidade de imagem muito diferente, vocês esperariam que a mesma representação tivesse a mesma utilidade? Não precisamos responder com uma regra universal. Essa pergunta prepara a distinção formal entre domínio e tarefa e a discussão de mudança de distribuição.
+O conhecimento anterior oferece um ponto de partida, mas sua utilidade precisa ser avaliada na nova tarefa. O próximo desenho abre essa base em blocos para mostrar a intervenção na rede.
 
 ORIENTAÇÃO:
-Percorra imagem, representação e decisão. Reserve 20 segundos para a reflexão sobre uma nova modalidade. Explique azul como fixo e laranja como ajustável.
+Percorrer os dados da origem, o modelo e a seta de pesos para o destino. Distinguir transferência de parâmetros de transferência dos exemplos. Abrir a rede no slide seguinte.
 
 NOTAS E FONTES:
 Diagrama conceitual autoral. Representação distribuída não equivale a um conjunto literal de detectores semânticos. Fontes de contexto: Pan e Yang (2010), DOI 10.1109/TKDE.2009.191; Iman et al. (2023), DOI 10.3390/technologies11020040.
 
-## 11. Domínio, tarefa e transferência (11:00–13:00)
+Diagrama autoral de fluxo origem/destino inspirado na terceira referência visual fornecida pelo usuário. Usamos S/T para evitar confusão com os braços experimentais A/B/C. A inicialização com pesos é a forma de transferência do projeto, não uma definição exclusiva de toda a área. Não afirmamos que muitos dados na origem sejam condição necessária e suficiente.
+
+## 15. O que mudamos na rede neural? (13:00–14:20)
+
+FALA SUGERIDA:
+O desenho é esquemático. Cada coluna resume uma etapa da representação, e não uma camada literal da MobileNetV2. A rede de origem tinha uma cabeça para mil classes. Na implementação carregamos a base com include_top=False: conceitualmente deixamos essa cabeça de fora e conectamos uma cabeça nova para gato ou cão.
+
+Em B, a representação pré-treinada permanece fixa. Apenas os pesos e o viés da nova cabeça aprendem com os exemplos rotulados do destino. Mesmo congelada, a base continua calculando características a cada imagem.
+
+Em C, começamos no melhor checkpoint de B e liberamos as convoluções dos blocos superiores a partir de block_13_expand, além da cabeça. A taxa de aprendizado é menor e o otimizador é novo. Todas as Batch Normalization continuam fixas, inclusive nos blocos superiores.
+
+Agora o que chamamos de transferência fica visível: preservamos conhecimento na base, substituímos a decisão original e escolhemos quanto da representação poderá ser adaptado.
+
+ORIENTAÇÃO:
+Percorrer a linha da origem e apontar a cabeça omitida. Depois comparar as linhas B/C: cinza é fixo no destino, azul é ajustável. Explicar que o número de círculos não corresponde a neurônios ou camadas reais.
+
+NOTAS E FONTES:
+Diagrama autoral inspirado na referência visual fornecida pelo usuário (aula identificada como Andrew Ng), adaptado ao protocolo MobileNetV2 do seminário. Colunas e círculos são abstrações de blocos, sem correspondência literal a uma CNN densa. Origem: ImageNet, 1000 classes; o código usa include_top=False e não chega a carregar/apagar a cabeça original. B usa base fixa e Dense(1,sigmoid); C continua B, libera convoluções superiores e preserva todas as BN. Fontes: Sandler et al. (2018); guia Keras https://keras.io/guides/transfer_learning/ ; src/models.py. A figura não apresenta resultados ou pesos medidos.
+
+## 16. Domínio, tarefa e transferência (14:20–15:50)
 
 FALA SUGERIDA:
 Agora vamos dar nomes precisos às distinções que acabamos de visualizar. Na formulação de Pan e Yang, distinguimos domínio e tarefa. O domínio D reúne o espaço de entradas X e a distribuição marginal P de X. A tarefa T reúne os rótulos Y e a relação preditiva que desejamos aprender, representada aqui por P de Y dado X.
@@ -205,7 +278,7 @@ Fonte: Pan e Yang (2010), https://doi.org/10.1109/TKDE.2009.191.
 
 Formulação: D=(X,P_X), T=(Y,P(Y|X)); origem S e destino T. D é uma distribuição/espaço, enquanto S_T={(x_i,y_i)} é amostra finita. A mudança de cabeça multiclasse para binária muda a tarefa. A notação probabilística explicita o alvo preditivo da definição de Pan e Yang.
 
-## 12. Representação e classificador (13:00–14:45)
+## 17. Representação e classificador (15:50–17:05)
 
 FALA SUGERIDA:
 Escrevemos a representação como z igual a h de x com parâmetros theta. Após a média global, a MobileNetV2 de largura um produz um vetor com mil duzentas e oitenta componentes. A cabeça usa pesos w e viés b, agrupados em phi.
@@ -230,7 +303,7 @@ Fontes: Sandler et al. (2018), https://doi.org/10.1109/CVPR.2018.00474. Keras Ap
 
 Definição: z=h(x;theta) em R^1280, phi=(w,b), p=sigmoid(w^T z+b). A cabeça tem 1281 parâmetros. Yosinski et al. (2014), https://proceedings.neurips.cc/paper_files/paper/2014/hash/532a2f85b6977104bc93f8580abbb330-Abstract.html. Interpretação visual distribuída e esquemática.
 
-## 13. MobileNetV2 no estudo de caso (14:45–16:15)
+## 18. MobileNetV2 no estudo de caso (17:05–18:30)
 
 FALA SUGERIDA:
 Já localizamos a base e a cabeça. Agora podemos especializar essa decomposição na arquitetura usada. MobileNetV2 organiza parte importante da computação em blocos com expansão por convolução um por um, uma convolução depthwise e uma projeção linear um por um.
@@ -249,7 +322,7 @@ Percorra o bloco da esquerda para a direita. Depois aponte a separação base/ca
 NOTAS E FONTES:
 Sandler et al. (2018), MobileNetV2: Inverted Residuals and Linear Bottlenecks, DOI 10.1109/CVPR.2018.00474. Implementação src/models.py. O diagrama omite BN e ReLU6 e mostra residual apenas sob compatibilidade de dimensões e stride.
 
-## 14. Da probabilidade ao objetivo de treino (16:15–18:00)
+## 19. Da probabilidade ao objetivo de treino (18:30–20:00)
 
 FALA SUGERIDA:
 O classificador produz uma probabilidade, mas ainda precisamos definir o que significa aprender. Para uma imagem rotulada como cão, desejamos alta probabilidade de cão. Para uma imagem de gato, desejamos baixa probabilidade de cão.
@@ -268,7 +341,7 @@ Comece pelo exemplo y=1 antes de ler a fórmula geral. Pause entre a perda de um
 NOTAS E FONTES:
 Definição da entropia cruzada binária, logaritmo natural. Valores ilustrativos calculados: -log(0.9)=0.1053605, -log(0.1)=2.3025851. Não são dados experimentais. Ver docs/mathematical_foundations.md, seção 2.
 
-## 15. Feature Extraction como otimização restrita (18:00–19:45)
+## 20. Feature Extraction como otimização restrita (20:00–21:30)
 
 FALA SUGERIDA:
 Com a perda definida, podemos localizar o aprendizado em B. O diagrama mostra o mesmo processamento da imagem, mas agora a restrição aparece no objetivo matemático.
@@ -297,7 +370,7 @@ Fonte: guia oficial Keras, https://keras.io/guides/transfer_learning/.
 
 BCE: ell(y,p)=-y log p-(1-y) log(1-p). Rhat_T(theta,phi)=1/n sum_i ell(y_i,f(x_i;theta,phi)). B minimiza apenas em phi com theta=theta_S. A atualização de theta é zero, embora sua derivada possa existir. Com features fixas, a cabeça logística tem Hessiana positiva semidefinida. Augmentation e dropout independentes de phi preservam convexidade em expectativa. Adam finito não garante solução global. Consulte docs/mathematical_foundations.md.
 
-## 16. Geometria da cabeça logística (19:45–22:00)
+## 21. Geometria da cabeça logística (21:30–23:30)
 
 FALA SUGERIDA:
 A estratégia B permite uma observação matemática útil. Se a base permanece fixa, cada imagem fornece um vetor de características que não depende dos parâmetros da cabeça. Acrescentamos uma coordenada constante a esse vetor para incorporar o viés.
@@ -318,7 +391,7 @@ Revele a lógica verbalmente: características fixas, gradiente, Hessiana, soma 
 NOTAS E FONTES:
 Derivação elementar deste material, sem reivindicação de novidade. Fórmulas completas e hipóteses em docs/mathematical_foundations.md, seção 4. Não confundir convexidade, convergência finita e generalização.
 
-## 17. Fine-Tuning e espaço de parâmetros (22:00–24:15)
+## 22. Fine-Tuning e espaço de parâmetros (23:30–25:30)
 
 FALA SUGERIDA:
 Para descrever C, separamos theta em dois grupos. Theta um reúne a região que permanece fixa. Theta dois reúne as convoluções superiores que liberamos para adaptação. Agora minimizamos o risco em theta dois e phi, mantendo theta um no valor de origem.
@@ -349,7 +422,7 @@ Fonte: guia oficial Keras, https://keras.io/guides/transfer_learning/.
 
 C minimiza em theta_2 e phi com theta_1 fixo na origem. Inicialização (theta_2^0,phi^0)=(theta_2,S,phi_Bbest). Máscara de atualização no complemento usa direção Adam, não um gradiente SGD. BN excluída da máscara. Novo Adam e recompilação após liberar a partir de block_13_expand.
 
-## 18. Congelamento e atualização dos pesos (24:15–25:45)
+## 23. Congelamento e atualização dos pesos (25:30–26:45)
 
 FALA SUGERIDA:
 Podemos expressar o congelamento por uma máscara sobre as coordenadas do vetor de parâmetros. Uma coordenada com máscara zero permanece fixa. Uma coordenada com máscara um pode receber a direção de atualização calculada pelo otimizador.
@@ -368,7 +441,7 @@ Associe cada zero e um da máscara aos blocos do diagrama anterior. Diferencie p
 NOTAS E FONTES:
 Formulação do protocolo implementado em src/models.py e src/train.py. Guia Keras: https://keras.io/guides/transfer_learning/. u é direção Adam e m é uma máscara conceitual. Não atribuir atualização SGD à implementação.
 
-## 19. Batch Normalization na transferência (25:45–27:30)
+## 24. Batch Normalization na transferência (26:45–28:30)
 
 FALA SUGERIDA:
 Batch Normalization possui parâmetros afins, gamma e beta, e estatísticas móveis de média e variância. Em inferência, a equação normaliza a ativação usando essas estatísticas armazenadas.
@@ -385,7 +458,7 @@ Aponte estatísticas e parâmetros afins separadamente. Destaque que gradientes 
 NOTAS E FONTES:
 BN(a)=gamma(a-mu_S)/sqrt(v_S+epsilon)+beta em inferência; v_S é variância móvel armazenada. B/C preservam parâmetros afins e estatísticas. training=False não bloqueia os gradientes das convoluções desbloqueadas. A usa BN de treinamento. Fonte: Ioffe e Szegedy (2015), https://proceedings.mlr.press/v37/ioffe15.html; guia Keras https://keras.io/guides/transfer_learning/.
 
-## 20. Síntese das três estratégias (27:30–28:15)
+## 25. Síntese das três estratégias (28:30–29:15)
 
 FALA SUGERIDA:
 A tabela reúne as estratégias do experimento. A treina base e cabeça a partir de pesos aleatórios. B mantém a base do ImageNet e treina apenas a cabeça. C continua o checkpoint de B e libera também parte da base.
@@ -398,7 +471,7 @@ Leia a tabela por colunas. Pergunte à turma de onde vêm os pesos iniciais de C
 NOTAS E FONTES:
 Configuração real do projeto. A: 2225153 parâmetros treináveis; B:1281; C:1664641. Total comum:2259265. C continua B. Valores vêm de results/metrics/summary.json.
 
-## 21. Evidências da literatura (28:15–29:45)
+## 26. Evidências da literatura (29:15–30:45)
 
 FALA SUGERIDA:
 Três trabalhos ajudam a transformar a intuição em decisões de protocolo. Yosinski e colaboradores, em 2014, identificam especialização e coadaptação como fatores que afetam a transferência entre camadas. Isso motiva validar onde cortar ou descongelar a rede.
@@ -415,7 +488,7 @@ Selecione uma contribuição por trabalho e ligue-a à decisão experimental cor
 NOTAS E FONTES:
 Evidências e decisões: Yosinski et al. (2014), especialização/coadaptação; Kornblith, Shlens e Le (2019), Do Better ImageNet Models Transfer Better?, CVPR, pp.2661-2671, versão final https://openaccess.thecvf.com/content_CVPR_2019/html/Kornblith_Do_Better_ImageNet_Models_Transfer_Better_CVPR_2019_paper.html; Plested et al. (2026), DOI 10.1007/s10462-026-11491-z. As implicações de protocolo são inferências do presente projeto, não garantias dos artigos.
 
-## 22. Domain shift e transferência negativa (29:45–31:30)
+## 27. Domain shift e transferência negativa (30:45–32:15)
 
 FALA SUGERIDA:
 Precisamos distinguir a perda usada para treinar da métrica usada para avaliar. Aqui, R T de g é a probabilidade de erro do classificador no destino. É um risco populacional de classificação. O conjunto de teste fornece apenas uma estimativa desse risco.
@@ -442,7 +515,7 @@ Fontes: Zhao et al. (2024), https://doi.org/10.1016/j.eswa.2023.122807. Plested 
 
 R_T(g)=Pr_(X,Y)~P_T[g(X) != Y] é risco populacional zero-um, distinto da BCE de treino. Delta=R_T(g_TL)-R_T(g_0)>0 indica transferência negativa frente a baseline sem transferência comparável. Não estimamos risco populacional exato. Complemento: Ben-David et al. (2010), DOI 10.1007/s10994-009-5152-4. O limite discutido exige espaço de rótulos comum e não se aplica diretamente à troca de tarefa aqui.
 
-## 23. Condições teóricas de adaptação (31:30–34:00)
+## 28. Condições teóricas de adaptação (32:15–34:15)
 
 FALA SUGERIDA:
 A definição de risco permite formular uma pergunta teórica: em que condições um classificador aprendido na origem pode apresentar baixo erro no destino? Uma resposta clássica aparece no trabalho de Ben-David e colaboradores.
@@ -463,7 +536,7 @@ Leia um termo por vez e explique seu papel. Reserve 25 segundos para a turma loc
 NOTAS E FONTES:
 Ben-David et al. (2010), A theory of learning from different domains, Machine Learning79:151-175, DOI10.1007/s10994-009-5152-4. Forma populacional: R_T(g)<=R_S(g)+0.5d_HDeltaH+lambda. Espaços comuns, classificação binária, classe H definida. Versões empíricas precisam de termos de confiança/complexidade. Não estimamos os termos e não aplicamos o limite diretamente à troca de tarefa. URL https://link.springer.com/article/10.1007/s10994-009-5152-4. Na notação reduzida do slide, d identifica especificamente d_HDeltaH, definido no complemento.
 
-## 24. Protocolo do experimento (34:00–35:45)
+## 29. Protocolo do experimento (34:15–36:00)
 
 FALA SUGERIDA:
 O experimento usa três mil imagens válidas da versão filtrada de gatos e cães distribuída nos materiais do TensorFlow. Auditamos leitura e duplicatas exatas antes de criar pools estratificados de setenta, quinze e quinze por cento.
@@ -488,7 +561,7 @@ O piloto executa três épocas em A, três em B e duas adicionais em C. O orçam
 
 Fontes: configuração e manifesto arquivados em results/metrics. Tutorial TensorFlow, https://www.tensorflow.org/tutorials/images/transfer_learning.
 
-## 25. Implementação e rastreabilidade (35:45–36:45)
+## 30. Implementação e rastreabilidade (36:00–36:45)
 
 FALA SUGERIDA:
 O código precisa registrar as decisões do protocolo. Em B, carregamos ImageNet, congelamos e compilamos. Em C, carregamos B, liberamos o topo e recompilamos com novo Adam.
@@ -503,7 +576,7 @@ Percorra configuração, manifesto e checkpoint pai. Relacione cada registro à 
 NOTAS E FONTES:
 Fontes locais: configs/experiment.yaml, src/models.py, src/train.py, results/metrics/environment.json, split_manifest.csv e summary.json. Guia Keras https://keras.io/guides/transfer_learning/. A execução usa TensorFlow2.20 e Keras3.11.3 na CPU registrada.
 
-## 26. Laboratório interativo no Google Colab (36:45–38:00)
+## 31. Laboratório interativo no Google Colab (36:45–38:00)
 
 FALA SUGERIDA:
 Vamos abrir o notebook já preparado no Colab. A turma começa com uma hipótese: qual estratégia deve adaptar-se mais rapidamente com poucos rótulos? Registro uma escolha antes de mostrar os resultados.
@@ -518,7 +591,7 @@ Antes da aula, executar as células e confirmar as fotografias. Abrir o notebook
 NOTAS E FONTES:
 Notebook notebooks/transfer_learning_demo.ipynb. Interação Python com ipywidgets; resultados e código leve incorporados. BAIXAR_FOTOS=True obtém o ZIP oficial e verifica SHA-256; EXECUTAR_TREINO=False por padrão. Os resultados consultados são do piloto real, sem novo treinamento. Pré-preparação e download ficam fora do tempo da exposição. Guia: docs/classroom_demo.md. Documentação: https://ipywidgets.readthedocs.io/en/stable/ ; https://www.tensorflow.org/tutorials/images/transfer_learning.
 
-## 27. Limiar de decisão e pesos da rede (38:00–39:15)
+## 32. Limiar de decisão e pesos da rede (38:00–39:15)
 
 FALA SUGERIDA:
 A saída sigmoid representa o escore para cão. O limiar transforma esse número em uma decisão binária. Vou mover o controle mantendo a imagem e o checkpoint: a decisão pode mudar, embora nenhum peso tenha sido atualizado.
@@ -533,7 +606,7 @@ No notebook, escolher a mesma imagem, mover o limiar de 0,50 para outro valor e 
 NOTAS E FONTES:
 Definição da regra binária do classificador do projeto: cão é a classe positiva. O controle varia apenas a regra; usa predições reais já arquivadas, sem inferência ou treino novos. Métricas oficiais e seleção de checkpoint não mudam. A apresentação não estima calibração. A imagem inicial destaca uma discordância B/C para fins didáticos e não é amostra aleatória representativa.
 
-## 28. Resultados do piloto real (39:15–40:45)
+## 33. Resultados do piloto real (39:15–40:45)
 
 FALA SUGERIDA:
 As barras mostram resultados efetivamente obtidos neste piloto. A acurácia de A é cinquenta por cento, B alcança noventa e dois vírgula dois por cento e C, noventa e quatro vírgula cinco por cento. São valores arredondados no gráfico.
@@ -589,7 +662,7 @@ DADOS DA EXECUÇÃO:
 ]
 CPU: Intel(R) Core(TM) Ultra 7 155H
 
-## 29. O que as matrizes de confusão mostram (40:45–42:00)
+## 34. O que as matrizes de confusão mostram (40:45–42:00)
 
 FALA SUGERIDA:
 A acurácia resume o total de acertos, mas pode ocultar como o modelo erra. Cada tabela separa rótulo verdadeiro e predição. As linhas são as classes reais e as colunas são as classes previstas.
@@ -608,7 +681,7 @@ Explique primeiro os eixos. Aponte a coluna vazia de A e compare os falsos negat
 NOTAS E FONTES:
 Valores reais de summary.json: A[[64,0],[64,0]], B[[60,4],[6,58]], C[[60,4],[3,61]]. Linhas reais gato/cão, colunas preditas gato/cão. Não inferir identidade dos exemplos a partir dos totais.
 
-## 30. Custo local e parâmetros treináveis (42:00–43:15)
+## 35. Custo local e parâmetros treináveis (42:00–43:15)
 
 FALA SUGERIDA:
 A comparação de custo precisa declarar o que foi medido. O cronômetro cobre model.fit, incluindo validação e gravação de checkpoints. O download e o pré-treinamento do ImageNet ficam fora desses valores locais.
@@ -627,7 +700,7 @@ Leia a barra acumulada de C como B mais incremento. Relacione o gráfico ao cust
 NOTAS E FONTES:
 Dados reais de results/metrics/summary.json: A54.4941846s, B12.2207768s, incremento C14.4050462s, acumulado C26.625823s. Uma medição por condição. Total de parâmetros comum2259265. Nenhum dado novo foi treinado para este slide. Valores do gráfico arredondados a 0,001 s para a planilha editável. Textos arredondados a 0,1 s; os dados arquivados conservam a precisão original.
 
-## 31. Validade e próximos experimentos (43:15–44:00)
+## 36. Validade e próximos experimentos (43:15–44:00)
 
 FALA SUGERIDA:
 O piloto usa uma semente, teste pequeno e poucas épocas. A pode estar longe da convergência, enquanto B e C herdam supervisão externa e usam outra política de normalização.
@@ -640,7 +713,7 @@ Destaque uma limitação da otimização e uma da generalização. Evite abrir u
 NOTAS E FONTES:
 Limitações metodológicas do piloto, conforme docs/methodology.md e results/REPORT.md. Os próximos experimentos são propostas, não resultados executados.
 
-## 32. Conclusões e próximos experimentos (44:00–45:00)
+## 37. Conclusões e próximos experimentos (44:00–45:00)
 
 FALA SUGERIDA:
 Retomando a pergunta inicial, o que transferimos são parâmetros de uma representação aprendida, e seu benefício depende da tarefa de destino. Na extração, ajustamos uma decisão sobre a base fixa. No ajuste fino, também liberamos parte da representação.
@@ -650,7 +723,7 @@ A matemática identificou as variáveis de cada estratégia e as condições de 
 A conclusão é condicional ao protocolo e aos dados. O material acompanha código, predições, bibliografia e derivações para permitir examinar as escolhas e ampliar o estudo. Obrigado.
 
 ORIENTAÇÃO:
-Retome as duas perguntas do slide 9. Encerre aos 45 minutos e abra a discussão.
+Retome as perguntas de pesquisa do slide 13. Encerre aos 45 minutos e abra a discussão.
 
 NOTAS E FONTES:
 Retome as distinções essenciais: a extração de características treina uma nova decisão sobre uma base fixa. O ajuste fino continua esse processo e permite adaptar parte da base. Preservar Batch Normalization e recompilar após alterar trainable são decisões de implementação que afetam a validade do experimento.

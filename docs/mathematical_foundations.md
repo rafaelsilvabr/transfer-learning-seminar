@@ -1,9 +1,45 @@
 # Fundamentação matemática do seminário
 
-Este complemento acompanha os 30 slides da exposição de 45 minutos e o [roteiro oral](../presentation/roteiro.md).
+Este complemento acompanha os 37 slides da exposição de 45 minutos e o [roteiro oral](../presentation/roteiro.md).
 As fórmulas dos slides priorizam a leitura em sala. Aqui explicitamos índices,
 aleatoriedade do treinamento e hipóteses. A derivação da cabeça logística é uma
 derivação apresentada neste material, sem atribuição de novidade científica.
+
+## Motivações e disponibilidade de rótulos
+
+Rótulos podem exigir especialistas, aquisição e revisão; um orçamento pequeno
+limita aprender toda a representação no destino. Reutilizar parâmetros oferece
+uma inicialização ou uma restrição de otimização que vale testar quando a origem
+aprendeu padrões úteis ao destino. O custo externo de pré-treinamento continua
+existindo. Essas motivações não garantem melhor generalização nem substituem
+uma curva de desempenho em função do número de rótulos.
+
+| Dados no destino | Objetivo possível | Relação com transferência |
+|---|---|---|
+| Poucos exemplos rotulados | Risco supervisionado sobre a parte rotulada | Base pré-treinada fixa ou parcialmente ajustável. |
+| Parte rotulada e muitos exemplos sem rótulo | Termo supervisionado mais objetivo não supervisionado/consistência | Pode combinar com uma representação pré-treinada. |
+| Nenhum rótulo manual | Pré-treinamento autossupervisionado ou adaptação não supervisionada de domínio sob hipóteses | A cabeça supervisionada do piloto não pode ser ajustada pela BCE sem rótulos. |
+
+Auto-supervisão e transferência respondem a perguntas diferentes: de onde vem
+o sinal de aprendizagem e qual conhecimento é reutilizado. SimCLR aprende uma
+representação contrastiva sem rótulos manuais nessa etapa; sua avaliação por
+classificador linear usa rótulos. FixMatch combina exemplos rotulados com
+consistência/pseudorrótulos em não rotulados. Zero-shot, exemplificado por CLIP,
+requer um modelo pré-treinado compatível e uma especificação das classes; não
+equivale a aprender sem qualquer supervisão externa. Esses métodos não foram
+implementados no piloto.
+
+Fontes: [Pan e Yang (2010)](https://doi.org/10.1109/TKDE.2009.191),
+[SimCLR — Chen et al. (2020)](https://proceedings.mlr.press/v119/chen20j.html),
+[FixMatch — Sohn et al. (2020)](https://proceedings.neurips.cc/paper/2020/hash/06964dce9addb1c5cb5d6e3d9838f733-Abstract.html)
+e [CLIP — Radford et al. (2021)](https://proceedings.mlr.press/v139/radford21a.html).
+
+Do zero, inicialização e aprendizagem da representação ocorrem no destino.
+Extração fixa a representação externa e ajusta a cabeça. Ajuste fino permite
+adaptar parte da representação, ampliando as variáveis e o risco de sobreajuste.
+Quantidade de rótulos, proximidade dos domínios, capacidade e orçamento orientam
+a comparação; validação e teste têm papéis separados. As seções a seguir
+formalizam essas escolhas, sem afirmar um vencedor universal.
 
 ## 1. Domínio, tarefa e amostra
 

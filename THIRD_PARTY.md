@@ -22,6 +22,13 @@ não altera os direitos sobre dados, pesos e publicações de terceiros.
   dos artigos ou do ImageNet e não representam resultados do modelo. A aparência
   térmica é simulada. Prompts e usos estão documentados junto aos arquivos.
 
+- **Identidade visual INF/UFG**: a capa, os layouts e as marcas institucionais
+  foram preservados do arquivo fornecido pelo apresentador. O arquivo
+  `presentation/ufg_template.pptx` conserva somente dois slides de modelo,
+  sem o conteúdo do projeto de doutorado original. As marcas e outros elementos
+  institucionais mantêm os direitos de seus titulares; não são relicenciados
+  pela licença MIT do código autoral.
+
 Os pesos são baixados pela distribuição oficial do Keras e permanecem em `data/keras/`,
 fora do controle de versão. As métricas e os gráficos deste repositório representam
 somente as execuções identificadas em seus metadados.

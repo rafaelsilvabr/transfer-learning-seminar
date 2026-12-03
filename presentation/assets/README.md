@@ -7,7 +7,7 @@ Os rótulos, as setas e os diagramas de congelamento permanecem editáveis no PP
 
 | Arquivo | Uso |
 |---|---|
-| `cats-and-dogs.png` | Capa: as duas classes do problema. |
+| `cats-and-dogs.png` | Ilustração das duas classes, preservada no banco de recursos. A capa atual usa o modelo institucional INF/UFG. |
 | `application-context.png` | Slide 2: contextos de imagens médicas, folhas e satélites. Ilustração gerada em 19/11/2026, sem dados ou figuras dos artigos citados. |
 | `source-categories.png` | Slide 11: diversidade de categorias da tarefa de origem. Não são amostras do ImageNet. |
 | `feature-hierarchy.png` | Slide 12: padrões visuais em diferentes graus de complexidade. |
@@ -18,7 +18,7 @@ Os prompts utilizados estão em [`prompts.json`](prompts.json). Modo: ferramenta
 integrada, sem CLI e sem chamada direta de API. O arquivo de hierarquia resulta
 de uma edição de composição para o formato panorâmico; o prompt original e o
 prompt de edição estão registrados. As imagens geradas não sustentam conclusões
-experimentais. Os resultados reais aparecem nos slides 28 a 30. O panorama
+experimentais. Os resultados reais aparecem nos slides 33 a 35. O panorama
 de aplicações usa o prompt registrado em `application-context-prompt.txt` e a
 ferramenta integrada de geração de imagens. O exame, as folhas e a paisagem são
 ilustrações, sem diagnóstico, localização real ou resultado de pesquisa associado.

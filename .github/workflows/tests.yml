@@ -11,3 +11,4 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt -r requirements-notebook.txt
       - run: python -m pytest -q
+      - run: python -m tools.validate_results

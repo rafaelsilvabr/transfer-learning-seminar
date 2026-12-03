@@ -27,8 +27,8 @@ por uma ilustração como se ela tivesse sido avaliada pelo modelo.
 | Conjunto | Ler tabela, matrizes e curvas | Uma imagem representa as 128 do teste? |
 | Custo | Alternar etapa isolada e acumulado | Por que C inclui o tempo de B? |
 
-Os slides 26–27 reservam 2min30 para hipótese, pesos e uma imagem. Os controles
-de resultados e custo acompanham os slides 28–30, integrando a atividade aos
+Os slides 31–32 reservam 2min30 para hipótese, pesos e uma imagem. Os controles
+de resultados e custo acompanham os slides 33–35, integrando a atividade aos
 45 minutos. O download e o treinamento opcional ficam fora desse tempo. Para
 uma aula prática separada, explore o percurso completo com mais tempo.
 

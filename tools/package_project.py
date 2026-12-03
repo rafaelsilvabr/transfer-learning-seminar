@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = ["src", "configs", "notebooks", "tests", "docs", "presentation", "tools", "demo", ".github",
                "results/metrics", "results/figures"]
-FILES = ["README.md", "requirements.txt", "requirements-notebook.txt", ".gitignore", "LICENSE", "THIRD_PARTY.md", "pytest.ini", "results/REPORT.md"]
+FILES = ["README.md", "requirements.txt", "requirements-notebook.txt", ".gitignore", ".gitattributes", "LICENSE", "THIRD_PARTY.md", "pytest.ini", "results/REPORT.md"]
 
 
 def package():
@@ -15,7 +15,8 @@ def package():
     sources = [ROOT / name for name in FILES]
     for folder in DIRECTORIES:
         sources += [p for p in (ROOT / folder).rglob("*") if p.is_file()
-                    and "__pycache__" not in p.parts and p.suffix != ".pyc"]
+                    and "__pycache__" not in p.parts and p.suffix != ".pyc"
+                    and not p.name.endswith(".inspect.ndjson")]
     assert all(p.is_file() for p in sources)
     assert all(p.suffix not in (".h5", ".keras", ".jpg") for p in sources)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:

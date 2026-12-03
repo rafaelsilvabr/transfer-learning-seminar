@@ -1,47 +1,52 @@
 # Roteiro oral do seminário
 
-**Público:** doutorado em Ciência da Computação. **Exposição planejada:** 45 minutos, com 32 slides. Perguntas finais ficam além desse tempo. A distribuição inclui pausas e uma atividade no notebook; precisa de ensaio.
+**Público:** doutorado em Ciência da Computação. **Exposição planejada:** 45 minutos, com 37 slides. Perguntas finais ficam além desse tempo. O roteiro inclui pausas e demonstração; precisa de ensaio.
 
-**Progressão didática:** aplicações publicadas (2–7), motivação e intuição (8–10), formulação e arquitetura (11–14), estratégias e otimização (15–20), literatura e condições de transferência (21–23), protocolo (24–25), atividade no Colab (26–27), resultados e discussão (28–32).
+**Progressão:** aplicações (2–7), custo e motivações (8–10), rótulos e métodos (11–12), pergunta e intuição (13–14), intervenção na rede (15), formulação e arquitetura (16–19), otimização (20–25), literatura e teoria (26–28), protocolo (29–30), Colab (31–32), resultados e discussão (33–37).
 
-Os 30 slides anteriores permanecem. Os dois novos slides organizam a participação da turma no notebook. Prepare o ambiente e execute as células antes da aula. Os controles de resultados acompanham os slides 28–30; o treinamento opcional fica fora dos 45 minutos.
+Todos os slides anteriores permanecem. O slide 15 usa um diagrama editável de blocos e neurônios para visualizar a troca da cabeça e o ajuste parcial. Prepare o notebook antes da aula; download e treinamento opcional ficam fora dos 45 minutos.
 
-Fórmulas no [complemento matemático](../docs/mathematical_foundations.md). Referências em [BibTeX](references.bib). Os estudos de aplicação e o piloto local têm resultados próprios.
+Fórmulas no [complemento matemático](../docs/mathematical_foundations.md). Referências em [BibTeX](references.bib).
 
 | Slide | Intervalo | Assunto |
 |---|---|---|
 | 1 | 00:00–00:45 | Transfer Learning em redes neurais |
 | 2 | 00:45–01:30 | Onde a transferência de aprendizado é útil? |
-| 3 | 01:30–02:30 | Imagens médicas: classificação de exames |
-| 4 | 02:30–03:30 | Agricultura: reconhecimento de doenças em folhas |
-| 5 | 03:30–04:45 | Satélites: estimativa de indicadores locais |
-| 6 | 04:45–06:00 | Mercado financeiro: transferência entre mercados |
-| 7 | 06:00–07:15 | Redes móveis: previsão de tráfego celular |
-| 8 | 07:15–08:30 | Custo de aprender representações |
-| 9 | 08:30–09:15 | Pergunta de pesquisa e percurso |
-| 10 | 09:15–11:00 | Intuição: reutilizar uma representação |
-| 11 | 11:00–13:00 | Domínio, tarefa e transferência |
-| 12 | 13:00–14:45 | Representação e classificador |
-| 13 | 14:45–16:15 | MobileNetV2 no estudo de caso |
-| 14 | 16:15–18:00 | Da probabilidade ao objetivo de treino |
-| 15 | 18:00–19:45 | Feature Extraction como otimização restrita |
-| 16 | 19:45–22:00 | Geometria da cabeça logística |
-| 17 | 22:00–24:15 | Fine-Tuning e espaço de parâmetros |
-| 18 | 24:15–25:45 | Congelamento e atualização dos pesos |
-| 19 | 25:45–27:30 | Batch Normalization na transferência |
-| 20 | 27:30–28:15 | Síntese das três estratégias |
-| 21 | 28:15–29:45 | Evidências da literatura |
-| 22 | 29:45–31:30 | Domain shift e transferência negativa |
-| 23 | 31:30–34:00 | Condições teóricas de adaptação |
-| 24 | 34:00–35:45 | Protocolo do experimento |
-| 25 | 35:45–36:45 | Implementação e rastreabilidade |
-| 26 | 36:45–38:00 | Laboratório interativo no Google Colab |
-| 27 | 38:00–39:15 | Limiar de decisão e pesos da rede |
-| 28 | 39:15–40:45 | Resultados do piloto real |
-| 29 | 40:45–42:00 | O que as matrizes de confusão mostram |
-| 30 | 42:00–43:15 | Custo local e parâmetros treináveis |
-| 31 | 43:15–44:00 | Validade e próximos experimentos |
-| 32 | 44:00–45:00 | Conclusões e próximos experimentos |
+| 3 | 01:30–02:20 | Imagens médicas: classificação de exames |
+| 4 | 02:20–03:10 | Agricultura: reconhecimento de doenças em folhas |
+| 5 | 03:10–04:10 | Satélites: estimativa de indicadores locais |
+| 6 | 04:10–05:10 | Mercado financeiro: transferência entre mercados |
+| 7 | 05:10–06:10 | Redes móveis: previsão de tráfego celular |
+| 8 | 06:10–06:55 | Custo de aprender representações |
+| 9 | 06:55–07:45 | Motivações para Transfer Learning |
+| 10 | 07:45–08:45 | Quando a transferência faz sentido? |
+| 11 | 08:45–09:45 | Rótulos escassos e ausência de rótulos |
+| 12 | 09:45–10:45 | Treinamento do zero e transferência |
+| 13 | 10:45–11:30 | Pergunta de pesquisa e percurso |
+| 14 | 11:30–13:00 | Intuição: reutilizar uma representação |
+| 15 | 13:00–14:20 | O que mudamos na rede neural? |
+| 16 | 14:20–15:50 | Domínio, tarefa e transferência |
+| 17 | 15:50–17:05 | Representação e classificador |
+| 18 | 17:05–18:30 | MobileNetV2 no estudo de caso |
+| 19 | 18:30–20:00 | Da probabilidade ao objetivo de treino |
+| 20 | 20:00–21:30 | Feature Extraction como otimização restrita |
+| 21 | 21:30–23:30 | Geometria da cabeça logística |
+| 22 | 23:30–25:30 | Fine-Tuning e espaço de parâmetros |
+| 23 | 25:30–26:45 | Congelamento e atualização dos pesos |
+| 24 | 26:45–28:30 | Batch Normalization na transferência |
+| 25 | 28:30–29:15 | Síntese das três estratégias |
+| 26 | 29:15–30:45 | Evidências da literatura |
+| 27 | 30:45–32:15 | Domain shift e transferência negativa |
+| 28 | 32:15–34:15 | Condições teóricas de adaptação |
+| 29 | 34:15–36:00 | Protocolo do experimento |
+| 30 | 36:00–36:45 | Implementação e rastreabilidade |
+| 31 | 36:45–38:00 | Laboratório interativo no Google Colab |
+| 32 | 38:00–39:15 | Limiar de decisão e pesos da rede |
+| 33 | 39:15–40:45 | Resultados do piloto real |
+| 34 | 40:45–42:00 | O que as matrizes de confusão mostram |
+| 35 | 42:00–43:15 | Custo local e parâmetros treináveis |
+| 36 | 43:15–44:00 | Validade e próximos experimentos |
+| 37 | 44:00–45:00 | Conclusões e próximos experimentos |
 
 ## Slide 1 — Transfer Learning em redes neurais
 
@@ -75,7 +80,7 @@ As imagens são ilustrações conceituais. Vamos usar trabalhos publicados para 
 
 ## Slide 3 — Imagens médicas: classificação de exames
 
-**Tempo:** 01:30–02:30.
+**Tempo:** 01:30–02:20.
 
 **Ação:** Percorra origem, representação e classificação de OCT. Explique OCT uma vez e retome a diferença entre base e decisão.
 
@@ -93,7 +98,7 @@ Guardem essa separação: reutilizamos conhecimento visual, mas a decisão sobre
 
 ## Slide 4 — Agricultura: reconhecimento de doenças em folhas
 
-**Tempo:** 02:30–03:30.
+**Tempo:** 02:20–03:10.
 
 **Ação:** Aponte a mudança de categorias do ImageNet para classes de folhas. Use o contraste entre coleta controlada e imagens externas como preparação para domain shift.
 
@@ -111,7 +116,7 @@ Portanto, o caso motiva a transferência e a avaliação no ambiente de uso. Par
 
 ## Slide 5 — Satélites: estimativa de indicadores locais
 
-**Tempo:** 03:30–04:45.
+**Tempo:** 03:10–04:10.
 
 **Ação:** Percorra ImageNet, tarefa intermediária e indicador de destino. Distinga o sinal de luz noturna do indicador que o estudo estima.
 
@@ -131,7 +136,7 @@ Os próximos exemplos mostram outras formas de reutilização, em finanças e re
 
 ## Slide 6 — Mercado financeiro: transferência entre mercados
 
-**Tempo:** 04:45–06:00.
+**Tempo:** 04:10–05:10.
 
 **Ação:** Percorra ações dos EUA, CNN preservada e outros mercados. Destaque a transferência direta, distinguindo-a do fine-tuning apresentado depois.
 
@@ -149,7 +154,7 @@ O exemplo é uma investigação empírica com avaliação histórica. A utilidad
 
 ## Slide 7 — Redes móveis: previsão de tráfego celular
 
-**Tempo:** 06:00–07:15.
+**Tempo:** 05:10–06:10.
 
 **Ação:** Aponte origem rica em dados e destino com poucos dados. Explique que o tráfego é o da rede celular e relacione a previsão ao planejamento de recursos.
 
@@ -167,7 +172,7 @@ Previsões de demanda podem apoiar planejamento de rede e provisionamento anteci
 
 ## Slide 8 — Custo de aprender representações
 
-**Tempo:** 07:15–08:30.
+**Tempo:** 06:10–06:55.
 
 **Ação:** Percorra os dois caminhos. Faça uma pausa antes de distinguir custo local e pré-treinamento.
 
@@ -183,9 +188,71 @@ Menos parâmetros treináveis podem reduzir o trabalho de otimização, mas a ba
 
 **Transição:** O próximo slide aprofunda essa questão: pergunta de pesquisa e percurso.
 
-## Slide 9 — Pergunta de pesquisa e percurso
+## Slide 9 — Motivações para Transfer Learning
 
-**Tempo:** 08:30–09:15.
+**Tempo:** 06:55–07:45.
+
+**Ação:** Apontar cada restrição e relacionar a um caso inicial: especialista em exames, histórico escasso em uma nova cidade e padrões compartilhados entre tarefas. Não apresentar economia de rótulos como resultado medido no piloto.
+
+### Fala sugerida
+
+A implementação parte de três restrições. Primeiro, obter rótulos pode exigir especialistas, tempo e dinheiro. Isso limita quantos exemplos do destino estão disponíveis para aprender uma representação inteira. Segundo, o orçamento local de treinamento pode ser pequeno. Uma base previamente aprendida oferece um ponto de partida, embora seu custo externo continue existindo. Terceiro, precisamos de padrões úteis ao novo problema.
+
+Esses fatores motivam testar transferência, mas não garantem benefício. Uma origem pouco relacionada pode trazer padrões inadequados. No nosso piloto, poucos exemplos rotulados e orçamento curto motivam começar pela cabeça congelada e avaliar depois o ajuste fino.
+
+**Transição:** A quantidade de rótulos também define o objetivo possível.
+
+## Slide 10 — Quando a transferência faz sentido?
+
+**Tempo:** 07:45–08:45.
+
+**Ação:** Relacionar a imagem RGB da origem ao destino e separar compatibilidade de entrada de igualdade de exemplos. Usar S e T para não confundir origem/destino com os braços A/B/C do piloto.
+
+### Fala sugerida
+
+A referência visual resume três condições favoráveis. Primeiro, origem e destino precisam de entradas ou representações compatíveis. Não precisam conter as mesmas observações; aqui, ambos trabalham com imagens RGB. Segundo, é comum que a origem tenha muito mais dados do que o destino. Isso torna atraente reutilizar o aprendizado anterior, mas a desigualdade no tamanho dos conjuntos não é uma condição universal nem garante benefício.
+
+Terceiro, as características aprendidas devem ser úteis à tarefa de destino. Contornos e texturas podem ajudar a reconhecer gatos e cães; características muito especializadas podem transferir pior. No projeto, isso motiva testar a base fixa antes de liberar parte dela.
+
+Esses critérios orientam uma hipótese. Validação, comparação com treino do zero e teste reservado é que sustentam a avaliação no destino.
+
+**Transição:** Vamos distinguir a quantidade de rótulos disponível.
+
+## Slide 11 — Rótulos escassos e ausência de rótulos
+
+**Tempo:** 08:45–09:45.
+
+**Ação:** Destacar a diferença entre poucos rótulos e nenhum. A tabela apresenta regimes de dados; não são braços adicionais implementados. Reservar detalhes de SimCLR, FixMatch e CLIP para as notas e perguntas.
+
+### Fala sugerida
+
+Convém separar o regime de supervisão do reaproveitamento de conhecimento. Com poucos rótulos no destino, podemos treinar a cabeça de uma representação pronta ou ajustar parte dela. Se há uma pequena parte rotulada e muitos exemplos sem rótulo, métodos semissupervisionados combinam esses grupos e podem ser associados à transferência. FixMatch é um exemplo de consistência e pseudorrótulos.
+
+Sem rótulos no destino, a BCE supervisionada do nosso piloto não pode ser calculada. Auto-supervisão, como SimCLR, aprende representações com objetivos definidos a partir dos próprios dados; isso não fornece automaticamente a decisão gato ou cão. Adaptação de domínio pode usar rótulos da origem e destino não rotulado, sob hipóteses próprias. Zero-shot é outra possibilidade quando o modelo pré-treinado e a descrição das classes são compatíveis, como em CLIP.
+
+Portanto, transferência e tipo de supervisão podem ser combinados. O piloto continua supervisionado no destino.
+
+**Transição:** Vamos comparar as escolhas de treinamento.
+
+## Slide 12 — Treinamento do zero e transferência
+
+**Tempo:** 09:45–10:45.
+
+**Ação:** Ler as linhas como escolhas sobre inicialização e parâmetros atualizados. Destacar flexibilidade versus necessidade de dados e validação; não confundir quantidade de parâmetros treináveis com custo de inferência.
+
+### Fala sugerida
+
+Agora podemos comparar as decisões de treinamento em alto nível. Do zero, base e cabeça começam aleatórias e aprendem no destino. Isso evita depender de uma representação externa, mas aprender tudo com poucos exemplos e poucas atualizações pode ser difícil.
+
+Na extração de características, a base pronta permanece fixa e só a cabeça aprende. Há menos variáveis de otimização e menor capacidade de adaptar a representação. No ajuste fino, continuamos a partir da solução anterior e liberamos também parte da base. Isso aumenta a flexibilidade e exige cuidado com sobreajuste e taxa de aprendizado.
+
+Não há um vencedor universal. A escolha depende de dados rotulados, relação entre domínios e orçamento. O procedimento didático será testar B como referência, liberar parte da base em C e comparar com A sob o protocolo declarado. A formulação matemática a seguir tornará explícitas essas restrições.
+
+**Transição:** Essas escolhas serão descritas como restrições de otimização.
+
+## Slide 13 — Pergunta de pesquisa e percurso
+
+**Tempo:** 10:45–11:30.
 
 **Ação:** Apresente as perguntas orientadoras. Aponte os blocos do percurso sem introduzir símbolos.
 
@@ -199,29 +266,43 @@ Guardem a distinção entre reutilizar diretamente e adaptar: os exemplos que ac
 
 **Transição:** Vamos visualizar a diferença entre representar e decidir.
 
-## Slide 10 — Intuição: reutilizar uma representação
+## Slide 14 — Intuição: reutilizar uma representação
 
-**Tempo:** 09:15–11:00.
+**Tempo:** 11:30–13:00.
 
-**Ação:** Percorra imagem, representação e decisão. Reserve 20 segundos para a reflexão sobre uma nova modalidade. Explique azul como fixo e laranja como ajustável.
+**Ação:** Percorrer os dados da origem, o modelo e a seta de pesos para o destino. Distinguir transferência de parâmetros de transferência dos exemplos. Abrir a rede no slide seguinte.
 
 ### Fala sugerida
 
-Vamos começar sem equações. Uma representação transforma pixels em informações que tornam uma decisão mais fácil. Em vez de entregar à cabeça cada valor de cor isoladamente, a base convolucional produz um resumo aprendido da imagem.
+O primeiro desenho mostra o fluxo geral. Na origem, um modelo aprende com muitos exemplos do ImageNet. Para o destino, usamos a mesma arquitetura de base, inicializada com os pesos já aprendidos, e acrescentamos uma cabeça para gato ou cão. Não estamos copiando as imagens de origem para o pequeno conjunto do destino.
 
-Uma analogia limitada é aprender a observar. Depois de trabalhar com muitas imagens, a rede pode responder a padrões que também aparecem em um novo problema. Isso não significa que ela raciocine como uma pessoa ou reconheça automaticamente qualquer categoria. A utilidade precisa ser avaliada no destino.
+O que passa entre os modelos são parâmetros que codificam uma representação. A adaptação usa os rótulos do destino: podemos manter a base fixa e aprender só a cabeça, ou ajustar também parte da base. A seta descreve a transferência de parâmetros adotada neste projeto; a literatura inclui outras formas de transferência.
 
-No desenho, a base é responsável pela representação. A cabeça relaciona essa representação aos rótulos do problema atual. Trocar de uma classificação com muitas classes para gato ou cão exige uma nova decisão. Uma mesma representação pode oferecer informações úteis para essa decisão, mas também pode carregar especializações que atrapalham.
+O conhecimento anterior oferece um ponto de partida, mas sua utilidade precisa ser avaliada na nova tarefa. O próximo desenho abre essa base em blocos para mostrar a intervenção na rede.
 
-Agora comparem as duas estratégias. Na extração de características, preservamos a forma de representar e aprendemos apenas a decisão. No ajuste fino, também permitimos modificar parte da representação. O caminho de processamento da imagem continua existindo nas duas situações.
+**Transição:** Vamos abrir a representação em blocos para visualizar a troca da cabeça.
 
-Façamos uma pausa: se a nova tarefa mudar de gato versus cão para uma modalidade de imagem muito diferente, vocês esperariam que a mesma representação tivesse a mesma utilidade? Não precisamos responder com uma regra universal. Essa pergunta prepara a distinção formal entre domínio e tarefa e a discussão de mudança de distribuição.
+## Slide 15 — O que mudamos na rede neural?
 
-**Transição:** Agora podemos formalizar domínio e tarefa.
+**Tempo:** 13:00–14:20.
 
-## Slide 11 — Domínio, tarefa e transferência
+**Ação:** Percorrer a linha da origem e apontar a cabeça omitida. Depois comparar as linhas B/C: cinza é fixo no destino, azul é ajustável. Explicar que o número de círculos não corresponde a neurônios ou camadas reais.
 
-**Tempo:** 11:00–13:00.
+### Fala sugerida
+
+O desenho é esquemático. Cada coluna resume uma etapa da representação, e não uma camada literal da MobileNetV2. A rede de origem tinha uma cabeça para mil classes. Na implementação carregamos a base com include_top=False: conceitualmente deixamos essa cabeça de fora e conectamos uma cabeça nova para gato ou cão.
+
+Em B, a representação pré-treinada permanece fixa. Apenas os pesos e o viés da nova cabeça aprendem com os exemplos rotulados do destino. Mesmo congelada, a base continua calculando características a cada imagem.
+
+Em C, começamos no melhor checkpoint de B e liberamos as convoluções dos blocos superiores a partir de block_13_expand, além da cabeça. A taxa de aprendizado é menor e o otimizador é novo. Todas as Batch Normalization continuam fixas, inclusive nos blocos superiores.
+
+Agora o que chamamos de transferência fica visível: preservamos conhecimento na base, substituímos a decisão original e escolhemos quanto da representação poderá ser adaptado.
+
+**Transição:** Agora formalizamos origem, destino e parâmetros.
+
+## Slide 16 — Domínio, tarefa e transferência
+
+**Tempo:** 14:20–15:50.
 
 **Ação:** Leia cada símbolo uma única vez. Aponte as categorias e depois a tarefa binária.
 
@@ -239,9 +320,9 @@ Essa separação é importante porque resultados teóricos para adaptação com 
 
 **Transição:** O próximo slide aprofunda essa questão: representação e classificador.
 
-## Slide 12 — Representação e classificador
+## Slide 17 — Representação e classificador
 
-**Tempo:** 13:00–14:45.
+**Tempo:** 15:50–17:05.
 
 **Ação:** Associe theta à base e phi à cabeça. Explique dimensão e limiar junto às equações.
 
@@ -257,9 +338,9 @@ Na inferência, essa composição é determinística. Durante o treinamento, aug
 
 **Transição:** O próximo slide aprofunda essa questão: mobilenetv2 no estudo de caso.
 
-## Slide 13 — MobileNetV2 no estudo de caso
+## Slide 18 — MobileNetV2 no estudo de caso
 
-**Tempo:** 14:45–16:15.
+**Tempo:** 17:05–18:30.
 
 **Ação:** Percorra o bloco da esquerda para a direita. Depois aponte a separação base/cabeça. Não enumere cada camada da rede.
 
@@ -277,9 +358,9 @@ Assim, a notação anterior corresponde diretamente a partes do código. Theta r
 
 **Transição:** Precisamos definir como o modelo aprende com os rótulos.
 
-## Slide 14 — Da probabilidade ao objetivo de treino
+## Slide 19 — Da probabilidade ao objetivo de treino
 
-**Tempo:** 16:15–18:00.
+**Tempo:** 18:30–20:00.
 
 **Ação:** Comece pelo exemplo y=1 antes de ler a fórmula geral. Pause entre a perda de uma imagem e a média da amostra.
 
@@ -297,9 +378,9 @@ Na execução, augmentation e dropout tornam o treinamento estocástico. A vers�
 
 **Transição:** Com esse objetivo, quais parâmetros permitimos ajustar?
 
-## Slide 15 — Feature Extraction como otimização restrita
+## Slide 20 — Feature Extraction como otimização restrita
 
-**Tempo:** 18:00–19:45.
+**Tempo:** 20:00–21:30.
 
 **Ação:** Leia “minimizar em phi”. Aponte a base azul e a cabeça laranja. Reserve uma pausa para a convexidade.
 
@@ -317,9 +398,9 @@ O diagrama conserva o forward pass pela base azul. Apenas os mil duzentos e oite
 
 **Transição:** Vamos examinar a geometria da cabeça que acabamos de treinar.
 
-## Slide 16 — Geometria da cabeça logística
+## Slide 21 — Geometria da cabeça logística
 
-**Tempo:** 19:45–22:00.
+**Tempo:** 21:30–23:30.
 
 **Ação:** Revele a lógica verbalmente: características fixas, gradiente, Hessiana, soma de quadrados. Reserve 20 segundos para acompanhar a última linha.
 
@@ -339,9 +420,9 @@ O propósito da derivação é explicar uma diferença estrutural entre as estra
 
 **Transição:** O que muda quando a representação também pode aprender?
 
-## Slide 17 — Fine-Tuning e espaço de parâmetros
+## Slide 22 — Fine-Tuning e espaço de parâmetros
 
-**Tempo:** 22:00–24:15.
+**Tempo:** 23:30–25:30.
 
 **Ação:** Compare as linhas B e C por coluna. Leia a inicialização e explique o novo Adam.
 
@@ -361,9 +442,9 @@ O ajuste fino amplia a liberdade de adaptação e pode também ajustar ruído do
 
 **Transição:** O próximo slide aprofunda essa questão: congelamento e atualização dos pesos.
 
-## Slide 18 — Congelamento e atualização dos pesos
+## Slide 23 — Congelamento e atualização dos pesos
 
-**Tempo:** 24:15–25:45.
+**Tempo:** 25:30–26:45.
 
 **Ação:** Associe cada zero e um da máscara aos blocos do diagrama anterior. Diferencie pesos do modelo e estados do otimizador.
 
@@ -381,9 +462,9 @@ A taxa menor é uma escolha conservadora para adaptar representações úteis. E
 
 **Transição:** O próximo slide aprofunda essa questão: batch normalization na transferência.
 
-## Slide 19 — Batch Normalization na transferência
+## Slide 24 — Batch Normalization na transferência
 
-**Tempo:** 25:45–27:30.
+**Tempo:** 26:45–28:30.
 
 **Ação:** Aponte estatísticas e parâmetros afins separadamente. Destaque que gradientes ainda atravessam BN.
 
@@ -399,9 +480,9 @@ No treinamento do zero, A atualiza Batch Normalization normalmente, pois não di
 
 **Transição:** O próximo slide aprofunda essa questão: síntese das três estratégias.
 
-## Slide 20 — Síntese das três estratégias
+## Slide 25 — Síntese das três estratégias
 
-**Tempo:** 27:30–28:15.
+**Tempo:** 28:30–29:15.
 
 **Ação:** Leia a tabela por colunas. Pergunte à turma de onde vêm os pesos iniciais de C e retome a resposta no custo acumulado.
 
@@ -413,9 +494,9 @@ A arquitetura de inferência é comum, mas a história de otimização difere. O
 
 **Transição:** Que evidências publicadas orientam essas escolhas?
 
-## Slide 21 — Evidências da literatura
+## Slide 26 — Evidências da literatura
 
-**Tempo:** 28:15–29:45.
+**Tempo:** 29:15–30:45.
 
 **Ação:** Selecione uma contribuição por trabalho e ligue-a à decisão experimental correspondente.
 
@@ -431,9 +512,9 @@ As implicações na última coluna são escolhas do nosso projeto informadas por
 
 **Transição:** O próximo slide aprofunda essa questão: domain shift e transferência negativa.
 
-## Slide 22 — Domain shift e transferência negativa
+## Slide 27 — Domain shift e transferência negativa
 
-**Tempo:** 29:45–31:30.
+**Tempo:** 30:45–32:15.
 
 **Ação:** Defina primeiro risco de erro. Leia o sinal de delta. Indique que a térmica é simulada.
 
@@ -449,9 +530,9 @@ No próximo slide, vamos examinar uma perspectiva teórica para entender por que
 
 **Transição:** O próximo slide aprofunda essa questão: condições teóricas de adaptação.
 
-## Slide 23 — Condições teóricas de adaptação
+## Slide 28 — Condições teóricas de adaptação
 
-**Tempo:** 31:30–34:00.
+**Tempo:** 32:15–34:15.
 
 **Ação:** Leia um termo por vez e explique seu papel. Reserve 25 segundos para a turma localizar as hipóteses e a limitação do caso ImageNet.
 
@@ -471,9 +552,9 @@ A expressão é a forma populacional. Um limite baseado em amostras requer termo
 
 **Transição:** Vamos conectar essas condições a um protocolo concreto.
 
-## Slide 24 — Protocolo do experimento
+## Slide 29 — Protocolo do experimento
 
-**Tempo:** 34:00–35:45.
+**Tempo:** 34:15–36:00.
 
 **Ação:** Percorra treino, validação e teste. Explique que os limites são aplicados depois dos pools.
 
@@ -489,9 +570,9 @@ Usamos uma semente e um orçamento curto: três épocas em A, três em B e duas 
 
 **Transição:** O próximo slide aprofunda essa questão: implementação e rastreabilidade.
 
-## Slide 25 — Implementação e rastreabilidade
+## Slide 30 — Implementação e rastreabilidade
 
-**Tempo:** 35:45–36:45.
+**Tempo:** 36:00–36:45.
 
 **Ação:** Percorra configuração, manifesto e checkpoint pai. Relacione cada registro à decisão que ele permite auditar.
 
@@ -505,7 +586,7 @@ A validação escolhe o checkpoint. O teste usa os mesmos exemplos para os três
 
 **Transição:** Vamos examinar essas escolhas no notebook antes de interpretar o conjunto.
 
-## Slide 26 — Laboratório interativo no Google Colab
+## Slide 31 — Laboratório interativo no Google Colab
 
 **Tempo:** 36:45–38:00.
 
@@ -521,7 +602,7 @@ A exploração consulta o piloto registrado. Um treinamento novo é opcional e f
 
 **Transição:** A decisão também depende do limiar.
 
-## Slide 27 — Limiar de decisão e pesos da rede
+## Slide 32 — Limiar de decisão e pesos da rede
 
 **Tempo:** 38:00–39:15.
 
@@ -537,7 +618,7 @@ Há duas mudanças distintas: ajustar pesos muda a função que produz o escore;
 
 **Transição:** A imagem ajuda a formular perguntas; o conjunto permite comparar os resultados.
 
-## Slide 28 — Resultados do piloto real
+## Slide 33 — Resultados do piloto real
 
 **Tempo:** 39:15–40:45.
 
@@ -557,7 +638,7 @@ Esses tempos são de model.fit na CPU registrada, incluindo validação e checkp
 
 **Transição:** O próximo slide aprofunda essa questão: o que as matrizes de confusão mostram.
 
-## Slide 29 — O que as matrizes de confusão mostram
+## Slide 34 — O que as matrizes de confusão mostram
 
 **Tempo:** 40:45–42:00.
 
@@ -577,7 +658,7 @@ O F1 de cão combina precisão e recall da classe positiva. A escolha dessa clas
 
 **Transição:** O próximo slide aprofunda essa questão: custo local e parâmetros treináveis.
 
-## Slide 30 — Custo local e parâmetros treináveis
+## Slide 35 — Custo local e parâmetros treináveis
 
 **Tempo:** 42:00–43:15.
 
@@ -597,7 +678,7 @@ A afirmação sustentada é que, neste piloto e nesta CPU, esses foram os custos
 
 **Transição:** O próximo slide aprofunda essa questão: validade e próximos experimentos.
 
-## Slide 31 — Validade e próximos experimentos
+## Slide 36 — Validade e próximos experimentos
 
 **Tempo:** 43:15–44:00.
 
@@ -611,7 +692,7 @@ Os próximos experimentos devem investigar convergência na validação, repetir
 
 **Transição:** O próximo slide aprofunda essa questão: conclusões e próximos experimentos.
 
-## Slide 32 — Conclusões e próximos experimentos
+## Slide 37 — Conclusões e próximos experimentos
 
 **Tempo:** 44:00–45:00.
 
@@ -661,3 +742,6 @@ Theta identifica a base. Phi identifica a cabeça. R com chapéu é risco empír
 Use falas breves nos casos introdutórios, identificando problema, origem, destino e mecanismo. Preserve o tempo de leitura das equações. As pausas e os tempos são estimativas, não duração garantida por contagem de palavras.
 
 Caso os 45 minutos incluam perguntas, planeje aproximadamente 40 minutos de exposição: apresente cada aplicação em cerca de 40 segundos e resuma a derivação da Hessiana e o limite de adaptação em um minuto cada. Todos os slides podem permanecer na apresentação.
+
+
+**Transferência resolve ausência de rótulos?** O piloto usa supervisão no destino. Sem rótulos, seu objetivo supervisionado não se aplica. Auto-supervisão aprende representações, adaptação não supervisionada de domínio exige hipóteses e rótulos na origem, e zero-shot exige um modelo previamente compatível com as classes.

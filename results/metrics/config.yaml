@@ -11,17 +11,21 @@ model:
   dropout: 0.2
   fine_tune_from: block_13_expand
   image_size: 160
-output: results/runs/pilot
-run_kind: exploratory_pilot
+  scratch_bn_momentum: 0.9
+output: results/runs/classroom_bn_v1
+run_kind: classroom_bn_revision
 seed: 42
 threads: 4
 training:
   batch_size: 16
   epochs_features: 3
   epochs_finetune: 2
-  epochs_scratch: 3
+  epochs_scratch: 60
   learning_rate_features: 0.001
   learning_rate_finetune: 1.0e-05
   learning_rate_scratch: 0.001
+  monitor_validation_outputs: true
   patience: 3
+  patience_scratch: 12
   verbose: 2
+  warmup_epochs_scratch: 15

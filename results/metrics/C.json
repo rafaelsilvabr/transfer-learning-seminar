@@ -1,12 +1,12 @@
 {
   "experiment": "C",
   "parent": "B",
-  "run_kind": "exploratory_pilot",
+  "run_kind": "classroom_bn_revision",
   "epochs_run": 2,
   "best_epoch": 2,
   "learning_rate": 1e-05,
-  "stage_training_seconds": 14.405046199914068,
-  "cumulative_training_seconds": 26.625822999863885,
+  "stage_training_seconds": 13.33965730003547,
+  "cumulative_training_seconds": 30.06165820005117,
   "total_params": 2259265,
   "trainable_params": 1664641,
   "checkpoint_sha256": "74e89637d6bfdad1d72991d3b3260ccca305d010260a5e1815894acb83ebb049",
@@ -26,6 +26,11 @@
     "block_16_project",
     "Conv_1"
   ],
+  "bn_momentum": [
+    0.999
+  ],
+  "early_stopping_start_from_epoch": 0,
+  "early_stopping_patience": 3,
   "train_accuracy": 0.99609375,
   "train_loss": 0.03684365749359131,
   "validation_accuracy": 0.96875,

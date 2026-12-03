@@ -192,8 +192,8 @@ class ClassroomLab:
         body=""
         for r in rows:
             m=r["test_confusion_matrix"];correct=m[0][0]+m[1][1]
-            body+=f'<tr><td>{r["experiment"]} · {NAMES[r["experiment"]]}</td><td>{correct}/{r["n_test"]}</td><td>{number(r["test_accuracy"]*100)}%</td><td>{number(r["test_f1"],3)}</td><td>{number(r["cumulative_training_seconds"])} s</td></tr>'
-        return HTML('<table style="border-collapse:collapse;width:100%"><thead><tr><th>Estratégia</th><th>Acertos</th><th>Acurácia</th><th>F1 cão</th><th>Tempo acumulado</th></tr></thead><tbody>'+body+'</tbody></table>')
+            body+=f'<tr><td>{r["experiment"]} · {NAMES[r["experiment"]]}</td><td>{r["epochs_run"]} / {r["best_epoch"]}</td><td>{correct}/{r["n_test"]}</td><td>{number(r["test_accuracy"]*100)}%</td><td>{number(r["test_f1"],3)}</td><td>{number(r["cumulative_training_seconds"])} s</td></tr>'
+        return HTML('<table style="border-collapse:collapse;width:100%"><thead><tr><th>Estratégia</th><th>Épocas / checkpoint</th><th>Acertos</th><th>Acurácia</th><th>F1 cão</th><th>Tempo acumulado</th></tr></thead><tbody>'+body+'</tbody></table>')
 
     def results_view(self):
         display(self.result_table())
@@ -215,7 +215,12 @@ class ClassroomLab:
                     x=[int(r["epoch"]) for r in data]
                     ax.plot(x,[float(r[key]) for r in data],"o-",label="Treino",color=TEAL)
                     ax.plot(x,[float(r["val_"+key]) for r in data],"s--",label="Validação",color=ORANGE)
-                    ax.set_title(f"{method} · {NAMES[method]}");ax.set_xlabel("Época da etapa");ax.set_xticks(x);ax.legend()
+                    ax.set_title(f"{method} · {NAMES[method]}");ax.set_xlabel("Época da etapa")
+                    if len(x)<=10:ax.set_xticks(x)
+                    else:
+                        from matplotlib.ticker import MaxNLocator
+                        ax.xaxis.set_major_locator(MaxNLocator(nbins=6,integer=True))
+                    ax.legend()
                     if key=="accuracy":ax.set_ylim(0,1)
                 axes[0].set_ylabel("Perda BCE" if key=="loss" else "Acurácia")
                 fig.tight_layout();display(fig);plt.close(fig)
@@ -245,3 +250,28 @@ class ClassroomLab:
             message.value=f'<p>Para obter C: <b>{number(b["stage_training_seconds"])} + {number(c["stage_training_seconds"])} = {number(c["cumulative_training_seconds"])} s</b>. O pré-treinamento externo do ImageNet não entra nesses tempos.</p>'
         self.cost_control.observe(update,names="value");update()
         return W.VBox([self.cost_control,out,message])
+
+    def diagnostics_view(self):
+        """Compare the archived failure with the currently selected checkpoint."""
+        import numpy as np
+        current = np.array([s["p"]["A"] for s in self.samples])
+        old_file = self.root/"results/archive/pilot_20261020/metrics/A_predictions.csv"
+        records = [("A atual", current)]
+        if old_file.is_file():
+            with old_file.open(newline="") as stream:
+                original = np.array([float(r["p_dog"]) for r in csv.DictReader(stream)])
+            records.insert(0,("Piloto original",original))
+        body="".join(f'<tr><td>{label}</td><td>{len(p)}</td><td>{number(float(p.min()),9)}</td><td>{number(float(p.max()),9)}</td><td>{len(np.unique(p))}</td></tr>' for label,p in records)
+        display(HTML('<table><thead><tr><th>Checkpoint A</th><th>Imagens</th><th>Sigmoid mínima</th><th>Sigmoid máxima</th><th>Valores distintos</th></tr></thead><tbody>'+body+'</tbody></table>'))
+        with (self.root/'results/metrics/A_history.csv').open(newline="") as stream:
+            history=list(csv.DictReader(stream))
+        if history and 'val_probability_std' in history[0]:
+            epochs=[int(r['epoch']) for r in history]
+            fig,ax=plt.subplots(figsize=(9,3.2))
+            ax.plot(epochs,[float(r['val_probability_std']) for r in history],color=TEAL,marker='.',label='Desvio padrão na validação')
+            best=self.rows['A']['best_epoch']
+            ax.axvline(best,color=ORANGE,linestyle='--',label=f'Checkpoint: época {best}')
+            ax.set_xlabel('Época de A');ax.set_ylabel('Dispersão das saídas sigmoid')
+            ax.set_title('A saída deixa de ser constante? Diagnóstico na validação')
+            ax.legend();fig.tight_layout();display(fig);plt.close(fig)
+        display(HTML('<p>A dispersão é um diagnóstico; o checkpoint é escolhido pela <b>menor perda de validação</b>. Variar as saídas não garante classificação correta. A revisão reutiliza um teste já inspecionado e continua exploratória.</p>'))

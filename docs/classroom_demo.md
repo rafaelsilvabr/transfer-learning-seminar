@@ -42,22 +42,26 @@ na validação, sem otimização pelo teste. A sigmoid não garante calibração
 
 Mantenha `EXECUTAR_TREINO = False` para a apresentação. Se ativado, a célula
 cria um ambiente isolado, instala `requirements.txt` e chama o mesmo `src.train`.
-`PERFIL` escolhe `smoke`, `pilot` ou `experiment`. Cada execução recebe um
+`PERFIL` escolhe `smoke`, `classroom`, `pilot` ou `experiment`. Use `classroom` para o protocolo revisado. Cada execução recebe um
 diretório novo e uma identificação separada dos números arquivados. A célula
 seguinte permite baixar um ZIP de resultados sem fotos ou checkpoints.
-O treino opcional não foi repetido nesta revisão.
+O pipeline de treino foi executado localmente na revisão. O botão de treino opcional no serviço Colab não foi usado nesta sessão.
 
 ## Situação real do experimento
 
 | Condição | Acertos | Acurácia | Tempo acumulado |
 |---|---:|---:|---:|
-| A, do zero | 64/128 | 50,0% | 54,5 s |
-| B, extração | 118/128 | 92,2% | 12,2 s |
-| C, ajuste fino | 121/128 | 94,5% | 26,6 s |
+| A, do zero | 64/128 | 50,0% | 389,0 s |
+| B, extração | 118/128 | 92,2% | 16,7 s |
+| C, ajuste fino | 121/128 | 94,5% | 30,1 s |
 
-C acrescentou 14,4 s após B. Orçamento 3/3/2 épocas, uma semente. A prevê
-apenas uma classe neste checkpoint e pode estar longe da convergência.
-Os números não estabelecem superioridade geral. Veja o [relatório](../results/REPORT.md).
+A executou 28 épocas e selecionou o checkpoint da época 6; B/C executaram
+3/2. A usa BN treinável com momentum 0,9; B/C preservam a BN da origem.
+O novo diagnóstico compara a saída constante do piloto com as 128 saídas
+distintas de A revisado. A continua com 50% de acurácia: corrigir a saída
+constante não garante generalização. O teste foi reutilizado e os orçamentos
+diferem. C acrescentou 13,3 s após B.
+Veja o [relatório completo](../results/REPORT.md).
 
 ## Atualização
 
@@ -68,8 +72,8 @@ python -m pytest -q
 python -m tools.package_project
 ```
 
-O gerador incorpora os fontes e os dados leves do projeto. O carregador confere
+O gerador incorpora os fontes, os dados leves atuais e os registros de A do piloto preservado. O carregador confere
 marcador de conclusão, hash do resumo, ordem das imagens, probabilidades,
 acurácias, checkpoint pai e custo acumulado. Revise a narrativa antes de trocar
-o piloto 256/64/128 e 3/3/2 por outro perfil. Não salve outputs com fotos no
+a revisão 256/64/128 e 28/3/2 por outro perfil. Não salve outputs com fotos no
 notebook público. A versão distribuída tem todas as saídas vazias.

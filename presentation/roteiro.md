@@ -42,7 +42,7 @@ Fórmulas no [complemento matemático](../docs/mathematical_foundations.md). Ref
 | 30 | 36:00–36:45 | Implementação e rastreabilidade |
 | 31 | 36:45–38:00 | Laboratório interativo no Google Colab |
 | 32 | 38:00–39:15 | Limiar de decisão e pesos da rede |
-| 33 | 39:15–40:45 | Resultados do piloto real |
+| 33 | 39:15–40:45 | Resultados da execução revisada |
 | 34 | 40:45–42:00 | O que as matrizes de confusão mostram |
 | 35 | 42:00–43:15 | Custo local e parâmetros treináveis |
 | 36 | 43:15–44:00 | Validade e próximos experimentos |
@@ -466,19 +466,15 @@ A taxa menor é uma escolha conservadora para adaptar representações úteis. E
 
 **Tempo:** 26:45–28:30.
 
-**Ação:** Aponte estatísticas e parâmetros afins separadamente. Destaque que gradientes ainda atravessam BN.
+**Ação:** Contrastar a BN fixa em B/C com a adaptação das estatísticas em A. Mostrar no notebook o diagnóstico histórico, sem trocar o teste para modo de treino.
 
 ### Fala sugerida
 
-Batch Normalization possui parâmetros afins, gamma e beta, e estatísticas móveis de média e variância. Em inferência, a equação normaliza a ativação usando essas estatísticas armazenadas.
+Em B e C, mantemos a normalização aprendida no ImageNet: médias, variâncias e parâmetros afins permanecem fixos. Isso evita substituir essas estatísticas por estimativas de um destino pequeno. As convoluções liberadas de C continuam recebendo gradientes.
 
-Em B e C, preservamos gamma, beta e as estatísticas da origem. A chamada training igual a False mantém o modo de inferência. Separadamente, a configuração trainable determina quais variáveis entram no otimizador.
+Em A, a BN precisa aprender suas próprias estatísticas. O piloto original, com três épocas e momentum 0,999, terminou com representação praticamente constante na inferência. Na revisão, usamos momentum 0,9 e ampliamos o orçamento de treino. A validação registra a dispersão das saídas e escolhe o checkpoint pela perda.
 
-Mesmo com essa chamada em inferência, o gradiente pode atravessar a operação e alcançar convoluções liberadas em C. Logo, modo de inferência da base não significa interromper todo aprendizado nela.
-
-No treinamento do zero, A atualiza Batch Normalization normalmente, pois não dispõe de estatísticas úteis da origem. Essa diferença integra o protocolo e limita atribuir toda diferença observada apenas à inicialização. O artigo de Ioffe e Szegedy fundamenta a operação. O guia Keras orienta o comportamento específico da implementação.
-
-**Transição:** O próximo slide aprofunda essa questão: síntese das três estratégias.
+A avaliação continua em inferência. Usar training=True no teste alteraria o procedimento e não corrigiria a estimativa de generalização.
 
 ## Slide 25 — Síntese das três estratégias
 
@@ -556,19 +552,15 @@ A expressão é a forma populacional. Um limite baseado em amostras requer termo
 
 **Tempo:** 34:15–36:00.
 
-**Ação:** Percorra treino, validação e teste. Explique que os limites são aplicados depois dos pools.
+**Ação:** Distinguir épocas máximas, épocas executadas e checkpoint escolhido. Ressaltar que o teste foi reutilizado nesta revisão exploratória.
 
 ### Fala sugerida
 
-O experimento usa três mil imagens válidas da versão filtrada de gatos e cães distribuída nos materiais do TensorFlow. Auditamos leitura e duplicatas exatas antes de criar pools estratificados de setenta, quinze e quinze por cento.
+Preservamos os mesmos subconjuntos: 256 imagens de treino, 64 de validação e 128 de teste, com uma semente. O treino de A permite até 60 épocas, com BN de momentum 0,9. A parada começa a monitorar após 15 épocas e tem paciência de 12. Foram executadas 28 épocas; o checkpoint de menor perda de validação é o da época 6. B e C executaram 3 e 2 épocas.
 
-Depois aplicamos limites para o piloto: duzentas e cinquenta e seis imagens de treino, sessenta e quatro de validação e cento e vinte e oito de teste. Esses números não são as proporções originais dos pools. A, B e C compartilham os mesmos exemplos selecionados.
+Os orçamentos são diferentes. O objetivo desta revisão é corrigir a referência de A, não comparar sob custo igual. Checkpoints são escolhidos na validação, e o teste é avaliado depois de encerrar as três etapas.
 
-Treino atualiza pesos. Validação escolhe o checkpoint. Teste é reservado para a avaliação final. Augmentation atua apenas no treinamento. A entrada tem cento e sessenta pixels por lado.
-
-Usamos uma semente e um orçamento curto: três épocas em A, três em B e duas adicionais em C. A arquitetura de inferência é comum. As políticas de Batch Normalization e de inicialização diferem conforme discutido. As versões, a CPU e o manifesto ficam registrados para reprodução.
-
-**Transição:** O próximo slide aprofunda essa questão: implementação e rastreabilidade.
+O teste já havia sido inspecionado no piloto original. A revisão continua exploratória e não substitui uma avaliação final independente.
 
 ## Slide 30 — Implementação e rastreabilidade
 
@@ -598,9 +590,7 @@ Vamos abrir o notebook já preparado no Colab. A turma começa com uma hipótese
 
 O controle A, B ou C mostra quais pesos aprendem. Depois escolho uma única imagem, comum aos três checkpoints. Antes de revelar a classe, comparamos as saídas e explicamos uma eventual discordância. Essa escolha é um exemplo para discussão; as conclusões vêm do conjunto de teste.
 
-A exploração consulta o piloto registrado. Um treinamento novo é opcional e fica identificado separadamente. Para esta apresentação, o ambiente e as fotografias já estão preparados.
-
-**Transição:** A decisão também depende do limiar.
+A exploração consulta o resultado revisado. Um treinamento novo é opcional e fica identificado separadamente. Para esta apresentação, o ambiente e as fotografias já estão preparados.
 
 ## Slide 32 — Limiar de decisão e pesos da rede
 
@@ -618,65 +608,47 @@ Há duas mudanças distintas: ajustar pesos muda a função que produz o escore;
 
 **Transição:** A imagem ajuda a formular perguntas; o conjunto permite comparar os resultados.
 
-## Slide 33 — Resultados do piloto real
+## Slide 33 — Resultados da execução revisada
 
 **Tempo:** 39:15–40:45.
 
-**Ação:** Leia contagens e custo acumulado. Faça uma pausa antes das limitações.
+**Ação:** Comparar com o piloto preservado no diagnóstico do notebook. Separar diversidade de saídas, acertos e condições de treinamento.
 
 ### Fala sugerida
 
-As barras mostram resultados efetivamente obtidos neste piloto. A acurácia de A é cinquenta por cento, B alcança noventa e dois vírgula dois por cento e C, noventa e quatro vírgula cinco por cento. São valores arredondados no gráfico.
+Os três checkpoints foram avaliados nas mesmas 128 imagens. A acertou 64, com acurácia de 50,0 por cento; B acertou 118 e C acertou 121.
 
-Em contagens exatas, B acerta cento e dezoito das cento e vinte e oito imagens e C acerta cento e vinte e uma. A diferença líquida é de três acertos. Uma única semente e esse tamanho de teste não sustentam uma conclusão geral de superioridade nem uma alegação de significância.
+No piloto original, A produzia exatamente 0,498310387 em todas as imagens. Agora suas saídas vão de 0,2763 a 0,8877, com 128 valores distintos. Isso resolve a saída constante; a acurácia informa se a variação corresponde a decisões corretas.
 
-A permaneceu em cinquenta por cento e recebeu apenas três épocas. Esse resultado não caracteriza sua capacidade após convergência. Além disso, B e C aproveitam supervisão e custo computacional externos do ImageNet, e A usa outra política de Batch Normalization.
-
-A tabela complementa a acurácia com F1 da classe cão e tempo acumulado de treinamento. B leva cerca de doze vírgula dois segundos. C exige mais quatorze vírgula quatro segundos, totalizando vinte e seis vírgula seis. Comparar apenas o incremento de C subestimaria seu custo.
-
-Esses tempos são de model.fit na CPU registrada, incluindo validação e checkpoints. Não incluem download nem pré-treinamento externo. O resultado sustenta uma demonstração de adaptação rápida neste cenário e motiva uma comparação ampliada, com mais épocas, sementes e análise de incerteza.
-
-**Transição:** O próximo slide aprofunda essa questão: o que as matrizes de confusão mostram.
+O resultado de A usa mais épocas e outra política de atualização das estatísticas de BN. Uma execução, com teste reutilizado, não permite atribuir toda a diferença ao pré-treinamento nem estabelecer superioridade geral.
 
 ## Slide 34 — O que as matrizes de confusão mostram
 
 **Tempo:** 40:45–42:00.
 
-**Ação:** Explique primeiro os eixos. Aponte a coluna vazia de A e compare os falsos negativos de cão em B/C.
+**Ação:** Ler uma linha e uma coluna. Verificar no notebook a mesma imagem nos três modelos.
 
 ### Fala sugerida
 
-A acurácia resume o total de acertos, mas pode ocultar como o modelo erra. Cada tabela separa rótulo verdadeiro e predição. As linhas são as classes reais e as colunas são as classes previstas.
+As matrizes mostram as contagens por classe. A acertou 64 de 128; B, 118; e C, 121. A decisão continua usando limiar 0,5 e cão como positivo.
 
-Em A, todas as imagens recebem a classe gato. Como o teste está balanceado, a acurácia permanece em cinquenta por cento, mas o recall de cão é zero. Esse comportamento ajuda a interpretar a limitação do treinamento curto.
+A matriz de A revisado deve ser lida como resultado do checkpoint escolhido pela validação, não como um ajuste de limiar feito no teste. As predições individuais permitem verificar quais imagens cada estratégia acertou. Contagens agregadas, sozinhas, não revelam o pareamento dos erros.
 
-Em B, quatro gatos são classificados como cães e seis cães como gatos. Em C, os quatro erros de gato permanecem nessa contagem e os erros de cão caem para três. Em totais, são três acertos líquidos adicionais.
-
-Essas tabelas não mostram se os quatro gatos são exatamente os mesmos indivíduos nas duas condições. Para examinar a correspondência entre erros, precisamos das predições pareadas, que estão arquivadas. A contagem agregada não autoriza reconstruir cada trajetória de erro.
-
-O F1 de cão combina precisão e recall da classe positiva. A escolha dessa classe e do limiar zero vírgula cinco precisa acompanhar a interpretação. O piloto relata essas métricas sem inferir significância da diferença.
-
-**Transição:** O próximo slide aprofunda essa questão: custo local e parâmetros treináveis.
+A comparação é descritiva para esta execução. O teste já inspecionado e uma única semente limitam a interpretação.
 
 ## Slide 35 — Custo local e parâmetros treináveis
 
 **Tempo:** 42:00–43:15.
 
-**Ação:** Leia a barra acumulada de C como B mais incremento. Relacione o gráfico ao custo externo que ficou fora da medição.
+**Ação:** Explicar por que A tem um orçamento maior e por que C acumula B. Não interpretar a razão de tempos como benchmark universal.
 
 ### Fala sugerida
 
-A comparação de custo precisa declarar o que foi medido. O cronômetro cobre model.fit, incluindo validação e gravação de checkpoints. O download e o pré-treinamento do ImageNet ficam fora desses valores locais.
+O tempo local de fit foi 389,0 segundos em A e 16,7 em B. C acrescentou 13,3 depois de B, acumulando 30,1 segundos.
 
-B exige aproximadamente doze vírgula dois segundos. A etapa adicional de C leva quatorze vírgula quatro. Para obter C a partir da sequência implementada, somamos os dois tempos e chegamos a vinte e seis vírgula seis segundos.
+Os tempos incluem validação, diagnóstico de dispersão, tracing e gravação de checkpoints. Download, pré-treinamento externo e avaliação final ficam fora. Os orçamentos de épocas diferem, e esta não é uma medição repetida sob carga isolada.
 
-O gráfico empilha esses componentes. A barra de A corresponde ao seu próprio treinamento. A de B corresponde à cabeça. A de C incorpora B e o ajuste adicional. O resultado não prevê tempo em uma GPU nem equivale a um benchmark repetido de hardware.
-
-Os parâmetros treináveis ajudam a explicar parte do trabalho de otimização. A base congelada continua executando o forward pass e a arquitetura de inferência mantém o mesmo número total de parâmetros. Portanto, não devemos converter a razão entre parâmetros diretamente em uma previsão de aceleração.
-
-A afirmação sustentada é que, neste piloto e nesta CPU, esses foram os custos locais registrados. Uma avaliação de eficiência mais ampla precisaria de repetições, controle de medição e desempenho comparado em condições definidas.
-
-**Transição:** O próximo slide aprofunda essa questão: validade e próximos experimentos.
+A comparação descreve o custo para obter estes checkpoints. Parâmetros treináveis e tempo medem coisas diferentes; a base congelada continua calculando características.
 
 ## Slide 36 — Validade e próximos experimentos
 
@@ -686,23 +658,21 @@ A afirmação sustentada é que, neste piloto e nesta CPU, esses foram os custos
 
 ### Fala sugerida
 
-O piloto usa uma semente, teste pequeno e poucas épocas. A pode estar longe da convergência, enquanto B e C herdam supervisão externa e usam outra política de normalização.
+A revisão corrige a saída constante de A, mas mantém limitações: poucos dados rotulados, uma semente, orçamentos diferentes e políticas distintas de BN. O teste foi reutilizado após o diagnóstico e não representa uma avaliação final intocada.
 
-Os próximos experimentos devem investigar convergência na validação, repetir sementes e variar apenas o treino, preservando validação e teste. Um destino mais distante ajudaria a avaliar a validade externa. Também precisamos definir a comparação desejada: orçamento fixo, convergência ou limite de recursos.
-
-**Transição:** O próximo slide aprofunda essa questão: conclusões e próximos experimentos.
+O próximo estudo deve definir o orçamento comparativo, repetir sementes e reservar uma nova avaliação independente. Também devemos variar o tamanho do treino mantendo os critérios de seleção explícitos e testar destinos mais distantes do ImageNet.
 
 ## Slide 37 — Conclusões e próximos experimentos
 
 **Tempo:** 44:00–45:00.
 
-**Ação:** Retome as duas perguntas do slide 9. Encerre aos 45 minutos e abra a discussão.
+**Ação:** Retome as perguntas de pesquisa do slide 13. Encerre aos 45 minutos e abra a discussão.
 
 ### Fala sugerida
 
 Retomando a pergunta inicial, o que transferimos são parâmetros de uma representação aprendida, e seu benefício depende da tarefa de destino. Na extração, ajustamos uma decisão sobre a base fixa. No ajuste fino, também liberamos parte da representação.
 
-A matemática identificou as variáveis de cada estratégia e as condições de alguns argumentos teóricos. A literatura motivou decisões que precisam ser validadas no alvo. O experimento tornou essas decisões concretas e registrou resultados exploratórios com custos acumulados.
+A matemática identificou as variáveis de cada estratégia e as condições de alguns argumentos teóricos. A literatura motivou decisões que precisam ser validadas no alvo. O experimento tornou essas decisões concretas e registrou resultados exploratórios, diagnóstico da BN e custos acumulados.
 
 A conclusão é condicional ao protocolo e aos dados. O material acompanha código, predições, bibliografia e derivações para permitir examinar as escolhas e ampliar o estudo. Obrigado.
 
@@ -718,7 +688,7 @@ A conclusão é condicional ao protocolo e aos dados. O material acompanha códi
 
 **O teste demonstra que C supera B?** Observamos 121 e 118 acertos em 128 imagens. Não executamos repetições nem análise inferencial que permita uma conclusão geral. As predições arquivadas permitem uma análise pareada posterior.
 
-**Por que A ficou em 50%?** O orçamento de três épocas pode ser insuficiente e a execução previu apenas uma classe. Precisamos investigar convergência e validação antes de atribuir o resultado à estratégia em si.
+**Por que A era constante?** O piloto teve representação quase constante em inferência e BN com estatísticas insuficientemente adaptadas. A revisão amplia o treino e usa momentum 0,9; o checkpoint continua sendo escolhido pela validação. Veja o diagnóstico no notebook.
 
 **O que a comparação de tempo mede?** Tempo local de model.fit, com validação e gravação de checkpoints. C inclui B. O pré-treinamento ImageNet e o download ficam fora desses valores.
 

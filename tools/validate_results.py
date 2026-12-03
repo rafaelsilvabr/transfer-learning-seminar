@@ -44,7 +44,8 @@ def validate(root=Path("results")):
     np.testing.assert_allclose(c["cumulative_training_seconds"], b["stage_training_seconds"] + c["stage_training_seconds"])
     assert len(list((root / "figures").glob("*.png"))) == 7
     env = json.loads((folder / "environment.json").read_text(encoding="utf-8"))
-    sources_match = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() == digest
+    source_root = root if (root / "src").is_dir() else Path(".")
+    sources_match = {p: hashlib.sha256((source_root / p).read_bytes()).hexdigest() == digest
                      for p, digest in env["source_sha256"].items()}
     assert all(sources_match.values()), sources_match
     report = {"status": "passed", "checks": ["prediction_metrics", "same_test_order", "no_exact_duplicates",
@@ -55,4 +56,7 @@ def validate(root=Path("results")):
 
 
 if __name__ == "__main__":
-    validate()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", default="results")
+    validate(Path(parser.parse_args().root))

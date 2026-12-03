@@ -1,0 +1,27 @@
+data:
+  directory: data
+  max_test: 128
+  max_train: 256
+  max_validation: 64
+  train_fraction: 0.7
+  validation_fraction: 0.15
+deterministic: true
+model:
+  alpha: 1.0
+  dropout: 0.2
+  fine_tune_from: block_13_expand
+  image_size: 160
+output: results/runs/pilot
+run_kind: exploratory_pilot
+seed: 42
+threads: 4
+training:
+  batch_size: 16
+  epochs_features: 3
+  epochs_finetune: 2
+  epochs_scratch: 3
+  learning_rate_features: 0.001
+  learning_rate_finetune: 1.0e-05
+  learning_rate_scratch: 0.001
+  patience: 3
+  verbose: 2

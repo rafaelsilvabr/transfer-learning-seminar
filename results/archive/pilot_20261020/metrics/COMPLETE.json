@@ -1,0 +1,10 @@
+{
+  "completed_utc": "2026-10-20T14:17:55.750145+00:00",
+  "run_kind": "exploratory_pilot",
+  "experiments": [
+    "A",
+    "B",
+    "C"
+  ],
+  "summary_sha256": "649d05aa04df101e1bb71cff6e82dc94483fdd49e28b88999709430bd9ad90cb"
+}

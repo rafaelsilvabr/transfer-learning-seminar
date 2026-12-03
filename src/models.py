@@ -14,6 +14,15 @@ def build_model(config, pretrained):
         alpha=cfg["alpha"], include_top=False,
         weights="imagenet" if pretrained else None)
     base.trainable = not pretrained
+    # Override only for a newly trained random base. ImageNet statistics in B/C
+    # retain the original configuration and remain frozen by the protocol.
+    if not pretrained and "scratch_bn_momentum" in cfg:
+        momentum = float(cfg["scratch_bn_momentum"])
+        if not 0 <= momentum < 1:
+            raise ValueError("scratch_bn_momentum deve estar em [0, 1)")
+        for layer in base.layers:
+            if isinstance(layer, keras.layers.BatchNormalization):
+                layer.momentum = momentum
     inputs = keras.Input(shape=(size, size, 3), name="rgb_0_255")
     x = keras.Sequential([
         keras.layers.RandomFlip("horizontal", seed=seed),

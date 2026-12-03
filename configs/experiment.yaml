@@ -13,6 +13,7 @@ model:
   alpha: 1.0
   dropout: 0.2
   fine_tune_from: block_13_expand
+  scratch_bn_momentum: 0.9
 training:
   batch_size: 32
   epochs_scratch: 10
@@ -22,6 +23,7 @@ training:
   learning_rate_features: 0.001
   learning_rate_finetune: 0.00001
   patience: 3
+  monitor_validation_outputs: true
   verbose: 2
 output: results/runs/main
 run_kind: seminar

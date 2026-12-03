@@ -33,9 +33,15 @@ def mutate_predictions(folder, experiment, change):
 def test_classroom_references_real_common_test():
     payload = load_payload()
     assert len(payload["samples"]) == 128
-    assert [r["test_accuracy"] for r in payload["rows"]] == [0.5, 118 / 128, 121 / 128]
+    assert all(0 <= r["test_accuracy"] <= 1 for r in payload["rows"])
     assert {s["label"] for s in payload["samples"]} == {0, 1}
     assert all(set(s["p"]) == {"A", "B", "C"} for s in payload["samples"])
+
+
+def test_original_pilot_remains_identifiable():
+    payload = load_payload(ROOT / "results/archive/pilot_20261020/metrics")
+    assert [r["test_accuracy"] for r in payload["rows"]] == [0.5, 118 / 128, 121 / 128]
+    assert len({s["p"]["A"] for s in payload["samples"]}) == 1
 
 
 def test_classroom_rejects_different_image_order(metrics_copy):

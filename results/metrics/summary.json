@@ -2,15 +2,15 @@
   {
     "experiment": "A",
     "parent": null,
-    "run_kind": "exploratory_pilot",
-    "epochs_run": 3,
-    "best_epoch": 1,
+    "run_kind": "classroom_bn_revision",
+    "epochs_run": 28,
+    "best_epoch": 6,
     "learning_rate": 0.001,
-    "stage_training_seconds": 54.49418460007291,
-    "cumulative_training_seconds": 54.49418460007291,
+    "stage_training_seconds": 389.01616410003044,
+    "cumulative_training_seconds": 389.01616410003044,
     "total_params": 2259265,
     "trainable_params": 2225153,
-    "checkpoint_sha256": "7a1f6f2e22ef5b5903e0ad7fd500ecd9baba201a37d733864c7493878ad5369a",
+    "checkpoint_sha256": "19ed39b436d5b049970c315aa26eb05ffe25b5f4ee07b0ef7f50fe03ae9af99c",
     "parent_checkpoint_sha256": null,
     "trainable_base_layers": [
       "Conv1",
@@ -118,48 +118,53 @@
       "Conv_1",
       "Conv_1_bn"
     ],
-    "train_accuracy": 0.5,
-    "train_loss": 0.693152904510498,
-    "validation_accuracy": 0.5,
-    "validation_loss": 0.693152904510498,
+    "bn_momentum": [
+      0.9
+    ],
+    "early_stopping_start_from_epoch": 15,
+    "early_stopping_patience": 12,
+    "train_accuracy": 0.58203125,
+    "train_loss": 0.6757785081863403,
+    "validation_accuracy": 0.53125,
+    "validation_loss": 0.7388503551483154,
     "test_accuracy": 0.5,
-    "test_precision": 0.0,
-    "test_recall": 0.0,
-    "test_f1": 0.0,
+    "test_precision": 0.5,
+    "test_recall": 0.84375,
+    "test_f1": 0.627906976744186,
     "test_confusion_matrix": [
       [
-        64,
-        0
+        10,
+        54
       ],
       [
-        64,
-        0
+        10,
+        54
       ]
     ],
     "test_classification_report": {
       "cat": {
         "precision": 0.5,
-        "recall": 1.0,
-        "f1-score": 0.6666666666666666,
+        "recall": 0.15625,
+        "f1-score": 0.23809523809523808,
         "support": 64.0
       },
       "dog": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1-score": 0.0,
+        "precision": 0.5,
+        "recall": 0.84375,
+        "f1-score": 0.627906976744186,
         "support": 64.0
       },
       "accuracy": 0.5,
       "macro avg": {
-        "precision": 0.25,
+        "precision": 0.5,
         "recall": 0.5,
-        "f1-score": 0.3333333333333333,
+        "f1-score": 0.4330011074197121,
         "support": 128.0
       },
       "weighted avg": {
-        "precision": 0.25,
+        "precision": 0.5,
         "recall": 0.5,
-        "f1-score": 0.3333333333333333,
+        "f1-score": 0.4330011074197121,
         "support": 128.0
       }
     },
@@ -170,17 +175,22 @@
   {
     "experiment": "B",
     "parent": null,
-    "run_kind": "exploratory_pilot",
+    "run_kind": "classroom_bn_revision",
     "epochs_run": 3,
     "best_epoch": 3,
     "learning_rate": 0.001,
-    "stage_training_seconds": 12.220776799949817,
-    "cumulative_training_seconds": 12.220776799949817,
+    "stage_training_seconds": 16.7220009000157,
+    "cumulative_training_seconds": 16.7220009000157,
     "total_params": 2259265,
     "trainable_params": 1281,
     "checkpoint_sha256": "6c2156c8be8f55da4b669b74d867ccef7548651e0ff5ed9f31dcb1e9acace4b6",
     "parent_checkpoint_sha256": null,
     "trainable_base_layers": [],
+    "bn_momentum": [
+      0.999
+    ],
+    "early_stopping_start_from_epoch": 0,
+    "early_stopping_patience": 3,
     "train_accuracy": 0.97265625,
     "train_loss": 0.13672496378421783,
     "validation_accuracy": 0.953125,
@@ -233,12 +243,12 @@
   {
     "experiment": "C",
     "parent": "B",
-    "run_kind": "exploratory_pilot",
+    "run_kind": "classroom_bn_revision",
     "epochs_run": 2,
     "best_epoch": 2,
     "learning_rate": 1e-05,
-    "stage_training_seconds": 14.405046199914068,
-    "cumulative_training_seconds": 26.625822999863885,
+    "stage_training_seconds": 13.33965730003547,
+    "cumulative_training_seconds": 30.06165820005117,
     "total_params": 2259265,
     "trainable_params": 1664641,
     "checkpoint_sha256": "74e89637d6bfdad1d72991d3b3260ccca305d010260a5e1815894acb83ebb049",
@@ -258,6 +268,11 @@
       "block_16_project",
       "Conv_1"
     ],
+    "bn_momentum": [
+      0.999
+    ],
+    "early_stopping_start_from_epoch": 0,
+    "early_stopping_patience": 3,
     "train_accuracy": 0.99609375,
     "train_loss": 0.03684365749359131,
     "validation_accuracy": 0.96875,

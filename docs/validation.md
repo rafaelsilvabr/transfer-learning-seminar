@@ -93,3 +93,19 @@ hashes do manifesto antes de aparecerem nos controles.
 A execução no serviço Google Colab não foi realizada nesta sessão. O notebook
 ativa o gerenciador oficial de widgets quando detecta Colab. O treinamento
 opcional chama os mesmos módulos do piloto e não foi repetido nesta revisão.
+
+## Revisão de BN e orçamento de A
+
+Nova execução completa `classroom_bn_v1`: A encerrou por validação após 28
+épocas; checkpoint selecionado da época 6. B/C executaram 3/2 épocas.
+O piloto original foi arquivado com fontes exatos, e tanto a auditoria antiga
+quanto a nova passaram. Os checkpoints reais de A/B/C foram recarregados;
+suas predições reproduzem os CSV com tolerância absoluta 1e-7. A tem 128
+valores distintos no teste, permanecendo com 50% de acurácia.
+
+Os 16 testes passaram, incluindo configuração de momentum exclusiva de A,
+atualização real de suas estatísticas e preservação das estatísticas em B/C.
+O notebook tem agora 22 células, dez executáveis; o modo de exploração foi
+executado integralmente em kernel Jupyter limpo, sem iniciar novo treino.
+O serviço Colab não foi executado nesta sessão. O novo diagnóstico e as curvas
+usam dados arquivados; a seleção de checkpoint usou somente validação.

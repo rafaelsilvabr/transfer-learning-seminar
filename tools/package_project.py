@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = ["src", "configs", "notebooks", "tests", "docs", "presentation", "tools", "demo", ".github",
-               "results/metrics", "results/figures"]
+               "results/metrics", "results/figures", "results/archive"]
 FILES = ["README.md", "requirements.txt", "requirements-notebook.txt", ".gitignore", ".gitattributes", "LICENSE", "THIRD_PARTY.md", "pytest.ini", "results/REPORT.md"]
 
 

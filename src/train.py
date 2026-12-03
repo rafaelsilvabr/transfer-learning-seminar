@@ -79,15 +79,42 @@ def run(config_path):
 
     records = []
 
+    class ValidationPredictionMonitor(tf.keras.callbacks.Callback):
+        """Diagnose constant outputs on validation, never on the test set."""
+        def __init__(self, dataset, base):
+            super().__init__()
+            self.dataset, self.base = dataset, base
+
+        def on_epoch_end(self, epoch, logs=None):
+            import numpy as np
+            probabilities = np.concatenate([
+                self.model(images, training=False).numpy().reshape(-1)
+                for images, _ in self.dataset])
+            logs["val_probability_min"] = float(probabilities.min())
+            logs["val_probability_max"] = float(probabilities.max())
+            logs["val_probability_std"] = float(probabilities.std())
+            logs["val_predicted_dog_fraction"] = float((probabilities >= .5).mean())
+            bn = [layer for layer in self.base.layers
+                  if isinstance(layer, tf.keras.layers.BatchNormalization)]
+            logs["bn_first_moving_variance_mean"] = float(bn[0].moving_variance.numpy().mean())
+            logs["bn_last_moving_variance_mean"] = float(bn[-1].moving_variance.numpy().mean())
+            print(f"Validation outputs epoch {epoch+1}: "
+                  f"min={probabilities.min():.6f}, max={probabilities.max():.6f}, "
+                  f"std={probabilities.std():.6f}", flush=True)
+
     def fit_stage(model, base, name, epochs, learning_rate, cumulative=0, parent=None):
         compile_model(model, learning_rate)
         ds = datasets(shuffle=True)
         path = output / "checkpoints" / f"{name}.weights.h5"
-        callbacks = [tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=config["training"]["patience"],
-                         mode="min", restore_best_weights=True),
+        warmup = config["training"].get("warmup_epochs_scratch", 0) if name == "A" else 0
+        patience = config["training"].get("patience_scratch", config["training"]["patience"]) if name == "A" else config["training"]["patience"]
+        callbacks = [tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=patience,
+                         start_from_epoch=warmup, mode="min", restore_best_weights=True),
             tf.keras.callbacks.ModelCheckpoint(str(path), monitor="val_loss", mode="min",
                          save_best_only=True, save_weights_only=True),
             tf.keras.callbacks.TerminateOnNaN()]
+        if config["training"].get("monitor_validation_outputs", False):
+            callbacks.insert(0, ValidationPredictionMonitor(ds["validation"], base))
         counts = parameter_counts(model)
         started = time.perf_counter()
         history = model.fit(ds["train"], validation_data=ds["validation"], epochs=epochs,
@@ -105,7 +132,9 @@ def run(config_path):
             "cumulative_training_seconds": cumulative + elapsed, **counts,
             "checkpoint_sha256": sha256_file(path),
             "parent_checkpoint_sha256": sha256_file(output / "checkpoints" / f"{parent}.weights.h5") if parent else None,
-            "trainable_base_layers": [l.name for l in base.layers if l.trainable and l.weights]}
+            "trainable_base_layers": [l.name for l in base.layers if l.trainable and l.weights],
+            "bn_momentum": sorted({l.momentum for l in base.layers if isinstance(l, tf.keras.layers.BatchNormalization)}),
+            "early_stopping_start_from_epoch": warmup, "early_stopping_patience": patience}
         records.append(row)
         dump_json(output / "metrics" / f"{name}_training.json", row)
         return elapsed

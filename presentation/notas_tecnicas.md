@@ -444,19 +444,19 @@ Formulação do protocolo implementado em src/models.py e src/train.py. Guia Ker
 ## 24. Batch Normalization na transferência (26:45–28:30)
 
 FALA SUGERIDA:
-Batch Normalization possui parâmetros afins, gamma e beta, e estatísticas móveis de média e variância. Em inferência, a equação normaliza a ativação usando essas estatísticas armazenadas.
+Em B e C, mantemos a normalização aprendida no ImageNet: médias, variâncias e parâmetros afins permanecem fixos. Isso evita substituir essas estatísticas por estimativas de um destino pequeno. As convoluções liberadas de C continuam recebendo gradientes.
 
-Em B e C, preservamos gamma, beta e as estatísticas da origem. A chamada training igual a False mantém o modo de inferência. Separadamente, a configuração trainable determina quais variáveis entram no otimizador.
+Em A, a BN precisa aprender suas próprias estatísticas. O piloto original, com três épocas e momentum 0,999, terminou com representação praticamente constante na inferência. Na revisão, usamos momentum 0,9 e ampliamos o orçamento de treino. A validação registra a dispersão das saídas e escolhe o checkpoint pela perda.
 
-Mesmo com essa chamada em inferência, o gradiente pode atravessar a operação e alcançar convoluções liberadas em C. Logo, modo de inferência da base não significa interromper todo aprendizado nela.
-
-No treinamento do zero, A atualiza Batch Normalization normalmente, pois não dispõe de estatísticas úteis da origem. Essa diferença integra o protocolo e limita atribuir toda diferença observada apenas à inicialização. O artigo de Ioffe e Szegedy fundamenta a operação. O guia Keras orienta o comportamento específico da implementação.
+A avaliação continua em inferência. Usar training=True no teste alteraria o procedimento e não corrigiria a estimativa de generalização.
 
 ORIENTAÇÃO:
-Aponte estatísticas e parâmetros afins separadamente. Destaque que gradientes ainda atravessam BN.
+Contrastar a BN fixa em B/C com a adaptação das estatísticas em A. Mostrar no notebook o diagnóstico histórico, sem trocar o teste para modo de treino.
 
 NOTAS E FONTES:
 BN(a)=gamma(a-mu_S)/sqrt(v_S+epsilon)+beta em inferência; v_S é variância móvel armazenada. B/C preservam parâmetros afins e estatísticas. training=False não bloqueia os gradientes das convoluções desbloqueadas. A usa BN de treinamento. Fonte: Ioffe e Szegedy (2015), https://proceedings.mlr.press/v37/ioffe15.html; guia Keras https://keras.io/guides/transfer_learning/.
+
+Revisão executada: BN de A com momentum 0,9; B/C mantêm momentum da arquitetura original e estado fixo. Monitoramento de min/max/desvio padrão na validação a cada época. As estatísticas do lote do teste não foram usadas para calibrar a rede.
 
 ## 25. Síntese das três estratégias (28:30–29:15)
 
@@ -539,27 +539,17 @@ Ben-David et al. (2010), A theory of learning from different domains, Machine Le
 ## 29. Protocolo do experimento (34:15–36:00)
 
 FALA SUGERIDA:
-O experimento usa três mil imagens válidas da versão filtrada de gatos e cães distribuída nos materiais do TensorFlow. Auditamos leitura e duplicatas exatas antes de criar pools estratificados de setenta, quinze e quinze por cento.
+Preservamos os mesmos subconjuntos: 256 imagens de treino, 64 de validação e 128 de teste, com uma semente. O treino de A permite até 60 épocas, com BN de momentum 0,9. A parada começa a monitorar após 15 épocas e tem paciência de 12. Foram executadas 28 épocas; o checkpoint de menor perda de validação é o da época 6. B e C executaram 3 e 2 épocas.
 
-Depois aplicamos limites para o piloto: duzentas e cinquenta e seis imagens de treino, sessenta e quatro de validação e cento e vinte e oito de teste. Esses números não são as proporções originais dos pools. A, B e C compartilham os mesmos exemplos selecionados.
+Os orçamentos são diferentes. O objetivo desta revisão é corrigir a referência de A, não comparar sob custo igual. Checkpoints são escolhidos na validação, e o teste é avaliado depois de encerrar as três etapas.
 
-Treino atualiza pesos. Validação escolhe o checkpoint. Teste é reservado para a avaliação final. Augmentation atua apenas no treinamento. A entrada tem cento e sessenta pixels por lado.
-
-Usamos uma semente e um orçamento curto: três épocas em A, três em B e duas adicionais em C. A arquitetura de inferência é comum. As políticas de Batch Normalization e de inicialização diferem conforme discutido. As versões, a CPU e o manifesto ficam registrados para reprodução.
+O teste já havia sido inspecionado no piloto original. A revisão continua exploratória e não substitui uma avaliação final independente.
 
 ORIENTAÇÃO:
-Percorra treino, validação e teste. Explique que os limites são aplicados depois dos pools.
+Distinguir épocas máximas, épocas executadas e checkpoint escolhido. Ressaltar que o teste foi reutilizado nesta revisão exploratória.
 
 NOTAS E FONTES:
-Usamos 3.000 fotografias da versão filtrada distribuída nos materiais do TensorFlow. O endereço antigo retornou HTTP 403 na validação. A cópia no bucket público tensorflow-1-public foi obtida e recebeu um SHA-256 fixado no código. Não usamos o benchmark completo nem chamamos este holdout de teste oficial.
-
-O pipeline verifica leitura, calcula hashes de bytes e de pixels RGB e elimina duplicatas exatas antes de criar novas divisões estratificadas de 70, 15 e 15 por cento. Só depois escolhe os subconjuntos. O piloto utiliza 256 imagens para treino, 64 para validação e 128 para teste. As três condições compartilham os mesmos exemplos.
-
-Há uma semente principal, configuração arquivada e registro de hardware e versões. EarlyStopping e checkpoints usam apenas a validação. O pipeline só avalia os testes depois de encerrar A, B e C. O limiar de probabilidade é 0,5 e a classe positiva é cão.
-
-O piloto executa três épocas em A, três em B e duas adicionais em C. O orçamento é curto e a comparação é exploratória. Para uma comparação ampliada, precisamos rodar o perfil principal, repetir sementes e investigar a convergência de A. Os testes automatizados verificam regras do protocolo, mas não substituem uma análise científica dos resultados.
-
-Fontes: configuração e manifesto arquivados em results/metrics. Tutorial TensorFlow, https://www.tensorflow.org/tutorials/images/transfer_learning.
+Execução classroom_bn_v1, configuração configs/classroom.yaml. Épocas executadas 28/3/2; melhor época de A 6. BN A=0,9; B/C fixas. Mesmo manifesto do piloto. Comparação com orçamentos distintos e teste reutilizado. Fontes: results/metrics/config.yaml, environment.json, históricos e predições. Piloto original preservado em results/archive/pilot_20261020.
 
 ## 30. Implementação e rastreabilidade (36:00–36:45)
 
@@ -583,13 +573,15 @@ Vamos abrir o notebook já preparado no Colab. A turma começa com uma hipótese
 
 O controle A, B ou C mostra quais pesos aprendem. Depois escolho uma única imagem, comum aos três checkpoints. Antes de revelar a classe, comparamos as saídas e explicamos uma eventual discordância. Essa escolha é um exemplo para discussão; as conclusões vêm do conjunto de teste.
 
-A exploração consulta o piloto registrado. Um treinamento novo é opcional e fica identificado separadamente. Para esta apresentação, o ambiente e as fotografias já estão preparados.
+A exploração consulta o resultado revisado. Um treinamento novo é opcional e fica identificado separadamente. Para esta apresentação, o ambiente e as fotografias já estão preparados.
 
 ORIENTAÇÃO:
 Antes da aula, executar as células e confirmar as fotografias. Abrir o notebook neste slide; registrar uma hipótese e alternar os pesos aprendidos. Reservar a escolha da imagem para o próximo slide.
 
 NOTAS E FONTES:
 Notebook notebooks/transfer_learning_demo.ipynb. Interação Python com ipywidgets; resultados e código leve incorporados. BAIXAR_FOTOS=True obtém o ZIP oficial e verifica SHA-256; EXECUTAR_TREINO=False por padrão. Os resultados consultados são do piloto real, sem novo treinamento. Pré-preparação e download ficam fora do tempo da exposição. Guia: docs/classroom_demo.md. Documentação: https://ipywidgets.readthedocs.io/en/stable/ ; https://www.tensorflow.org/tutorials/images/transfer_learning.
+
+O notebook agora usa classroom_bn_revision e compara a saída constante do piloto com as saídas de A corrigido.
 
 ## 32. Limiar de decisão e pesos da rede (38:00–39:15)
 
@@ -606,119 +598,99 @@ No notebook, escolher a mesma imagem, mover o limiar de 0,50 para outro valor e 
 NOTAS E FONTES:
 Definição da regra binária do classificador do projeto: cão é a classe positiva. O controle varia apenas a regra; usa predições reais já arquivadas, sem inferência ou treino novos. Métricas oficiais e seleção de checkpoint não mudam. A apresentação não estima calibração. A imagem inicial destaca uma discordância B/C para fins didáticos e não é amostra aleatória representativa.
 
-## 33. Resultados do piloto real (39:15–40:45)
+## 33. Resultados da execução revisada (39:15–40:45)
 
 FALA SUGERIDA:
-As barras mostram resultados efetivamente obtidos neste piloto. A acurácia de A é cinquenta por cento, B alcança noventa e dois vírgula dois por cento e C, noventa e quatro vírgula cinco por cento. São valores arredondados no gráfico.
+Os três checkpoints foram avaliados nas mesmas 128 imagens. A acertou 64, com acurácia de 50,0 por cento; B acertou 118 e C acertou 121.
 
-Em contagens exatas, B acerta cento e dezoito das cento e vinte e oito imagens e C acerta cento e vinte e uma. A diferença líquida é de três acertos. Uma única semente e esse tamanho de teste não sustentam uma conclusão geral de superioridade nem uma alegação de significância.
+No piloto original, A produzia exatamente 0,498310387 em todas as imagens. Agora suas saídas vão de 0,2763 a 0,8877, com 128 valores distintos. Isso resolve a saída constante; a acurácia informa se a variação corresponde a decisões corretas.
 
-A permaneceu em cinquenta por cento e recebeu apenas três épocas. Esse resultado não caracteriza sua capacidade após convergência. Além disso, B e C aproveitam supervisão e custo computacional externos do ImageNet, e A usa outra política de Batch Normalization.
-
-A tabela complementa a acurácia com F1 da classe cão e tempo acumulado de treinamento. B leva cerca de doze vírgula dois segundos. C exige mais quatorze vírgula quatro segundos, totalizando vinte e seis vírgula seis. Comparar apenas o incremento de C subestimaria seu custo.
-
-Esses tempos são de model.fit na CPU registrada, incluindo validação e checkpoints. Não incluem download nem pré-treinamento externo. O resultado sustenta uma demonstração de adaptação rápida neste cenário e motiva uma comparação ampliada, com mais épocas, sementes e análise de incerteza.
+O resultado de A usa mais épocas e outra política de atualização das estatísticas de BN. Uma execução, com teste reutilizado, não permite atribuir toda a diferença ao pré-treinamento nem estabelecer superioridade geral.
 
 ORIENTAÇÃO:
-Leia contagens e custo acumulado. Faça uma pausa antes das limitações.
+Comparar com o piloto preservado no diagnóstico do notebook. Separar diversidade de saídas, acertos e condições de treinamento.
 
 NOTAS E FONTES:
-Apresente primeiro o orçamento e o tamanho do teste antes de interpretar as barras. Os valores deste slide são lidos diretamente dos resultados arquivados e não são valores esperados de um tutorial. A tabela mostra F1, custo acumulado e quantidade de pesos treináveis. Os números exatos, as predições individuais e as matrizes de confusão acompanham o repositório.
-
-Observe a diferença entre o resultado de um checkpoint e a capacidade potencial de uma estratégia. A inicialização aleatória recebeu poucas atualizações e pode estar distante da convergência. O desempenho de B indica o que foi possível obter com esse conjunto e esse orçamento. A mudança de C em relação a B deve ser descrita apenas como uma diferença observada nesta execução, sem alegação de significância.
-
-O tempo é tempo de parede de model.fit, incluindo validação, tracing inicial e checkpoints. C inclui o custo de B. Download e pré-treinamento externo não entram. Os custos foram medidos na CPU identificada no relatório e não devem ser usados como previsão de tempo para uma GPU do Colab.
-
-As curvas de treino usam augmentation e dropout. Já a tabela consolidada avalia o treino limpo em inferência, o que explica possíveis diferenças. Uma única semente e 128 exemplos no teste deixam bastante incerteza. A leitura correta é uma demonstração de execução e rastreabilidade, acompanhada de uma hipótese a aprofundar.
-
-Fonte: results/metrics/summary.json, environment.json e config.yaml. Os valores da execução são anexados automaticamente a estas notas.
+Resultados reais em results/metrics/summary.json e arquivos de predições. {"rows": [{"experiment": "A", "parent": null, "run_kind": "classroom_bn_revision", "epochs_run": 28, "best_epoch": 6, "learning_rate": 0.001, "stage_training_seconds": 389.01616410003044, "cumulative_training_seconds": 389.01616410003044, "total_params": 2259265, "trainable_params": 2225153, "checkpoint_sha256": "19ed39b436d5b049970c315aa26eb05ffe25b5f4ee07b0ef7f50fe03ae9af99c", "parent_checkpoint_sha256": null, "trainable_base_layers": ["Conv1", "bn_Conv1", "expanded_conv_depthwise", "expanded_conv_depthwise_BN", "expanded_conv_project", "expanded_conv_project_BN", "block_1_expand", "block_1_expand_BN", "block_1_depthwise", "block_1_depthwise_BN", "block_1_project", "block_1_project_BN", "block_2_expand", "block_2_expand_BN", "block_2_depthwise", "block_2_depthwise_BN", "block_2_project", "block_2_project_BN", "block_3_expand", "block_3_expand_BN", "block_3_depthwise", "block_3_depthwise_BN", "block_3_project", "block_3_project_BN", "block_4_expand", "block_4_expand_BN", "block_4_depthwise", "block_4_depthwise_BN", "block_4_project", "block_4_project_BN", "block_5_expand", "block_5_expand_BN", "block_5_depthwise", "block_5_depthwise_BN", "block_5_project", "block_5_project_BN", "block_6_expand", "block_6_expand_BN", "block_6_depthwise", "block_6_depthwise_BN", "block_6_project", "block_6_project_BN", "block_7_expand", "block_7_expand_BN", "block_7_depthwise", "block_7_depthwise_BN", "block_7_project", "block_7_project_BN", "block_8_expand", "block_8_expand_BN", "block_8_depthwise", "block_8_depthwise_BN", "block_8_project", "block_8_project_BN", "block_9_expand", "block_9_expand_BN", "block_9_depthwise", "block_9_depthwise_BN", "block_9_project", "block_9_project_BN", "block_10_expand", "block_10_expand_BN", "block_10_depthwise", "block_10_depthwise_BN", "block_10_project", "block_10_project_BN", "block_11_expand", "block_11_expand_BN", "block_11_depthwise", "block_11_depthwise_BN", "block_11_project", "block_11_project_BN", "block_12_expand", "block_12_expand_BN", "block_12_depthwise", "block_12_depthwise_BN", "block_12_project", "block_12_project_BN", "block_13_expand", "block_13_expand_BN", "block_13_depthwise", "block_13_depthwise_BN", "block_13_project", "block_13_project_BN", "block_14_expand", "block_14_expand_BN", "block_14_depthwise", "block_14_depthwise_BN", "block_14_project", "block_14_project_BN", "block_15_expand", "block_15_expand_BN", "block_15_depthwise", "block_15_depthwise_BN", "block_15_project", "block_15_project_BN", "block_16_expand", "block_16_expand_BN", "block_16_depthwise", "block_16_depthwise_BN", "block_16_project", "block_16_project_BN", "Conv_1", "Conv_1_bn"], "bn_momentum": [0.9], "early_stopping_start_from_epoch": 15, "early_stopping_patience": 12, "train_accuracy": 0.58203125, "train_loss": 0.6757785081863403, "validation_accuracy": 0.53125, "validation_loss": 0.7388503551483154, "test_accuracy": 0.5, "test_precision": 0.5, "test_recall": 0.84375, "test_f1": 0.627906976744186, "test_confusion_matrix": [[10, 54], [10, 54]], "test_classification_report": {"cat": {"precision": 0.5, "recall": 0.15625, "f1-score": 0.23809523809523808, "support": 64.0}, "dog": {"precision": 0.5, "recall": 0.84375, "f1-score": 0.627906976744186, "support": 64.0}, "accuracy": 0.5, "macro avg": {"precision": 0.5, "recall": 0.5, "f1-score": 0.4330011074197121, "support": 128.0}, "weighted avg": {"precision": 0.5, "recall": 0.5, "f1-score": 0.4330011074197121, "support": 128.0}}, "n_train": 256, "n_validation": 64, "n_test": 128}, {"experiment": "B", "parent": null, "run_kind": "classroom_bn_revision", "epochs_run": 3, "best_epoch": 3, "learning_rate": 0.001, "stage_training_seconds": 16.7220009000157, "cumulative_training_seconds": 16.7220009000157, "total_params": 2259265, "trainable_params": 1281, "checkpoint_sha256": "6c2156c8be8f55da4b669b74d867ccef7548651e0ff5ed9f31dcb1e9acace4b6", "parent_checkpoint_sha256": null, "trainable_base_layers": [], "bn_momentum": [0.999], "early_stopping_start_from_epoch": 0, "early_stopping_patience": 3, "train_accuracy": 0.97265625, "train_loss": 0.13672496378421783, "validation_accuracy": 0.953125, "validation_loss": 0.1340380162000656, "test_accuracy": 0.921875, "test_precision": 0.9354838709677419, "test_recall": 0.90625, "test_f1": 0.9206349206349206, "test_confusion_matrix": [[60, 4], [6, 58]], "test_classification_report": {"cat": {"precision": 0.9090909090909091, "recall": 0.9375, "f1-score": 0.9230769230769231, "support": 64.0}, "dog": {"precision": 0.9354838709677419, "recall": 0.90625, "f1-score": 0.9206349206349206, "support": 64.0}, "accuracy": 0.921875, "macro avg": {"precision": 0.9222873900293255, "recall": 0.921875, "f1-score": 0.9218559218559219, "support": 128.0}, "weighted avg": {"precision": 0.9222873900293255, "recall": 0.921875, "f1-score": 0.9218559218559219, "support": 128.0}}, "n_train": 256, "n_validation": 64, "n_test": 128}, {"experiment": "C", "parent": "B", "run_kind": "classroom_bn_revision", "epochs_run": 2, "best_epoch": 2, "learning_rate": 1e-05, "stage_training_seconds": 13.33965730003547, "cumulative_training_seconds": 30.06165820005117, "total_params": 2259265, "trainable_params": 1664641, "checkpoint_sha256": "74e89637d6bfdad1d72991d3b3260ccca305d010260a5e1815894acb83ebb049", "parent_checkpoint_sha256": "6c2156c8be8f55da4b669b74d867ccef7548651e0ff5ed9f31dcb1e9acace4b6", "trainable_base_layers": ["block_13_expand", "block_13_depthwise", "block_13_project", "block_14_expand", "block_14_depthwise", "block_14_project", "block_15_expand", "block_15_depthwise", "block_15_project", "block_16_expand", "block_16_depthwise", "block_16_project", "Conv_1"], "bn_momentum": [0.999], "early_stopping_start_from_epoch": 0, "early_stopping_patience": 3, "train_accuracy": 0.99609375, "train_loss": 0.03684365749359131, "validation_accuracy": 0.96875, "validation_loss": 0.06110608950257301, "test_accuracy": 0.9453125, "test_precision": 0.9384615384615385, "test_recall": 0.953125, "test_f1": 0.9457364341085271, "test_confusion_matrix": [[60, 4], [3, 61]], "test_classification_report": {"cat": {"precision": 0.9523809523809523, "recall": 0.9375, "f1-score": 0.9448818897637795, "support": 64.0}, "dog": {"precision": 0.9384615384615385, "recall": 0.953125, "f1-score": 0.9457364341085271, "support": 64.0}, "accuracy": 0.9453125, "macro avg": {"precision": 0.9454212454212454, "recall": 0.9453125, "f1-score": 0.9453091619361533, "support": 128.0}, "weighted avg": {"precision": 0.9454212454212454, "recall": 0.9453125, "f1-score": 0.9453091619361533, "support": 128.0}}, "n_train": 256, "n_validation": 64, "n_test": 128}], "probabilities": [{"min": 0.27634456753730774, "max": 0.887719452381134, "distinct": 128}, {"min": 0.0025316851679235697, "max": 0.9896055459976196, "distinct": 128}, {"min": 0.0003377099346835166, "max": 0.9995918869972229, "distinct": 128}], "epochs": "28/3/2", "correct": [64, 118, 121], "cost_axis_max": 400}
 
 DADOS DA EXECUÇÃO:
 [
   {
     "experiment": "A",
     "accuracy": 0.5,
-    "f1": 0,
-    "stage_s": 54.49418460007291,
-    "cumulative_s": 54.49418460007291,
+    "f1": 0.627906976744186,
+    "stage_s": 389.01616410003044,
+    "cumulative_s": 389.01616410003044,
     "params": 2225153
   },
   {
     "experiment": "B",
     "accuracy": 0.921875,
     "f1": 0.9206349206349206,
-    "stage_s": 12.220776799949817,
-    "cumulative_s": 12.220776799949817,
+    "stage_s": 16.7220009000157,
+    "cumulative_s": 16.7220009000157,
     "params": 1281
   },
   {
     "experiment": "C",
     "accuracy": 0.9453125,
     "f1": 0.9457364341085271,
-    "stage_s": 14.405046199914068,
-    "cumulative_s": 26.625822999863885,
+    "stage_s": 13.33965730003547,
+    "cumulative_s": 30.06165820005117,
     "params": 1664641
   }
 ]
-CPU: Intel(R) Core(TM) Ultra 7 155H
+CPU: Intel64 Family 6 Model 170 Stepping 4, GenuineIntel
 
 ## 34. O que as matrizes de confusão mostram (40:45–42:00)
 
 FALA SUGERIDA:
-A acurácia resume o total de acertos, mas pode ocultar como o modelo erra. Cada tabela separa rótulo verdadeiro e predição. As linhas são as classes reais e as colunas são as classes previstas.
+As matrizes mostram as contagens por classe. A acertou 64 de 128; B, 118; e C, 121. A decisão continua usando limiar 0,5 e cão como positivo.
 
-Em A, todas as imagens recebem a classe gato. Como o teste está balanceado, a acurácia permanece em cinquenta por cento, mas o recall de cão é zero. Esse comportamento ajuda a interpretar a limitação do treinamento curto.
+A matriz de A revisado deve ser lida como resultado do checkpoint escolhido pela validação, não como um ajuste de limiar feito no teste. As predições individuais permitem verificar quais imagens cada estratégia acertou. Contagens agregadas, sozinhas, não revelam o pareamento dos erros.
 
-Em B, quatro gatos são classificados como cães e seis cães como gatos. Em C, os quatro erros de gato permanecem nessa contagem e os erros de cão caem para três. Em totais, são três acertos líquidos adicionais.
-
-Essas tabelas não mostram se os quatro gatos são exatamente os mesmos indivíduos nas duas condições. Para examinar a correspondência entre erros, precisamos das predições pareadas, que estão arquivadas. A contagem agregada não autoriza reconstruir cada trajetória de erro.
-
-O F1 de cão combina precisão e recall da classe positiva. A escolha dessa classe e do limiar zero vírgula cinco precisa acompanhar a interpretação. O piloto relata essas métricas sem inferir significância da diferença.
+A comparação é descritiva para esta execução. O teste já inspecionado e uma única semente limitam a interpretação.
 
 ORIENTAÇÃO:
-Explique primeiro os eixos. Aponte a coluna vazia de A e compare os falsos negativos de cão em B/C.
+Ler uma linha e uma coluna. Verificar no notebook a mesma imagem nos três modelos.
 
 NOTAS E FONTES:
-Valores reais de summary.json: A[[64,0],[64,0]], B[[60,4],[6,58]], C[[60,4],[3,61]]. Linhas reais gato/cão, colunas preditas gato/cão. Não inferir identidade dos exemplos a partir dos totais.
+Matrizes reais: [[[10, 54], [10, 54]], [[60, 4], [6, 58]], [[60, 4], [3, 61]]]. Linhas reais, colunas previstas; gato=0, cão=1. Não houve otimização do limiar pelo teste.
 
 ## 35. Custo local e parâmetros treináveis (42:00–43:15)
 
 FALA SUGERIDA:
-A comparação de custo precisa declarar o que foi medido. O cronômetro cobre model.fit, incluindo validação e gravação de checkpoints. O download e o pré-treinamento do ImageNet ficam fora desses valores locais.
+O tempo local de fit foi 389,0 segundos em A e 16,7 em B. C acrescentou 13,3 depois de B, acumulando 30,1 segundos.
 
-B exige aproximadamente doze vírgula dois segundos. A etapa adicional de C leva quatorze vírgula quatro. Para obter C a partir da sequência implementada, somamos os dois tempos e chegamos a vinte e seis vírgula seis segundos.
+Os tempos incluem validação, diagnóstico de dispersão, tracing e gravação de checkpoints. Download, pré-treinamento externo e avaliação final ficam fora. Os orçamentos de épocas diferem, e esta não é uma medição repetida sob carga isolada.
 
-O gráfico empilha esses componentes. A barra de A corresponde ao seu próprio treinamento. A de B corresponde à cabeça. A de C incorpora B e o ajuste adicional. O resultado não prevê tempo em uma GPU nem equivale a um benchmark repetido de hardware.
-
-Os parâmetros treináveis ajudam a explicar parte do trabalho de otimização. A base congelada continua executando o forward pass e a arquitetura de inferência mantém o mesmo número total de parâmetros. Portanto, não devemos converter a razão entre parâmetros diretamente em uma previsão de aceleração.
-
-A afirmação sustentada é que, neste piloto e nesta CPU, esses foram os custos locais registrados. Uma avaliação de eficiência mais ampla precisaria de repetições, controle de medição e desempenho comparado em condições definidas.
+A comparação descreve o custo para obter estes checkpoints. Parâmetros treináveis e tempo medem coisas diferentes; a base congelada continua calculando características.
 
 ORIENTAÇÃO:
-Leia a barra acumulada de C como B mais incremento. Relacione o gráfico ao custo externo que ficou fora da medição.
+Explicar por que A tem um orçamento maior e por que C acumula B. Não interpretar a razão de tempos como benchmark universal.
 
 NOTAS E FONTES:
-Dados reais de results/metrics/summary.json: A54.4941846s, B12.2207768s, incremento C14.4050462s, acumulado C26.625823s. Uma medição por condição. Total de parâmetros comum2259265. Nenhum dado novo foi treinado para este slide. Valores do gráfico arredondados a 0,001 s para a planilha editável. Textos arredondados a 0,1 s; os dados arquivados conservam a precisão original.
+Tempos reais em summary.json, incluindo o callback adicional de monitoramento da validação. [{"experiment": "A", "epochs_run": 28, "stage_training_seconds": 389.01616410003044, "cumulative_training_seconds": 389.01616410003044}, {"experiment": "B", "epochs_run": 3, "stage_training_seconds": 16.7220009000157, "cumulative_training_seconds": 16.7220009000157}, {"experiment": "C", "epochs_run": 2, "stage_training_seconds": 13.33965730003547, "cumulative_training_seconds": 30.06165820005117}]
 
 ## 36. Validade e próximos experimentos (43:15–44:00)
 
 FALA SUGERIDA:
-O piloto usa uma semente, teste pequeno e poucas épocas. A pode estar longe da convergência, enquanto B e C herdam supervisão externa e usam outra política de normalização.
+A revisão corrige a saída constante de A, mas mantém limitações: poucos dados rotulados, uma semente, orçamentos diferentes e políticas distintas de BN. O teste foi reutilizado após o diagnóstico e não representa uma avaliação final intocada.
 
-Os próximos experimentos devem investigar convergência na validação, repetir sementes e variar apenas o treino, preservando validação e teste. Um destino mais distante ajudaria a avaliar a validade externa. Também precisamos definir a comparação desejada: orçamento fixo, convergência ou limite de recursos.
+O próximo estudo deve definir o orçamento comparativo, repetir sementes e reservar uma nova avaliação independente. Também devemos variar o tamanho do treino mantendo os critérios de seleção explícitos e testar destinos mais distantes do ImageNet.
 
 ORIENTAÇÃO:
 Destaque uma limitação da otimização e uma da generalização. Evite abrir um debate longo antes da conclusão.
 
 NOTAS E FONTES:
-Limitações metodológicas do piloto, conforme docs/methodology.md e results/REPORT.md. Os próximos experimentos são propostas, não resultados executados.
+Limitações efetivas da revisão classroom_bn_revision: teste reutilizado, uma semente e orçamento computacional diferente entre estratégias. Não é estudo fatorial de BN versus pré-treinamento. As mudanças de A foram motivadas pelo diagnóstico do piloto, sem seleção de checkpoint por acurácia de teste.
 
 ## 37. Conclusões e próximos experimentos (44:00–45:00)
 
 FALA SUGERIDA:
 Retomando a pergunta inicial, o que transferimos são parâmetros de uma representação aprendida, e seu benefício depende da tarefa de destino. Na extração, ajustamos uma decisão sobre a base fixa. No ajuste fino, também liberamos parte da representação.
 
-A matemática identificou as variáveis de cada estratégia e as condições de alguns argumentos teóricos. A literatura motivou decisões que precisam ser validadas no alvo. O experimento tornou essas decisões concretas e registrou resultados exploratórios com custos acumulados.
+A matemática identificou as variáveis de cada estratégia e as condições de alguns argumentos teóricos. A literatura motivou decisões que precisam ser validadas no alvo. O experimento tornou essas decisões concretas e registrou resultados exploratórios, diagnóstico da BN e custos acumulados.
 
 A conclusão é condicional ao protocolo e aos dados. O material acompanha código, predições, bibliografia e derivações para permitir examinar as escolhas e ampliar o estudo. Obrigado.
 

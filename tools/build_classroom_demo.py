@@ -57,20 +57,21 @@ def load_payload(metrics_dir=None):
         raise ValueError("C não identifica o checkpoint pai de B")
     if abs(c["cumulative_training_seconds"] - b["stage_training_seconds"] - c["stage_training_seconds"]) > 1e-9:
         raise ValueError("Custo acumulado inconsistente")
-    keep = ("experiment", "test_accuracy", "test_precision", "test_recall", "test_f1",
+    keep = ("experiment", "best_epoch", "test_accuracy", "test_precision", "test_recall", "test_f1",
             "test_confusion_matrix", "stage_training_seconds", "cumulative_training_seconds",
             "trainable_params", "total_params", "epochs_run", "n_train", "n_validation", "n_test")
     return {"run_kind": rows[0]["run_kind"], "summary_sha256": digest,
             "completed_utc": complete["completed_utc"],
-            "rows": [{key: row[key] for key in keep} for row in rows], "samples": samples}
+            "rows": [{**{key: row[key] for key in keep},
+                      "bn_momentum": row.get("bn_momentum")} for row in rows], "samples": samples}
 
 
 def build():
     payload = load_payload()
-    if (payload["run_kind"] != "exploratory_pilot"
-            or [r["epochs_run"] for r in payload["rows"]] != [3, 3, 2]
+    if (payload["run_kind"] != "classroom_bn_revision"
+            or [r["epochs_run"] for r in payload["rows"]][1:] != [3, 2]
             or [payload["rows"][0][k] for k in ("n_train", "n_validation", "n_test")] != [256, 64, 128]):
-        raise ValueError("Atualize a narrativa da demonstração antes de substituir o piloto 256/64/128 e 3/3/2 épocas")
+        raise ValueError("Atualize a narrativa antes de substituir a revisão 256/64/128 com B/C em 3/2 épocas")
     source = (ROOT / "demo/classroom.template.html").read_text(encoding="utf-8")
     if source.count("__CLASSROOM_DATA__") != 1:
         raise ValueError("Marcador de dados ausente ou duplicado")

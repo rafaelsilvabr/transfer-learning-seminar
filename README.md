@@ -9,6 +9,12 @@ O projeto compara treinamento do zero, feature extraction e fine-tuning em Cats
 vs. Dogs. O objetivo é relacionar desempenho, quantidade de dados e custo local
 de adaptação. As conclusões respeitam o tamanho e o orçamento da execução.
 
+**Revisão de A:** a execução atual usa 28/3/2 épocas e BN de A com momentum 0,9.
+O melhor checkpoint de A veio da época 6. Suas 128 saídas agora variam de
+0,276345 a 0,887719; a acurácia permaneceu em 50%. O piloto original, com saída
+constante, está preservado em [`results/archive/pilot_20261020`](results/archive/pilot_20261020).
+O teste foi reutilizado nesta revisão exploratória. Os orçamentos de A/B/C diferem.
+
 ## Entregáveis
 
 - [`docs/classroom_demo.md`](docs/classroom_demo.md): como usar o protótipo em sala, explorar sem treinar e repetir o experimento.
@@ -129,6 +135,7 @@ dependências fixadas (a execução registrada usou Python 3.12).
 | `seed`, `deterministic` | Semente e determinismo, com limites entre plataformas. |
 | `model.image_size`, `alpha` | Resolução e largura, iguais entre A/B/C. |
 | `model.fine_tune_from` | Primeira camada a descongelar em C, excluindo BN. |
+| `model.scratch_bn_momentum` | Momentum da BN da base aleatória; não altera B/C. |
 | `training.epochs_*`, `learning_rate_*` | Orçamento e LR por etapa. |
 | `training.batch_size`, `patience` | Minibatch e paciência por `val_loss`. |
 | `output`, `run_kind` | Diretório exclusivo e identificação da natureza da execução. |
@@ -136,6 +143,9 @@ dependências fixadas (a execução registrada usou Python 3.12).
 O smoke tem 32/16/16 imagens, 96×96 e uma época por etapa. O piloto tem
 256/64/128 imagens, 160×160 e 3/3/2 épocas. O perfil principal tem limites
 1200/300/450 e 10/10/5 épocas. `null` utiliza todo o pool após deduplicação.
+A revisão em `configs/classroom.yaml` permite até 60 épocas em A, com warmup
+de 15 e paciência 12; encerrou após 28. O checkpoint de menor `val_loss`
+permanece independente da época de parada. B/C usam 3/2 épocas.
 
 ## Resultados e artefatos
 

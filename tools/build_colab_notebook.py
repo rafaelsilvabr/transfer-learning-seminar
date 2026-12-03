@@ -14,8 +14,10 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def embedded_bundle():
     files=list((ROOT/"src").glob("*.py"))
-    files += [ROOT/"configs"/name for name in ("smoke.yaml","pilot.yaml","experiment.yaml")]
+    files += [ROOT/"configs"/name for name in ("smoke.yaml","pilot.yaml","experiment.yaml","classroom.yaml")]
     files += list((ROOT/"results/metrics").glob("*"))
+    files += [ROOT/"results/archive/pilot_20261020/metrics"/name for name in
+              ("A_predictions.csv","A_history.csv","summary.json","COMPLETE.json")]
     files += [ROOT/name for name in ("requirements.txt","LICENSE","THIRD_PARTY.md",
                                    "tools/build_classroom_demo.py","tools/notebook_classroom.py")]
     out=io.BytesIO()
@@ -31,6 +33,7 @@ def embedded_bundle():
 
 def build():
     bundle=embedded_bundle();digest=hashlib.sha256(bundle).hexdigest()
+    rows=json.loads((ROOT/'results/metrics/summary.json').read_text(encoding='utf-8'))
     encoded=base64.b64encode(bundle).decode("ascii")
     cells=[]
     def cell(kind,source,title=None):
@@ -46,7 +49,7 @@ def build():
 
     O notebook é autocontido: traz os resultados reais, os históricos e os módulos de código necessários. Não exige copiar a pasta do projeto nem abrir uma página externa. Na primeira execução, verifica as bibliotecas de visualização e pode baixar as fotos da fonte oficial do TensorFlow (cerca de 69 MB). As fotos e os pesos não estão incorporados ao notebook.
 
-    **Percurso da aula:** hipótese, pesos que aprendem, a mesma foto em A/B/C, resultados do conjunto e custo acumulado. O piloto tem 256 imagens de treino, 64 de validação e 128 de teste, com 3/3/2 épocas e uma semente. Suas conclusões são exploratórias.
+    **Percurso da aula:** hipótese, pesos que aprendem, a mesma foto em A/B/C, diagnóstico das saídas de A, resultados do conjunto e custo acumulado. A execução usa os mesmos subconjuntos de 256/64/128 imagens e uma semente. O orçamento e a política de Batch Normalization de A foram revistos; seus históricos e o checkpoint escolhido estão identificados abaixo. As conclusões continuam exploratórias.
 
     Ao final há uma etapa opcional para repetir o treinamento, separada da exploração. O arquivo também funciona em Jupyter compatível com `ipywidgets`.
     ''')
@@ -145,9 +148,15 @@ def build():
     ''')
     cell("code","display(lab.history_view())")
     cell("markdown",'''\
+    ### Por que A mostrava 0,498 em todas as fotos?
+
+    O piloto original produzia exatamente 0,498310387 nas 128 imagens, com representação quase constante em inferência. O novo protocolo amplia o treino de A e usa `momentum=0.9` em suas Batch Normalization; B/C mantêm a BN pré-treinada fixa. O controle abaixo compara as predições arquivadas e mostra o diagnóstico na validação. A execução permanece em `training=False` na avaliação; não usamos estatísticas do lote do teste para melhorar o resultado.
+    ''')
+    cell("code","lab.diagnostics_view()")
+    cell("markdown",'''\
     ## 5. Quanto custa chegar a C?
 
-    Alterne **Custo acumulado** e **Etapa isolada**. C herda o treinamento de B, portanto o custo para obter C soma B e seu ajuste adicional. Esses tempos foram medidos na CPU do piloto e não preveem a duração no Colab.
+    Alterne **Custo acumulado** e **Etapa isolada**. C herda o treinamento de B, portanto o custo para obter C soma B e seu ajuste adicional. Esses tempos foram medidos na CPU desta execução e não preveem a duração no Colab.
 
     O cronômetro cobre `model.fit`, com validação e checkpoints. Download, avaliação final e pré-treinamento externo ficam fora desses tempos.
     ''')
@@ -155,14 +164,14 @@ def build():
     cell("markdown",'''\
     ## Discussão e conexão matemática
 
-    Escreva sua conclusão em duas frases: uma observação do piloto e uma limitação.
+    Escreva sua conclusão em duas frases: uma observação da execução e uma limitação.
 
     Com $f(x;\\theta,\\phi)=\\sigma(w^\\top h(x;\\theta)+b)$, os parâmetros $\\theta$ pertencem à base e $\\phi=(w,b)$ à cabeça.
 
     - Em B, minimizamos a perda em $\\phi$, com $\\theta=\\theta_S$ fixo.
     - Em C, liberamos parte de $\\theta$ e continuamos a partir do checkpoint de B.
 
-    Congelar impõe atualização zero nos pesos fixos; não exige gradiente matemático zero. A inicialização aleatória recebeu poucas épocas, B/C herdam supervisão externa e as políticas de BN diferem. Uma semente e um teste de 128 imagens não estabelecem superioridade geral.
+    Congelar impõe atualização zero nos pesos fixos; não exige gradiente matemático zero. A tem um orçamento de treino ampliado e BN treinável com momentum 0,9; B/C herdam supervisão externa e BN fixa. Não é uma comparação com o mesmo custo computacional. Uma semente e um teste de 128 imagens já inspecionado não estabelecem superioridade geral.
 
     **Referências:** [Pan e Yang (2010)](https://doi.org/10.1109/TKDE.2009.191), [Sandler et al. (2018)](https://doi.org/10.1109/CVPR.2018.00474), [Plested et al. (2026)](https://doi.org/10.1007/s10462-026-11491-z) e [guia Keras](https://keras.io/guides/transfer_learning/).
     ''')
@@ -172,7 +181,8 @@ def build():
     Mantenha **EXECUTAR_TREINO = False** para a apresentação rápida. Ativar essa opção instala as dependências de treinamento em um ambiente separado e executa o código incorporado do projeto. A primeira instalação e os pesos do ImageNet precisam de internet e podem levar vários minutos.
 
     - `smoke`: 32/16/16 imagens e uma época por etapa, para verificar o pipeline.
-    - `pilot`: 256/64/128 imagens e 3/3/2 épocas, como no orçamento registrado.
+    - `classroom`: revisão de A, até 60 épocas, BN 0,9 e diagnóstico da validação; B/C com 3/2 épocas.
+    - `pilot`: reproduz o orçamento original de 3/3/2 épocas; A pode apresentar saídas constantes.
     - `experiment`: até 1200/300/450 imagens e 10/10/5 épocas, ainda sem resultados entregues.
 
     O treinamento usa os mesmos módulos `src/`, cria um diretório novo e mantém as decisões de checkpoint na validação. Seus resultados aparecerão identificados como **nova execução**; não substituem silenciosamente o piloto acima. GPU é opcional e depende da compatibilidade/disponibilidade do runtime.
@@ -180,12 +190,12 @@ def build():
     cell("code",'''\
     #@title Executar novamente (opcional)
     EXECUTAR_TREINO = False #@param {type:"boolean"}
-    PERFIL = "pilot" #@param ["smoke", "pilot", "experiment"]
+    PERFIL = "classroom" #@param ["smoke", "classroom", "pilot", "experiment"]
 
     if EXECUTAR_TREINO:
         import json, venv
         from datetime import datetime, timezone
-        assert PERFIL in {"smoke","pilot","experiment"}
+        assert PERFIL in {"smoke","classroom","pilot","experiment"}
         env = LAB_ROOT/"training_env"
         python_train = env/("Scripts/python.exe" if os.name=="nt" else "bin/python")
         if not python_train.exists():
@@ -229,7 +239,7 @@ def build():
     cell("markdown",'''\
     ## Identificação e atribuições
 
-    Resultados originais: piloto exploratório concluído em 20/10/2026. As métricas e probabilidades incorporadas conservam o vínculo com os checkpoints, o manifesto e o hash do resumo. O notebook não contém pesos treinados nem fotografias.
+    A primeira célula informa a identificação da execução atual. O piloto original de 20/10/2026 permanece arquivado para comparação. As métricas e probabilidades conservam o vínculo com os checkpoints, o manifesto e o hash do resumo. O notebook não contém pesos treinados nem fotografias.
 
     As fotos são da versão filtrada Cats vs. Dogs distribuída no [tutorial TensorFlow](https://www.tensorflow.org/tutorials/images/transfer_learning). Os direitos dos dados e pesos pertencem às respectivas fontes; código autoral sob MIT. As atribuições completas estão no arquivo `THIRD_PARTY.md` extraído junto ao código da aula.
 

@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "checks": [
+    "prediction_metrics",
+    "same_test_order",
+    "no_exact_duplicates",
+    "cumulative_time",
+    "parent_checkpoint",
+    "seven_figures",
+    "source_hashes"
+  ],
+  "selected_counts": {
+    "train": 256,
+    "validation": 64,
+    "test": 128
+  },
+  "source_hashes_match": {
+    "src/__init__.py": true,
+    "src/dataset.py": true,
+    "src/evaluate.py": true,
+    "src/models.py": true,
+    "src/publish_results.py": true,
+    "src/train.py": true,
+    "src/visualize.py": true
+  }
+}

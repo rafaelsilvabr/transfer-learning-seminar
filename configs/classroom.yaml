@@ -1,0 +1,34 @@
+# Re-run after diagnosing constant inference in the original 3-epoch pilot.
+# Same data and seed. A has a larger validation-controlled budget and faster BN
+# statistics adaptation; this is not an equal-compute comparison with B/C.
+seed: 42
+deterministic: true
+threads: 4
+data:
+  directory: data
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  max_train: 256
+  max_validation: 64
+  max_test: 128
+model:
+  image_size: 160
+  alpha: 1.0
+  dropout: 0.2
+  fine_tune_from: block_13_expand
+  scratch_bn_momentum: 0.9
+training:
+  batch_size: 16
+  epochs_scratch: 60
+  epochs_features: 3
+  epochs_finetune: 2
+  learning_rate_scratch: 0.001
+  learning_rate_features: 0.001
+  learning_rate_finetune: 0.00001
+  patience: 3
+  patience_scratch: 12
+  warmup_epochs_scratch: 15
+  monitor_validation_outputs: true
+  verbose: 2
+output: results/runs/classroom_bn_v1
+run_kind: classroom_bn_revision

@@ -1,10 +1,10 @@
 {
-  "completed_utc": "2026-10-20T14:17:55.750145+00:00",
-  "run_kind": "exploratory_pilot",
+  "completed_utc": "2026-12-03T01:05:53.010645+00:00",
+  "run_kind": "classroom_bn_revision",
   "experiments": [
     "A",
     "B",
     "C"
   ],
-  "summary_sha256": "649d05aa04df101e1bb71cff6e82dc94483fdd49e28b88999709430bd9ad90cb"
+  "summary_sha256": "b2105dea1668739e8b2bf03a6f221acf71b061e2c36939f53ae9e901291447f6"
 }

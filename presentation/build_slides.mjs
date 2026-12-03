@@ -18,9 +18,9 @@ const { finalizePresentation, applyPresentationChartFont } = await import(pathTo
 await fs.mkdir(BUILD, { recursive: true });
 const rows = JSON.parse(await fs.readFile(path.join(ROOT, 'results/metrics/summary.json'), 'utf8'));
 const environment = JSON.parse(await fs.readFile(path.join(ROOT, 'results/metrics/environment.json'), 'utf8'));
-if (environment.run_kind !== 'exploratory_pilot' || rows[0].n_train !== 256 || rows[0].n_validation !== 64 || rows[0].n_test !== 128 ||
-    rows.map(r=>r.epochs_run).join('/') !== '3/3/2') {
-  throw new Error('O roteiro foi escrito para o piloto 256/64/128 e 3/3/2 épocas. Atualize content.json e o protocolo do experimento antes de usar outro perfil.');
+if (environment.run_kind !== 'classroom_bn_revision' || rows[0].n_train !== 256 || rows[0].n_validation !== 64 || rows[0].n_test !== 128 ||
+    rows[0].bn_momentum?.[0] !== 0.9 || rows[1].epochs_run !== 3 || rows[2].epochs_run !== 2) {
+  throw new Error('O roteiro foi escrito para a revisão de BN 256/64/128, A com BN 0,9 e B/C com 3/2 épocas. Atualize content.json e o protocolo do experimento antes de usar outro perfil.');
 }
 const content = JSON.parse(await fs.readFile(path.join(ROOT, 'presentation/content.json'), 'utf8'));
 if (content.length !== 37 || content.reduce((n, s) => n + s.seconds, 0) !== 2700) throw new Error('Contagem ou duração incorreta');
@@ -364,7 +364,7 @@ function table(s, values, x,y,w,h, widths) {
  equation(s,'BN(a) = γ (a − μₛ) / √(vₛ + ε) + β',72,265,1136,90,46);
  text(s,'μₛ e vₛ: média e variância armazenadas\nγ e β: parâmetros afins congelados',72,400,1136,95,31);
  text(s,'training=False preserva estatísticas de inferência',72,537,1136,45,29,C.orange,true);
- text(s,'O gradiente ainda alcança convoluções liberadas em C',72,594,1136,42,28,C.muted);
+ text(s,'A: BN aprende com momentum 0,9\nC: o gradiente alcança convoluções liberadas',72,582,1136,80,25,C.muted);
 }
 // 25. Síntese após a especialização matemática.
 {
@@ -409,7 +409,7 @@ function table(s, values, x,y,w,h, widths) {
  const nodes=[node(s,'Treino\n256 imagens',72,378,320,125,true),node(s,'Validação\n64 imagens',480,378,320,125),node(s,'Teste\n128 imagens',888,378,320,125)];
  for(const n of nodes) s.shapes.connect(pool,n,{kind:'elbow',fromSide:'bottom',toSide:'top',line:{fill:C.muted,width:2},tail:{type:'triangle',width:'med',length:'med'}});
  text(s,'Atualiza os pesos',72,523,320,45,27,C.orange,true,'center');text(s,'Escolhe o checkpoint',465,523,350,45,26,C.teal,true,'center');text(s,'Avalia só no final',873,523,350,45,27,C.teal,true,'center');
- text(s,'160 × 160 pixels. Épocas A/B/C: 3/3/2. Uma semente.',72,598,1136,40,26,C.muted);
+ text(s,`160 × 160 pixels. Épocas A/B/C: ${rows.map(r=>r.epochs_run).join('/')}. BN de A: 0,9.`,72,598,1136,40,26,C.muted);
 }
 // 30. Evidência de execução e prevenção de vazamento.
 {
@@ -440,8 +440,8 @@ function table(s, values, x,y,w,h, widths) {
 }
 // 33. Native chart and native table directly from actual metrics.
 {
- const s=slide(33,'Piloto exploratório em CPU, uma semente. Custo de C inclui B.');
- text(s,`${rows[0].n_test} imagens de teste, orçamento curto e sem inferência de superioridade geral`,72,153,1136,54,27,C.orange,true);
+ const s=slide(33,'Revisão em CPU, uma semente e teste reutilizado. Custo de C inclui B.');
+ text(s,`${rows[0].n_test} imagens de teste; A com orçamento ampliado; resultado exploratório`,72,153,1136,54,27,C.orange,true);
  const chart=s.charts.add('bar',{position:frame(56,241,600,360),title:'Acurácia de teste',titleTextStyle:{fontSize:15.75,fill:C.ink,bold:true},
    categories:['A · do zero','B · extração','C · ajuste'],series:[{name:'Acurácia',values:rows.map(r=>r.test_accuracy),fill:C.teal,points:[{idx:0,fill:'#64748B'},{idx:1,fill:C.teal},{idx:2,fill:C.ink}]}],
    hasLegend:false,barOptions:{direction:'column',gapWidth:120},chartFill:C.cream,plotAreaFill:C.cream,
@@ -456,24 +456,24 @@ function table(s, values, x,y,w,h, widths) {
 }
 // 34. Tabelas de confusão, preservando dados reais.
 {
- const s=slide(34,'Dados reais do piloto. Linhas: classe verdadeira. Colunas: classe predita.');
+ const s=slide(34,'Dados reais da revisão. Linhas: classe verdadeira. Colunas: classe predita.');
  for(let i=0;i<3;i++) {
   const x=72+i*390;
   text(s,`${rows[i].experiment} · ${['do zero','extração','ajuste'][i]}`,x,178,356,50,31,[C.muted,C.teal,C.orange][i],true);
   const m=rows[i].test_confusion_matrix;
   table(s,[['Real / predita','Gato','Cão'],['Gato',String(m[0][0]),String(m[0][1])],['Cão',String(m[1][0]),String(m[1][1])]],x,260,356,230,[160,98,98]);
  }
- text(s,'A prevê apenas gato. B acerta 118/128 e C acerta 121/128.',72,541,1136,50,30,C.orange,true);
+ text(s,`Acertos em 128: ${rows.map(r=>r.experiment+' = '+(r.test_confusion_matrix[0][0]+r.test_confusion_matrix[1][1])).join('; ')}.`,72,541,1136,50,30,C.orange,true);
  text(s,'Contagens agregadas não identificam quais exemplos mudaram',72,605,1136,40,27,C.muted);
 }
 // 35. Gráfico editável de custo incremental e acumulado.
 {
- const s=slide(35,'Tempo de model.fit na CPU registrada. Uma medição por condição. Pré-treinamento externo excluído.');
+ const s=slide(35,'Tempo de fit inclui diagnóstico na validação. Orçamentos distintos; pré-treinamento externo excluído.');
  const chart=s.charts.add('bar',{position:frame(64,190,690,410),title:'Tempo local de treinamento (s)',titleTextStyle:{fontSize:15.75,fill:C.ink,bold:true},
   categories:['A · do zero','B · extração','C · acumulado'],
   series:[{name:'Etapa inicial',values:[rows[0].stage_training_seconds,rows[1].stage_training_seconds,rows[1].stage_training_seconds].map(v=>Number(v.toFixed(3))),fill:C.teal},{name:'Ajuste adicional',values:[0,0,Number(rows[2].stage_training_seconds.toFixed(3))],fill:C.ink}],
   hasLegend:true,barOptions:{direction:'column',grouping:'stacked',gapWidth:130},chartFill:C.cream,plotAreaFill:C.cream,
-  yAxis:{min:0,max:60,majorUnit:15,textStyle:{fontSize:15.75,fill:C.muted},majorGridlines:{fill:C.line,width:1}},xAxis:{textStyle:{fontSize:15.75,fill:C.ink},majorGridlines:null},
+  yAxis:{min:0,max:400,majorUnit:100.0,textStyle:{fontSize:15.75,fill:C.muted},majorGridlines:{fill:C.line,width:1}},xAxis:{textStyle:{fontSize:15.75,fill:C.ink},majorGridlines:null},
   legend:{position:'bottom',textStyle:{fontSize:15.75,fill:C.ink}}});
  if(applyPresentationChartFont) applyPresentationChartFont(chart,{fontFamily:font});
  text(s,'C inclui B',810,218,398,50,34,C.orange,true);
@@ -483,17 +483,17 @@ function table(s, values, x,y,w,h, widths) {
 }
 // 36. Validade da evidência.
 {
- const s=slide(36,'Análise metodológica do piloto. Extensões propostas, sem novos resultados.');
+ const s=slide(36,'Revisão de BN e treinamento. Uma execução exploratória, sem análise inferencial.');
  text(s,'O que limita a conclusão?',72,174,1136,50,33,C.orange,true);
- text(s,'Uma semente, 128 imagens no teste e poucas épocas\nSupervisão externa e políticas distintas de BN',72,245,1136,100,31);
+ text(s,'Uma semente, teste reutilizado e orçamentos distintos\nSupervisão externa e políticas distintas de BN',72,245,1136,100,31);
  text(s,'Como ampliar a evidência?',72,400,1136,50,33,C.teal,true);
- text(s,'Investigar convergência e repetir sementes\nVariar o treino com validação/teste fixos\nAvaliar um destino com maior mudança de domínio',72,475,1136,145,31);
+ text(s,'Repetir sementes e reservar nova avaliação\nComparar sob orçamentos definidos\nAvaliar um destino com maior mudança de domínio',72,475,1136,145,31);
 }
 // 37. Síntese acadêmica e referências para consulta.
 {
  const s=slide(37);
  text(s,'Transferência define inicialização\ne restrições sobre a otimização',72,172,1136,100,40,C.teal,true);
- text(s,'A utilidade da representação depende do destino\nO piloto registra diferenças sob orçamento reduzido',72,310,1136,90,30);
+ text(s,'A utilidade da representação depende do destino\nA revisão registra diagnóstico, desempenho e custos',72,310,1136,90,30);
  text(s,'Fundamentos e evidências',72,447,1136,38,26,C.ink,true);
  text(s,'Pan e Yang (2010), Yosinski et al. (2014), Ioffe e Szegedy (2015)\nSandler et al. (2018), Kornblith et al. (2019)',72,494,1136,70,24,C.muted);
  text(s,'Revisões: Iman et al. (2023), Zhao et al. (2024), Plested et al. (2026)\nDerivações, hipóteses e bibliografia completa no material de apoio',72,587,1136,66,23,C.muted);

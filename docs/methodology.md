@@ -1,5 +1,23 @@
 # Protocolo experimental
 
+## Revisão efetivamente executada
+
+`configs/classroom.yaml` mantém 256/64/128 imagens e a semente 42. A usa
+momentum de BN 0,9, até 60 épocas, monitoramento da validação, warmup de 15
+e paciência 12. Foram executadas 28 épocas, com o melhor checkpoint na época 6;
+B/C usam 3/2 épocas. Checkpoint e parada têm critérios distintos: a perda
+mínima é considerada em todas as épocas pelo ModelCheckpoint.
+
+O diagnóstico motivou duas mudanças conjuntas em A, sem ablação. As saídas
+deixaram de ser constantes, mas sua acurácia de teste continuou em 50%.
+A comparação tem orçamentos diferentes e reutiliza o teste já inspecionado.
+Logo, é uma revisão exploratória; não permite uma afirmação confirmatória
+de superioridade ou atribuição causal isolada à inicialização.
+
+O piloto original e seus fontes estão em `results/archive/pilot_20261020`.
+As configurações originais descritas abaixo permanecem como referência de
+perfis; os resultados atuais correspondem ao protocolo revisado acima.
+
 ## Pergunta e unidade de comparação
 
 Quanto a inicialização no ImageNet e o ajuste parcial da base alteram o desempenho

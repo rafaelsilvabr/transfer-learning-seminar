@@ -1,8 +1,8 @@
 {
-  "started_utc": "2026-10-20T14:15:55.850279+00:00",
+  "started_utc": "2026-12-03T00:58:12.583974+00:00",
   "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
   "platform": "Windows-11-10.0.26300-SP0",
-  "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
   "logical_cpu_count": 22,
   "versions": {
     "tensorflow": "2.20.0",
@@ -26,20 +26,20 @@
     "is_tensorrt_build": false,
     "msvcp_dll_names": "msvcp140.dll,msvcp140_1.dll"
   },
-  "run_kind": "exploratory_pilot",
+  "run_kind": "classroom_bn_revision",
   "command": [
     "C:\\Users\\r4fae\\Documents\\Git\\doutorado\\transferLearning\\src\\train.py",
     "--config",
-    "configs/pilot.yaml"
+    "configs/classroom.yaml"
   ],
-  "config_sha256": "085d18227bc7b9e5cf721237b401ff4bc3cf0af7124acf0d97e31f550ba3eca0",
+  "config_sha256": "c9d5c55ceffcf833addaa9f1cd4fe72f7f08d004cc2edb68ebe13df34dc442c1",
   "source_sha256": {
     "src/__init__.py": "2f78fc76e8146731575dd00058fad6dc1b8b313c20bfc4e1ce11edb0e910a1d3",
     "src/dataset.py": "4221ef093d0604a247e845401514095f7bf5c7efacdd6cda300a82e30f21305f",
     "src/evaluate.py": "e83379d2bb4e3e954020d52b0918983a617ea859e42ab1689b03d827d1d044e8",
-    "src/models.py": "5efc317f580327104b5f3d1406f089e80f5bde39c2c0cdcbce719447a269af18",
+    "src/models.py": "8d69f75e6a7e7a20beca8f9fb43f4e2da23d06cd26fe450fc21f0cc21f978aba",
     "src/publish_results.py": "e45d93d7d0c914910d479723bcfa0d8bfc9de7482256477bf1cad6a0c0a2868f",
-    "src/train.py": "6de1cc393667c1a78fabf217839d29bde474649774081ecf6434c4ebbdcd1235",
+    "src/train.py": "e8060158d4476ec5d9ef1ad359899c8f7266bcae0299586bf23ece0153ca7a5e",
     "src/visualize.py": "3561489d1577500ce66fc0800503a1c32f4369f6206defd65930155238c82e15"
   },
   "timing_scope": "model.fit: treino, validação, tracing inicial e escrita de checkpoints. Exclui download, construção e avaliação final."

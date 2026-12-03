@@ -66,11 +66,13 @@ def test_frozen_bn_and_partial_fine_tuning(monkeypatch):
         kwargs["weights"] = None
         return original(**kwargs)
     monkeypatch.setattr(tf.keras.applications, "MobileNetV2", offline_base)
-    config = {"seed": 42, "model": {"image_size": 32, "alpha": 1.0, "dropout": 0.2}}
+    config = {"seed": 42, "model": {"image_size": 32, "alpha": 1.0, "dropout": 0.2,
+                                   "scratch_bn_momentum": 0.9}}
     tf.keras.utils.set_random_seed(42)
     model, base = build_model(config, pretrained=True)
     assert parameter_counts(model)["trainable_params"] == 1281
     bn = next(layer for layer in base.layers if isinstance(layer, tf.keras.layers.BatchNormalization))
+    assert bn.momentum == .999  # The scratch override must not affect ImageNet B/C.
     before_mean = bn.moving_mean.numpy().copy()
     before_weights = [w.numpy().copy() for w in base.weights]
     compile_model(model, 0.001)
@@ -94,4 +96,12 @@ def test_frozen_bn_and_partial_fine_tuning(monkeypatch):
     assert 1281 < parameter_counts(model)["trainable_params"] < parameter_counts(model)["total_params"]
     # Augmentation e dropout desligam em inferência.
     np.testing.assert_array_equal(model(x, training=False).numpy(), model(x, training=False).numpy())
+    tf.keras.backend.clear_session()
+    scratch, scratch_base = build_model(config, pretrained=False)
+    scratch_bn = next(layer for layer in scratch_base.layers if isinstance(layer, tf.keras.layers.BatchNormalization))
+    assert scratch_bn.momentum == .9
+    before = scratch_bn.moving_variance.numpy().copy()
+    compile_model(scratch, .001)
+    scratch.train_on_batch(x, y)
+    assert not np.array_equal(before, scratch_bn.moving_variance.numpy())
     tf.keras.backend.clear_session()

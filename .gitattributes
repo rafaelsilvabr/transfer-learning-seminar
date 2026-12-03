@@ -3,5 +3,6 @@
 src/** -text
 configs/** -text
 results/metrics/** -text
+results/archive/** -text
 notebooks/*.ipynb -text
 *.pptx -text

@@ -1,15 +1,15 @@
 {
   "experiment": "A",
   "parent": null,
-  "run_kind": "exploratory_pilot",
-  "epochs_run": 3,
-  "best_epoch": 1,
+  "run_kind": "classroom_bn_revision",
+  "epochs_run": 28,
+  "best_epoch": 6,
   "learning_rate": 0.001,
-  "stage_training_seconds": 54.49418460007291,
-  "cumulative_training_seconds": 54.49418460007291,
+  "stage_training_seconds": 389.01616410003044,
+  "cumulative_training_seconds": 389.01616410003044,
   "total_params": 2259265,
   "trainable_params": 2225153,
-  "checkpoint_sha256": "7a1f6f2e22ef5b5903e0ad7fd500ecd9baba201a37d733864c7493878ad5369a",
+  "checkpoint_sha256": "19ed39b436d5b049970c315aa26eb05ffe25b5f4ee07b0ef7f50fe03ae9af99c",
   "parent_checkpoint_sha256": null,
   "trainable_base_layers": [
     "Conv1",
@@ -116,5 +116,10 @@
     "block_16_project_BN",
     "Conv_1",
     "Conv_1_bn"
-  ]
+  ],
+  "bn_momentum": [
+    0.9
+  ],
+  "early_stopping_start_from_epoch": 15,
+  "early_stopping_patience": 12
 }

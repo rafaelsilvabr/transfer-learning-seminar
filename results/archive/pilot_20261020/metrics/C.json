@@ -1,0 +1,77 @@
+{
+  "experiment": "C",
+  "parent": "B",
+  "run_kind": "exploratory_pilot",
+  "epochs_run": 2,
+  "best_epoch": 2,
+  "learning_rate": 1e-05,
+  "stage_training_seconds": 14.405046199914068,
+  "cumulative_training_seconds": 26.625822999863885,
+  "total_params": 2259265,
+  "trainable_params": 1664641,
+  "checkpoint_sha256": "74e89637d6bfdad1d72991d3b3260ccca305d010260a5e1815894acb83ebb049",
+  "parent_checkpoint_sha256": "6c2156c8be8f55da4b669b74d867ccef7548651e0ff5ed9f31dcb1e9acace4b6",
+  "trainable_base_layers": [
+    "block_13_expand",
+    "block_13_depthwise",
+    "block_13_project",
+    "block_14_expand",
+    "block_14_depthwise",
+    "block_14_project",
+    "block_15_expand",
+    "block_15_depthwise",
+    "block_15_project",
+    "block_16_expand",
+    "block_16_depthwise",
+    "block_16_project",
+    "Conv_1"
+  ],
+  "train_accuracy": 0.99609375,
+  "train_loss": 0.03684365749359131,
+  "validation_accuracy": 0.96875,
+  "validation_loss": 0.06110608950257301,
+  "test_accuracy": 0.9453125,
+  "test_precision": 0.9384615384615385,
+  "test_recall": 0.953125,
+  "test_f1": 0.9457364341085271,
+  "test_confusion_matrix": [
+    [
+      60,
+      4
+    ],
+    [
+      3,
+      61
+    ]
+  ],
+  "test_classification_report": {
+    "cat": {
+      "precision": 0.9523809523809523,
+      "recall": 0.9375,
+      "f1-score": 0.9448818897637795,
+      "support": 64.0
+    },
+    "dog": {
+      "precision": 0.9384615384615385,
+      "recall": 0.953125,
+      "f1-score": 0.9457364341085271,
+      "support": 64.0
+    },
+    "accuracy": 0.9453125,
+    "macro avg": {
+      "precision": 0.9454212454212454,
+      "recall": 0.9453125,
+      "f1-score": 0.9453091619361533,
+      "support": 128.0
+    },
+    "weighted avg": {
+      "precision": 0.9454212454212454,
+      "recall": 0.9453125,
+      "f1-score": 0.9453091619361533,
+      "support": 128.0
+    }
+  },
+  "n_train": 256,
+  "n_validation": 64,
+  "n_test": 128
+}
